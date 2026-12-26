@@ -538,6 +538,7 @@ app.use("/reviews", reviewRoutes);
 app.use("/wishlist", wishlistRoutes);
 
 app.use("/services", serviceRoutes);
+app.use("/api/services", serviceRoutes);
 app.use("/payments", paymentRoutes);
 app.use("/delivery", deliveryRoutes);
 app.use("/admin/users", userRoutes);

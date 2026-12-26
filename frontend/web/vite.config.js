@@ -57,11 +57,51 @@ export default defineConfig({
           }
         },
       },
-       "/api/services": {
-         target: "http://localhost:5000",
-         changeOrigin: true,
-         rewrite: (path) => path.replace(/^\/api\/services/, "/services"),
-       },
+      "/api/services": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api\/services/, "/services"),
+      },
+      "/services": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+        bypass: (req) => {
+          const accept = req.headers.accept || "";
+          if (accept.includes("text/html") && !accept.includes("application/json")) {
+            return req.url;
+          }
+        },
+      },
+      "/payments": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
+      "/addresses": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
+      "/reviews": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
+      "/wishlist": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+        bypass: (req) => {
+          const accept = req.headers.accept || "";
+          if (accept.includes("text/html") && !accept.includes("application/json")) {
+            return req.url;
+          }
+        },
+      },
+      "/delivery": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
+      "/api/health": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
       "/public": {
         target: "http://localhost:5000",
         changeOrigin: true,
