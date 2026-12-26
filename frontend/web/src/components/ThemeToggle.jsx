@@ -4,7 +4,7 @@ import { Sun, Moon, Monitor, Check } from "lucide-react";
 import { motion as Motion, AnimatePresence } from "framer-motion";
 import { themeToggleVariants } from "../utils/animations";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ overlay = false }) {
   const { theme, setTheme } = useThemeStore();
   const [isOpen, setIsOpen] = useState(false);
 
@@ -21,7 +21,11 @@ export default function ThemeToggle() {
     <div className="relative">
       <Motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/12 bg-white/85 text-slate-700 backdrop-blur-md transition-colors hover:border-amber-500/50 hover:text-amber-700 dark:border-white/10 dark:bg-[#0c1d2c]/85 dark:text-slate-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
+        className={`flex h-9 w-9 items-center justify-center rounded-lg border backdrop-blur-md transition-colors ${
+          overlay
+            ? "border-white/20 bg-white/10 text-white hover:bg-white/20"
+            : "border-slate-900/12 bg-white/85 text-slate-700 hover:border-amber-500/50 hover:text-amber-700 dark:border-white/10 dark:bg-[#0c1d2c]/85 dark:text-slate-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
+        }`}
         aria-label="Toggle theme"
         title="Switch theme"
         variants={themeToggleVariants}

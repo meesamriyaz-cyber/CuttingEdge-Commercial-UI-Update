@@ -133,9 +133,7 @@ export default function Navbar() {
 
           {/* Zone 3: Theme + Account Action */}
           <div className="flex shrink-0 items-center gap-3">
-            <div className={isHeroOverlay ? "text-white [&_button]:border-white/20 [&_button]:bg-white/10 [&_button]:text-white [&_button]:hover:bg-white/20" : ""}>
-              <ThemeToggle />
-            </div>
+            <ThemeToggle overlay={isHeroOverlay} />
 
             {user && !isAdmin && user.clientType === "PRIVATE" && (
               <button

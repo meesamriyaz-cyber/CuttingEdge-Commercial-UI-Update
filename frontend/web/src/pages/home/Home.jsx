@@ -607,10 +607,10 @@ function CinemaHeroSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1d2c]/86 via-[#0c1d2c]/32 to-transparent"
       />
-      {/* Seamless fade into the section below */}
+      {/* Seamless fade into the dark-mode section below; crisp editorial edge in light mode */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#f4f6f8] dark:to-[#0c1d2c]"
+        className="pointer-events-none hidden dark:block dark:absolute dark:inset-x-0 dark:bottom-0 dark:h-20 dark:bg-gradient-to-b dark:from-transparent dark:to-[#0c1d2c]"
       />
 
       {/* Foreground asymmetric hero content */}
@@ -691,8 +691,8 @@ function CinemaHeroSection() {
         </div>
       </Motion.div>
 
-      {/* Seamless borderless proof strip floating over the fading hero photograph */}
-      <div className="relative z-10 pb-20 pt-2 sm:pb-24">
+      {/* Seamless borderless proof strip floating over the hero photograph */}
+      <div className="relative z-10 pb-8 pt-2 sm:pb-10 dark:pb-20 dark:sm:pb-24">
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-5 px-5 sm:grid-cols-4 sm:gap-x-8 sm:px-8 lg:px-12">
           {[
             { value: "GeM", label: "Authorized Seller" },
