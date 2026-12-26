@@ -42,7 +42,14 @@ export default function ServiceDetail() {
   useEffect(() => {
     async function loadService() {
       try {
-        const res = await fetch(`${API_URL}/services/${slug}`);
+        const res = await fetch(`${API_URL}/services/${slug}`, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("Unable to load service details. Please try again.");
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Service not found");
         setService(data);

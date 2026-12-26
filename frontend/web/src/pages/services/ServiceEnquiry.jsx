@@ -28,7 +28,10 @@ export default function ServiceEnquiry() {
       }
 
       try {
-        const res = await fetch(`${API_URL}/services/${slug}`);
+        const res = await fetch(`${API_URL}/services/${slug}`, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
         const data = await res.json();
 
         if (res.ok) {

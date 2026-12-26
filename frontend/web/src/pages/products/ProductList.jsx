@@ -50,7 +50,11 @@ export default function ProductList() {
     async function loadProducts() {
       try {
         const res = await fetch(`${API_URL}/products`, {
-          headers: { Authorization: `Bearer ${accessToken}` },
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          cache: "no-store",
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Failed to load products");

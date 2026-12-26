@@ -101,8 +101,12 @@ export default function OrderDetails() {
 
       try {
         const res = await fetch(`${API_URL}/orders/${id}`, {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          },
           credentials: "include",
+          cache: "no-store",
         });
         const data = await res.json();
 

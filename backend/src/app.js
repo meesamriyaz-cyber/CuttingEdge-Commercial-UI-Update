@@ -453,15 +453,19 @@ if (fs.existsSync(distPath)) {
 // (SPA routes like /products, /orders, /services, /admin/* overlap API prefixes)
 app.use((req, res, next) => {
   if (req.method !== "GET") return next();
+  res.vary("Accept");
   const accept = req.headers.accept || "";
   if (
     accept.includes("text/html") &&
+    !accept.includes("application/json") &&
     !req.path.startsWith("/api/") &&
     !req.path.startsWith("/design-") &&
     !req.path.endsWith("/pdf") &&
     fs.existsSync(indexHtmlPath)
   ) {
-    return res.sendFile(indexHtmlPath);
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.setHeader("Pragma", "no-cache");
+    return res.sendFile(indexHtmlPath, { cacheControl: false });
   }
   return next();
 });
@@ -552,7 +556,10 @@ app.get("/", (req, res) => {
 // Express 5-compatible SPA fallback for unmatched GET routes
 app.use((req, res, next) => {
   if (req.method === "GET" && fs.existsSync(indexHtmlPath)) {
-    return res.sendFile(indexHtmlPath);
+    res.vary("Accept");
+    res.setHeader("Cache-Control", "no-store, no-cache, must-revalidate");
+    res.setHeader("Pragma", "no-cache");
+    return res.sendFile(indexHtmlPath, { cacheControl: false });
   }
   return next();
 });

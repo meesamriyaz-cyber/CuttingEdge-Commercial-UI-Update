@@ -69,7 +69,14 @@ export default function ServicesList() {
   useEffect(() => {
     async function loadServices() {
       try {
-        const res = await fetch(`${API_URL}/services`);
+        const res = await fetch(`${API_URL}/services`, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("Unable to load services right now. Please try again.");
+        }
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Failed to load services");
         setServices(Array.isArray(data) ? data : []);
