@@ -1,35 +1,124 @@
 import { motion as Motion } from "framer-motion";
 
-import teachmint from "../assets/images/teachmint-x.webp";
-import microtek from "../assets/images/microtek.png";
-import ocimum from "../assets/images/ocimum.png";
-import promark from "../assets/images/promark.png";
-import hp from "../assets/images/hp.jpg";
-import dell from "../assets/images/dell.png";
-import benq from "../assets/images/benq.png";
-import lenovo from "../assets/images/lenovo.png";
-import asus from "../assets/images/asus.png";
-import realme from "../assets/images/realme.jpg";
-import mi from "../assets/images/mi.png";
+const BRAND_MARKS = {
+  HP: (
+    <span className="inline-flex items-center gap-2">
+      <span className="flex h-8 w-8 items-center justify-center rounded-full border-[1.75px] border-current font-display text-sm font-bold italic tracking-tighter">
+        hp
+      </span>
+    </span>
+  ),
+  Dell: (
+    <span className="font-display text-[1.35rem] font-extrabold tracking-[0.06em]">
+      DELL
+    </span>
+  ),
+  Lenovo: (
+    <span className="font-display text-[1.35rem] font-semibold tracking-[-0.03em]">
+      Lenovo
+    </span>
+  ),
+  ASUS: (
+    <span className="font-display text-[1.25rem] font-bold tracking-[0.16em]">
+      ASUS
+    </span>
+  ),
+  Microtek: (
+    <span className="inline-flex flex-col items-center leading-none">
+      <span className="font-display text-[1.05rem] font-bold tracking-[0.12em]">
+        MICROTEK
+      </span>
+      <span className="mt-1 font-mono text-[8px] tracking-[0.2em] opacity-60">
+        TECHNOLOGY WE LIVE
+      </span>
+    </span>
+  ),
+  Promark: (
+    <span className="font-display text-[1.2rem] font-bold tracking-[0.08em]">
+      PROMARK
+    </span>
+  ),
+  Woodsquare: (
+    <span className="inline-flex items-center gap-2">
+      <span
+        aria-hidden="true"
+        className="h-4 w-4 shrink-0 rotate-45 border-[1.75px] border-current"
+      />
+      <span className="font-display text-[1.1rem] font-semibold tracking-[-0.01em]">
+        Woodsquare
+      </span>
+    </span>
+  ),
+  Canon: (
+    <span className="font-serif text-[1.5rem] font-bold tracking-[0.02em]">
+      Canon
+    </span>
+  ),
+  Printronix: (
+    <span className="font-display text-[1.05rem] font-bold tracking-[0.14em]">
+      PRINTRONIX
+    </span>
+  ),
+  BenQ: (
+    <span className="font-display text-[1.35rem] font-bold tracking-[0.04em]">
+      BenQ
+    </span>
+  ),
+  Realme: (
+    <span className="font-display text-[1.3rem] font-medium tracking-[-0.01em]">
+      realme
+    </span>
+  ),
+  Xiaomi: (
+    <span className="inline-flex items-center gap-2">
+      <span className="flex h-7 w-7 items-center justify-center rounded-lg border-[1.75px] border-current font-display text-xs font-bold tracking-tight">
+        mi
+      </span>
+      <span className="font-display text-[1.05rem] font-semibold tracking-tight">
+        Xiaomi
+      </span>
+    </span>
+  ),
+  Teachmint: (
+    <span className="font-display text-[1.15rem] font-semibold tracking-[-0.02em]">
+      teachmint
+    </span>
+  ),
+  Ocimum: (
+    <span className="font-display text-[1.15rem] font-semibold tracking-[0.08em]">
+      OCIMUM
+    </span>
+  ),
+};
 
 const PUBLIC_BRANDS = [
-  { src: teachmint, name: "Teachmint" },
-  { src: microtek, name: "Microtek" },
-  { src: ocimum, name: "Ocimum" },
-  { src: promark, name: "Promark" },
-  { src: hp, name: "HP" },
-  { src: dell, name: "Dell" },
-  { src: benq, name: "BenQ" },
+  "HP",
+  "Dell",
+  "Lenovo",
+  "Canon",
+  "Printronix",
+  "Microtek",
+  "Promark",
+  "Woodsquare",
+  "BenQ",
+  "Teachmint",
+  "Ocimum",
+  "ASUS",
 ];
 
 const PRIVATE_BRANDS = [
-  { src: hp, name: "HP" },
-  { src: dell, name: "Dell" },
-  { src: lenovo, name: "Lenovo" },
-  { src: asus, name: "ASUS" },
-  { src: realme, name: "Realme" },
-  { src: microtek, name: "Microtek" },
-  { src: mi, name: "Xiaomi" },
+  "HP",
+  "Dell",
+  "Lenovo",
+  "ASUS",
+  "Canon",
+  "Printronix",
+  "Microtek",
+  "Promark",
+  "Woodsquare",
+  "BenQ",
+  "Realme",
+  "Xiaomi",
 ];
 
 const COPY_BY_TYPE = {
@@ -41,12 +130,12 @@ const COPY_BY_TYPE = {
   PRIVATE: {
     heading: "OEM brands we carry",
     description:
-      "Enterprise computing, display, imaging, and power backup systems.",
+      "Computing, printing, display, power backup, and workspace brands.",
   },
   DEFAULT: {
-    heading: "Authorized OEM ecosystem",
+    heading: "OEM ecosystem",
     description:
-      "Direct partnerships with leading computing, display, and power brands.",
+      "Direct partnerships across computing, printing, display, power, and workspace brands.",
   },
 };
 
@@ -59,7 +148,7 @@ export default function BrandTrustStrip({ clientType }) {
       id="brands"
       className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
     >
-      <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
             Partners
@@ -74,25 +163,36 @@ export default function BrandTrustStrip({ clientType }) {
       </div>
 
       <Motion.div
-        className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7"
+        className="oem-marquee-wrapper relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.4 }}
       >
-        {brands.map((brand, index) => (
-          <div
-            key={`${brand.name}-${index}`}
-            className="flex h-20 items-center justify-center rounded-xl bg-white px-5 py-4 shadow-[0_1px_2px_rgba(12,29,44,0.04)] ring-1 ring-slate-900/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:bg-white/95 dark:ring-white/10"
-          >
-            <img
-              src={brand.src}
-              alt={brand.name}
-              className="max-h-8 w-auto object-contain opacity-90 transition-opacity hover:opacity-100"
-              loading="lazy"
-            />
-          </div>
-        ))}
+        <div className="oem-marquee-track">
+          {[0, 1].map((loopIndex) => (
+            <div
+              key={loopIndex}
+              aria-hidden={loopIndex === 1}
+              className="flex shrink-0 items-center gap-12 pr-12 sm:gap-16 sm:pr-16"
+            >
+              {brands.map((brand) => (
+                <div
+                  key={`${loopIndex}-${brand}`}
+                  aria-label={loopIndex === 0 ? brand : undefined}
+                  title={brand}
+                  className="flex h-14 shrink-0 select-none items-center justify-center whitespace-nowrap text-slate-700/85 transition-colors duration-200 hover:text-slate-950 dark:text-slate-300/80 dark:hover:text-white"
+                >
+                  {BRAND_MARKS[brand] || (
+                    <span className="font-display text-lg font-semibold tracking-tight">
+                      {brand}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </Motion.div>
     </section>
   );
