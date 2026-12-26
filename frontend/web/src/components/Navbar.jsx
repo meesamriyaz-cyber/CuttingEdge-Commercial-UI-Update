@@ -47,6 +47,7 @@ export default function Navbar() {
     cart?.items?.reduce((count, item) => count + Number(item.quantity || 0), 0) ||
     0;
 
+  const isHomePage = location.pathname === "/";
   const isAuthPage =
     location.pathname === "/login" || location.pathname === "/register";
   const isAdmin = user?.roles?.includes("admin");
@@ -68,7 +69,7 @@ export default function Navbar() {
         { label: "Services", to: "/services", show: true },
       ];
 
-  const navItems = isAuthPage ? [] : baseNavItems;
+  const navItems = isAuthPage || isHomePage ? [] : baseNavItems;
 
   const isActive = (to) =>
     location.pathname === to || location.pathname.startsWith(`${to}/`);

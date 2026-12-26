@@ -692,7 +692,7 @@ function CinemaHeroSection() {
           {[
             { value: "GeM", label: "Authorized Seller" },
             { value: "15+", label: "OEM Hardware Brands" },
-            { value: "75+", label: "Offices & Institutions" },
+            { value: "40+", label: "Offices & Institutions" },
             { value: "24h", label: "SLA Maintenance Response" },
           ].map((stat) => (
             <div key={stat.label} className="py-5 pr-4 sm:px-6 sm:first:pl-0">
