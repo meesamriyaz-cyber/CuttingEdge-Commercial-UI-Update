@@ -24,6 +24,8 @@ export default function ProductPhotoCard({
   aspectClass = "min-h-[340px]",
   animationDelay = 0,
 }) {
+  const isEditorial = imageMode === "editorial";
+
   return (
     <Motion.article
       role={onClick ? "button" : undefined}
@@ -47,11 +49,15 @@ export default function ProductPhotoCard({
         delay: Math.min(animationDelay, 0.35),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c] text-left shadow-[0_18px_48px_-28px_rgba(2,6,23,0.75)] transition-colors duration-300 hover:border-amber-400/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border text-left transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
+        isEditorial
+          ? "border-slate-900/12 bg-[#0c1d2c] text-white shadow-[0_14px_40px_-24px_rgba(12,29,44,0.28)] dark:border-white/10 dark:shadow-[0_18px_48px_-28px_rgba(2,6,23,0.75)]"
+          : "border-slate-900/10 bg-white text-slate-950 shadow-[0_12px_36px_-22px_rgba(12,29,44,0.12)] dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white dark:shadow-[0_18px_48px_-28px_rgba(2,6,23,0.75)]"
+      } hover:border-amber-500/45 dark:hover:border-amber-400/35 ${
         onClick ? "cursor-pointer" : ""
       } ${aspectClass}`}
     >
-      {imageMode === "editorial" ? (
+      {isEditorial ? (
         <>
           <img
             src={image}
@@ -71,14 +77,14 @@ export default function ProductPhotoCard({
               className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.06]"
             />
           </div>
-          {/* Soft dark vignette melting studio photo straight into the #0c1d2c body */}
+          {/* Soft vignette melting studio photo into white (light) or #0c1d2c (dark) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0c1d2c] via-[#0c1d2c]/65 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/65 to-transparent dark:from-[#0c1d2c] dark:via-[#0c1d2c]/65 dark:to-transparent"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,transparent_48%,rgba(11,28,44,0.28)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,transparent_52%,rgba(12,29,44,0.08)_100%)] dark:bg-[radial-gradient(circle_at_50%_40%,transparent_48%,rgba(11,28,44,0.28)_100%)]"
           />
         </div>
       )}
@@ -99,7 +105,11 @@ export default function ProductPhotoCard({
               }
             }}
             aria-label={`Open ${title}`}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#07131e]/65 text-white backdrop-blur-md transition-all duration-300 group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-slate-950"
+            className={`flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 ${
+              isEditorial
+                ? "border-white/25 bg-[#07131e]/65 text-white"
+                : "border-slate-900/15 bg-white/85 text-slate-800 dark:border-white/25 dark:bg-[#07131e]/65 dark:text-white"
+            }`}
           >
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </button>
@@ -109,23 +119,39 @@ export default function ProductPhotoCard({
       {/* Bottom editorial caption */}
       <div
         className={`relative z-10 flex flex-1 flex-col justify-end p-6 ${
-          imageMode === "editorial" ? "pt-24" : "pt-2"
+          isEditorial ? "pt-24" : "pt-2"
         }`}
       >
         {(indexLabel || kicker) && (
-          <p className="truncate font-mono text-[11px] font-medium tracking-wide text-amber-300/95">
+          <p
+            className={`truncate font-mono text-[11px] font-medium tracking-wide ${
+              isEditorial
+                ? "text-amber-300/95"
+                : "text-amber-700 dark:text-amber-300/95"
+            }`}
+          >
             {indexLabel}
             {indexLabel && kicker ? " · " : ""}
             {kicker}
           </p>
         )}
 
-        <h3 className="font-display mt-2 line-clamp-2 text-[1.35rem] font-semibold leading-[1.18] tracking-tight text-white">
+        <h3
+          className={`font-display mt-2 line-clamp-2 text-[1.35rem] font-semibold leading-[1.18] tracking-tight ${
+            isEditorial ? "text-white" : "text-slate-950 dark:text-white"
+          }`}
+        >
           {title}
         </h3>
 
         {description && (
-          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300/90">
+          <p
+            className={`mt-2 line-clamp-2 text-sm leading-relaxed ${
+              isEditorial
+                ? "text-slate-300/90"
+                : "text-slate-600 dark:text-slate-300/90"
+            }`}
+          >
             {description}
           </p>
         )}
@@ -148,7 +174,7 @@ export default function ProductPhotoCard({
       {/* Signature razor amber bottom rule on hover */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#38a3cc] to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-amber-600 to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
       />
     </Motion.article>
   );

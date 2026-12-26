@@ -28,7 +28,7 @@ export default function BrandMarquee() {
     <div className="relative mt-6 overflow-hidden w-full max-w-md">
       <div className="text-xs uppercase tracking-wider text-center lg:text-left mb-3">
         <h1
-          className="text-sm font-semibold bg-linear-to-r from-[#145b7d] via-[#1d6fa3] to-[#c2640c] dark:from-[#38a3cc] dark:via-[#7dd3fc] dark:to-[#f59e0b] bg-clip-text text-transparent"
+          className="text-sm font-semibold bg-linear-to-r from-amber-700 via-amber-600 to-amber-500 dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 bg-clip-text text-transparent"
         >
           Our Clients
         </h1>

@@ -61,7 +61,7 @@ export default function BrandTrustStrip({ clientType }) {
     >
       <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+          <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
             Partners
           </p>
           <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">

@@ -409,7 +409,7 @@ function DashboardHeroPanel({ dashboard }) {
   return (
     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] p-7 text-white shadow-[0_20px_50px_-24px_rgba(12,29,44,0.45)] ring-1 ring-white/10 sm:p-10 lg:p-12">
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-500/12 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#1e7aa3]/20 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-slate-400/10 blur-3xl" />
       <div className="relative z-10 grid gap-10 xl:grid-cols-[minmax(0,1fr)_340px] xl:items-center">
         <div>
           <p className="inline-flex items-center gap-2 font-mono text-xs text-amber-400">
@@ -686,9 +686,9 @@ function CinemaHeroSection() {
         </div>
       </Motion.div>
 
-      {/* Seamless Dal-Slate proof ribbon anchored to bottom edge */}
-      <div className="relative z-10 border-t border-white/10 bg-[#0c1d2c]/84 backdrop-blur-md">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-white/10 px-5 sm:grid-cols-4 sm:px-8 lg:px-12">
+      {/* Seamless proof ribbon anchored to bottom edge */}
+      <div className="relative z-10 border-t border-slate-900/10 bg-white/95 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#0c1d2c]/84">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-slate-900/10 px-5 dark:divide-white/10 sm:grid-cols-4 sm:px-8 lg:px-12">
           {[
             { value: "GeM", label: "Authorized Seller" },
             { value: "15+", label: "OEM Hardware Brands" },
@@ -696,10 +696,10 @@ function CinemaHeroSection() {
             { value: "24h", label: "SLA Maintenance Response" },
           ].map((stat) => (
             <div key={stat.label} className="py-5 pr-4 sm:px-6 sm:first:pl-0">
-              <div className="tabular-nums-mono text-xl font-semibold text-white sm:text-2xl">
+              <div className="tabular-nums-mono text-xl font-semibold text-slate-950 dark:text-white sm:text-2xl">
                 {stat.value}
               </div>
-              <div className="mt-0.5 text-xs text-slate-400">{stat.label}</div>
+              <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -817,7 +817,7 @@ export default function Home() {
             >
               <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
                 <div>
-                  <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+                  <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
                     Product Catalogue
                   </p>
                   <h2 className="font-display text-balance mt-2 text-[clamp(2rem,3.6vw,3rem)] font-semibold leading-[1.08] tracking-tight text-slate-950 dark:text-white">
@@ -850,7 +850,7 @@ export default function Home() {
                         {isActive && (
                           <Motion.span
                             layoutId="catalogue-tab-underline"
-                            className="absolute inset-x-0 -bottom-px h-[2px] bg-[#c2640c] dark:bg-amber-400"
+                            className="absolute inset-x-0 -bottom-px h-[2px] bg-amber-600 dark:bg-amber-400"
                             transition={{ type: "spring", stiffness: 420, damping: 36 }}
                           />
                         )}
@@ -873,44 +873,44 @@ export default function Home() {
                     <Link
                       key={product.title}
                       to="/products-guest"
-                      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c] text-white shadow-[0_18px_48px_-28px_rgba(2,6,23,0.75)] transition-colors duration-300 hover:border-amber-400/35"
+                      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-900/10 bg-white text-slate-950 shadow-[0_12px_36px_-22px_rgba(12,29,44,0.12)] transition-colors duration-300 hover:border-amber-500/45 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white dark:shadow-[0_18px_48px_-28px_rgba(2,6,23,0.75)] dark:hover:border-amber-400/35"
                     >
                       {/* Top-right circular affordance */}
-                      <div className="pointer-events-none absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#07131e]/65 text-white backdrop-blur-md transition-all duration-300 group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-slate-950">
+                      <div className="pointer-events-none absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/15 bg-white/85 text-slate-800 backdrop-blur-md transition-all duration-300 group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 dark:border-white/25 dark:bg-[#07131e]/65 dark:text-white dark:group-hover:border-amber-400 dark:group-hover:bg-amber-400">
                         <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                       </div>
 
-                      {/* Studio plate melted seamlessly into #0c1d2c */}
+                      {/* Studio plate melted seamlessly into white (light) or #0c1d2c (dark) */}
                       <div className="relative h-[220px] w-full shrink-0 overflow-hidden bg-[#f2f5f8]">
                         <div className="flex h-full w-full items-center justify-center p-6 pb-8">
                           <ProductVisual product={product} />
                         </div>
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0c1d2c] via-[#0c1d2c]/65 to-transparent"
+                          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/65 to-transparent dark:from-[#0c1d2c] dark:via-[#0c1d2c]/65 dark:to-transparent"
                         />
                         <div
                           aria-hidden="true"
-                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,transparent_48%,rgba(11,28,44,0.28)_100%)]"
+                          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,transparent_52%,rgba(12,29,44,0.08)_100%)] dark:bg-[radial-gradient(circle_at_50%_40%,transparent_48%,rgba(11,28,44,0.28)_100%)]"
                         />
                       </div>
 
                       <div className="relative z-10 flex flex-1 flex-col justify-end p-6 pt-2">
-                        <p className="truncate font-mono text-[11px] font-medium tracking-wide text-amber-300/95">
+                        <p className="truncate font-mono text-[11px] font-medium tracking-wide text-amber-700 dark:text-amber-300/95">
                           {String(index + 1).padStart(2, "0")} · {product.meta}
                         </p>
 
-                        <h3 className="font-display mt-2 text-xl font-semibold leading-snug tracking-tight text-white">
+                        <h3 className="font-display mt-2 text-xl font-semibold leading-snug tracking-tight text-slate-950 dark:text-white">
                           {product.title}
                         </h3>
 
-                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-300/90">
+                        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300/90">
                           {product.description}
                         </p>
 
                         {product.count != null && (
                           <div className="mt-auto pt-4">
-                            <span className="tabular-nums-mono text-[11px] text-slate-400">
+                            <span className="tabular-nums-mono text-[11px] text-slate-500 dark:text-slate-400">
                               {product.count} {product.count === 1 ? "listing" : "listings"}
                             </span>
                           </div>
@@ -919,7 +919,7 @@ export default function Home() {
 
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#38a3cc] to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-amber-600 to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
                       />
                     </Link>
                   ))}
@@ -929,7 +929,7 @@ export default function Home() {
               <div className="mt-10 flex justify-center">
                 <Link
                   to="/products-guest"
-                  className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-7 py-3 text-sm font-semibold text-slate-950 transition-all hover:border-slate-950 hover:bg-slate-950 hover:text-white dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-amber-400 dark:hover:bg-amber-400 dark:hover:text-slate-950"
+                  className="inline-flex items-center gap-2 rounded-full border border-slate-900/15 bg-white px-7 py-3 text-sm font-semibold text-slate-950 transition-all hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-amber-400 dark:hover:bg-amber-400 dark:hover:text-slate-950"
                 >
                   Open full catalogue
                   <ArrowRight className="h-4 w-4" />
@@ -942,17 +942,17 @@ export default function Home() {
               id="procurement"
               className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"
             >
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] p-7 text-white shadow-[0_20px_50px_-24px_rgba(12,29,44,0.45)] ring-1 ring-white/10 sm:p-10 lg:p-14">
-                <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 lg:flex-row lg:items-center">
+              <div className="relative overflow-hidden rounded-2xl bg-white p-7 text-slate-950 shadow-[0_18px_50px_-28px_rgba(12,29,44,0.14)] ring-1 ring-slate-900/10 transition-colors duration-300 dark:bg-gradient-to-br dark:from-[#0c1d2c] dark:via-[#12273a] dark:to-[#0a1926] dark:text-white dark:shadow-[0_20px_50px_-24px_rgba(12,29,44,0.45)] dark:ring-white/10 sm:p-10 lg:p-14">
+                <div className="flex flex-col justify-between gap-6 border-b border-slate-900/10 pb-8 dark:border-white/10 lg:flex-row lg:items-center">
                   <div className="flex items-center gap-4">
                     <img
                       src={gemLogo}
                       alt="GeM Authorized"
-                      className="h-10 w-auto rounded-md bg-white px-2.5 py-1 object-contain"
+                      className="h-10 w-auto rounded-md bg-white px-2.5 py-1 object-contain ring-1 ring-slate-900/10 dark:ring-0"
                     />
                     <div>
-                      <p className="font-mono text-xs text-amber-400">How We Work</p>
-                      <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                      <p className="font-mono text-xs text-amber-700 dark:text-amber-400">How We Work</p>
+                      <h2 className="font-display text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
                         Two paths, one platform.
                       </h2>
                     </div>
@@ -962,7 +962,7 @@ export default function Home() {
                   <div
                     role="tablist"
                     aria-label="Customer workflow"
-                    className="inline-flex rounded-full bg-white/10 p-1"
+                    className="inline-flex rounded-full bg-[#f4f6f8] p-1 ring-1 ring-slate-900/8 dark:bg-white/10 dark:ring-0"
                   >
                     {Object.values(WORKFLOW_TRACKS).map((item) => {
                       const active = activeTrack === item.id;
@@ -974,7 +974,9 @@ export default function Home() {
                           type="button"
                           onClick={() => setActiveTrack(item.id)}
                           className={`relative whitespace-nowrap rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                            active ? "text-slate-950" : "text-white/75 hover:text-white"
+                            active
+                              ? "text-slate-950"
+                              : "text-slate-600 hover:text-slate-950 dark:text-white/75 dark:hover:text-white"
                           }`}
                         >
                           {active && (
@@ -1001,16 +1003,16 @@ export default function Home() {
                     className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start"
                   >
                     <div className="lg:col-span-5">
-                      <p className="font-mono text-xs text-amber-400">{track.eyebrow}</p>
-                      <h3 className="font-display text-balance mt-3 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+                      <p className="font-mono text-xs text-amber-700 dark:text-amber-400">{track.eyebrow}</p>
+                      <h3 className="font-display text-balance mt-3 text-3xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl">
                         {track.headline}
                       </h3>
-                      <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                      <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
                         {track.description}
                       </p>
                       <Link
                         to={track.to}
-                        className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400"
+                        className="mt-8 inline-flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400"
                       >
                         {track.cta}
                         <ArrowRight className="h-4 w-4" />
@@ -1021,15 +1023,15 @@ export default function Home() {
                       {track.steps.map((step) => (
                         <div
                           key={step.index}
-                          className="rounded-2xl border border-white/10 bg-white/[0.04] p-6"
+                          className="rounded-2xl border border-slate-900/10 bg-[#f4f6f8] p-6 dark:border-white/10 dark:bg-white/[0.04]"
                         >
-                          <span className="tabular-nums-mono text-xs font-semibold text-amber-400">
+                          <span className="tabular-nums-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
                             {step.index}
                           </span>
-                          <h4 className="font-display mt-3 text-lg font-semibold text-white">
+                          <h4 className="font-display mt-3 text-lg font-semibold text-slate-950 dark:text-white">
                             {step.title}
                           </h4>
-                          <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                             {step.text}
                           </p>
                         </div>

@@ -49,7 +49,7 @@ export default function MyServiceQuotes() {
       return "text-red-600 dark:text-red-400";
     }
     const styles = {
-      SENT: "text-[#145b7d] dark:text-amber-300",
+      SENT: "text-amber-700 dark:text-amber-300",
       APPROVED: "text-emerald-700 dark:text-emerald-400",
       REJECTED: "text-red-600 dark:text-red-400",
     };

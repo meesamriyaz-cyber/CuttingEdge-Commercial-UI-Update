@@ -117,26 +117,26 @@ export default function HardwarePhotoStage() {
   return (
     <section
       id="hardware-showcase"
-      className="bg-gradient-to-b from-[#0c1d2c] to-[#091724] py-20 text-white sm:py-28"
+      className="bg-[#f4f6f8] py-20 text-slate-950 transition-colors duration-300 dark:bg-gradient-to-b dark:from-[#0c1d2c] dark:to-[#091724] dark:text-white sm:py-28"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-xs font-medium tracking-wide text-amber-400">
+            <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
               Hardware Portfolio
             </p>
-            <h2 className="font-display text-balance mt-3 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-white">
+            <h2 className="font-display text-balance mt-3 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-slate-950 dark:text-white">
               Built for institutional uptime.
             </h2>
           </div>
 
           <div className="flex flex-col items-start gap-3 md:items-end">
-            <p className="max-w-sm text-sm leading-relaxed text-slate-400 md:text-right">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400 md:text-right">
               Select any hardware discipline to inspect warranty, procurement, and deployment specifications.
             </p>
             <Link
               to="/products-guest"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-amber-400"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-950 transition-colors hover:text-amber-700 dark:text-white dark:hover:text-amber-400"
             >
               View full catalogue
               <ArrowUpRight className="h-4 w-4" />
@@ -192,7 +192,7 @@ export default function HardwarePhotoStage() {
               {/* Razor amber bottom rule on hover */}
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-[#38a3cc] to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
+                className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-amber-600 to-amber-400 transition-transform duration-500 group-hover:scale-x-100"
               />
             </Motion.button>
           ))}
@@ -208,7 +208,7 @@ export default function HardwarePhotoStage() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelected(null)}
-              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm dark:bg-black/70"
             />
             <Motion.aside
               role="dialog"
@@ -218,7 +218,7 @@ export default function HardwarePhotoStage() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 320, damping: 34 }}
-              className="relative z-10 flex h-full w-full max-w-lg flex-col overflow-y-auto border-l border-white/10 bg-[#0c1d2c] text-white shadow-2xl"
+              className="relative z-10 flex h-full w-full max-w-lg flex-col overflow-y-auto border-l border-slate-900/10 bg-white text-slate-950 shadow-2xl dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white"
             >
               <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#081521]">
                 <img
@@ -226,39 +226,39 @@ export default function HardwarePhotoStage() {
                   alt={selected.alt}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0c1d2c] via-transparent to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white/25 via-transparent to-black/25 dark:from-[#0c1d2c] dark:via-transparent dark:to-black/30" />
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
                   aria-label="Close specifications"
-                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-md transition-colors hover:bg-amber-400 hover:text-slate-950"
+                  className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/15 bg-white/85 text-slate-900 backdrop-blur-md transition-colors hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/20 dark:bg-black/45 dark:text-white dark:hover:bg-amber-400"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               <div className="flex flex-1 flex-col p-7 sm:p-8">
-                <p className="font-mono text-xs text-amber-400">
+                <p className="font-mono text-xs text-amber-700 dark:text-amber-400">
                   {selected.index} · {selected.kicker}
                 </p>
                 <h3
                   id="drawer-hardware-title"
-                  className="font-display mt-2 text-3xl font-semibold tracking-tight text-white"
+                  className="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white"
                 >
                   {selected.label}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {selected.summary}
                 </p>
 
-                <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
+                <dl className="mt-8 divide-y divide-slate-900/10 border-y border-slate-900/10 dark:divide-white/10 dark:border-white/10">
                   {selected.specs.map((spec) => (
                     <div
                       key={spec.label}
                       className="flex items-center justify-between gap-4 py-3.5 text-sm"
                     >
-                      <dt className="text-slate-400">{spec.label}</dt>
-                      <dd className="tabular-nums-mono font-medium text-white">
+                      <dt className="text-slate-500 dark:text-slate-400">{spec.label}</dt>
+                      <dd className="tabular-nums-mono font-medium text-slate-950 dark:text-white">
                         {spec.value}
                       </dd>
                     </div>
@@ -277,7 +277,7 @@ export default function HardwarePhotoStage() {
                   <Link
                     to="/login"
                     onClick={() => setSelected(null)}
-                    className="inline-flex flex-1 items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50"
+                    className="inline-flex flex-1 items-center justify-center rounded-full border border-slate-900/15 px-6 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-amber-500/60 dark:border-white/20 dark:text-white dark:hover:border-white/50"
                   >
                     Request quote
                   </Link>

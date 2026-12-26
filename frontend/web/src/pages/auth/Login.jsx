@@ -81,7 +81,7 @@ export default function Login() {
             className="flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-12"
           >
             <div className="mb-8">
-              <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+              <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
                 Secure Access
               </p>
               <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
@@ -147,7 +147,7 @@ export default function Login() {
               <div className="flex justify-end">
                 <Link
                   to="/forgot-password"
-                  className="text-sm font-medium text-[#145b7d] transition-colors hover:text-[#c2640c] dark:text-amber-400 dark:hover:text-amber-300"
+                  className="text-sm font-medium text-amber-700 transition-colors hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300"
                 >
                   Forgot password?
                 </Link>
@@ -169,7 +169,7 @@ export default function Login() {
               New here?{" "}
               <Link
                 to="/register"
-                className="font-semibold text-[#145b7d] transition-colors hover:text-[#c2640c] dark:text-amber-400 dark:hover:text-amber-300"
+                className="font-semibold text-amber-700 transition-colors hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300"
               >
                 Create an account
               </Link>

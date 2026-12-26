@@ -41,7 +41,7 @@ export default function ProductSpecDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+            className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm dark:bg-black/70"
           />
 
           <Motion.aside
@@ -52,7 +52,7 @@ export default function ProductSpecDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className="relative z-10 flex h-full w-full max-w-lg flex-col overflow-y-auto border-l border-white/10 bg-[#0c1d2c] text-white shadow-2xl"
+            className="relative z-10 flex h-full w-full max-w-lg flex-col overflow-y-auto border-l border-slate-900/10 bg-white text-slate-950 shadow-2xl dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white"
           >
             {/* Edge-to-edge top media stage */}
             <div
@@ -78,14 +78,18 @@ export default function ProductSpecDrawer({
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1d2c] via-[#0c1d2c]/15 to-black/25"
+                className={`pointer-events-none absolute inset-0 ${
+                  imageMode === "editorial"
+                    ? "bg-gradient-to-t from-white/30 via-transparent to-black/20 dark:from-[#0c1d2c] dark:via-[#0c1d2c]/15 dark:to-black/25"
+                    : "bg-gradient-to-t from-white via-white/15 to-transparent dark:from-[#0c1d2c] dark:via-[#0c1d2c]/15 dark:to-black/25"
+                }`}
               />
 
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close specifications"
-                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/50 text-white backdrop-blur-md transition-colors hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-slate-900/15 bg-white/85 text-slate-900 backdrop-blur-md transition-colors hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/25 dark:bg-black/50 dark:text-white dark:hover:border-amber-400 dark:hover:bg-amber-400"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -94,7 +98,7 @@ export default function ProductSpecDrawer({
             {/* Body & Spec Ledger */}
             <div className="flex flex-1 flex-col p-7 sm:p-8">
               {(indexLabel || kicker) && (
-                <p className="font-mono text-xs font-medium tracking-wide text-amber-400">
+                <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
                   {indexLabel}
                   {indexLabel && kicker ? " · " : ""}
                   {kicker}
@@ -103,26 +107,26 @@ export default function ProductSpecDrawer({
 
               <h2
                 id="product-spec-drawer-title"
-                className="font-display mt-2 text-3xl font-semibold leading-tight tracking-tight text-white"
+                className="font-display mt-2 text-3xl font-semibold leading-tight tracking-tight text-slate-950 dark:text-white"
               >
                 {title}
               </h2>
 
               {description && (
-                <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                   {description}
                 </p>
               )}
 
               {specs.length > 0 && (
-                <dl className="mt-7 divide-y divide-white/10 border-y border-white/10">
+                <dl className="mt-7 divide-y divide-slate-900/10 border-y border-slate-900/10 dark:divide-white/10 dark:border-white/10">
                   {specs.map((spec) => (
                     <div
                       key={spec.label}
                       className="flex items-center justify-between gap-4 py-3.5 text-sm"
                     >
-                      <dt className="text-slate-400">{spec.label}</dt>
-                      <dd className="tabular-nums-mono text-right font-medium text-white">
+                      <dt className="text-slate-500 dark:text-slate-400">{spec.label}</dt>
+                      <dd className="tabular-nums-mono text-right font-medium text-slate-950 dark:text-white">
                         {spec.value}
                       </dd>
                     </div>
@@ -149,7 +153,7 @@ export default function ProductSpecDrawer({
                     <button
                       type="button"
                       onClick={secondaryAction.onClick}
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-white/50"
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-slate-900/15 px-6 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-amber-500/60 dark:border-white/20 dark:text-white dark:hover:border-white/50"
                     >
                       {secondaryAction.label}
                     </button>

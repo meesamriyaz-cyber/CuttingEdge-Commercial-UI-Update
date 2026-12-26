@@ -70,16 +70,16 @@ export default function ReviewsList({
   return (
     <div className="min-w-0 space-y-6">
       {summary && summary.totalReviews > 0 && (
-        <div className="min-w-0 rounded-2xl border border-white/10 bg-[#081521] p-5 sm:p-6">
+        <div className="min-w-0 rounded-2xl border border-slate-900/10 bg-[#f4f6f8] p-5 dark:border-white/10 dark:bg-[#081521] sm:p-6">
           <div className="flex min-w-0 flex-col gap-8 md:flex-row">
             <div className="min-w-0 text-center md:text-left">
-              <div className="font-display tabular-nums-mono mb-2 text-5xl font-bold text-white">
+              <div className="font-display tabular-nums-mono mb-2 text-5xl font-bold text-slate-950 dark:text-white">
                 {summary.averageRating.toFixed(1)}
               </div>
               <div className="mb-2 flex items-center justify-center gap-0.5 md:justify-start">
                 {renderStars(Math.round(summary.averageRating))}
               </div>
-              <p className="tabular-nums-mono text-xs text-slate-400">
+              <p className="tabular-nums-mono text-xs text-slate-500 dark:text-slate-400">
                 Based on {summary.totalReviews} review{summary.totalReviews !== 1 ? "s" : ""}
               </p>
             </div>
@@ -87,18 +87,18 @@ export default function ReviewsList({
             <div className="min-w-0 flex-1 self-center">
               {[5, 4, 3, 2, 1].map((star) => (
                 <div key={star} className="mb-2 flex items-center gap-3 last:mb-0">
-                  <span className="tabular-nums-mono w-4 text-xs font-medium text-slate-300">
+                  <span className="tabular-nums-mono w-4 text-xs font-medium text-slate-700 dark:text-slate-300">
                     {star}
                   </span>
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-900/10 dark:bg-white/10">
                     <motion.div
                       initial={{ width: 0 }}
                       animate={{ width: `${getPercentage(summary.distribution[star])}%` }}
                       transition={{ duration: 0.5, delay: star * 0.06 }}
-                      className="h-full rounded-full bg-amber-400"
+                      className="h-full rounded-full bg-amber-500 dark:bg-amber-400"
                     />
                   </div>
-                  <span className="tabular-nums-mono w-8 text-right text-xs text-slate-400">
+                  <span className="tabular-nums-mono w-8 text-right text-xs text-slate-500 dark:text-slate-400">
                     {summary.distribution[star]}
                   </span>
                 </div>
@@ -121,7 +121,7 @@ export default function ReviewsList({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: -16 }}
                 transition={{ delay: index * 0.04 }}
-                className="min-w-0 rounded-2xl border border-white/10 bg-[#081521] p-5 sm:p-6"
+                className="min-w-0 rounded-2xl border border-slate-900/10 bg-[#f4f6f8] p-5 dark:border-white/10 dark:bg-[#081521] sm:p-6"
               >
                 <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div className="flex min-w-0 items-center gap-3">
@@ -129,15 +129,15 @@ export default function ReviewsList({
                       {review.user?.name?.charAt(0).toUpperCase() || "U"}
                     </div>
                     <div className="min-w-0">
-                      <p className="break-words text-sm font-semibold text-white [overflow-wrap:anywhere]">
+                      <p className="break-words text-sm font-semibold text-slate-950 dark:text-white [overflow-wrap:anywhere]">
                         {review.user?.name || "Anonymous"}
                       </p>
                       <div className="flex flex-wrap items-center gap-2">
                         <div className="flex items-center gap-0.5">
                           {renderStars(review.rating)}
                         </div>
-                        <span className="text-xs text-slate-500">/</span>
-                        <span className="text-xs text-slate-400">
+                        <span className="text-xs text-slate-400 dark:text-slate-500">/</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">
                           {formatDate(review.createdAt)}
                         </span>
                       </div>
@@ -197,12 +197,12 @@ export default function ReviewsList({
                 </div>
 
                 {review.title && (
-                  <h4 className="mb-2 break-words font-semibold text-white [overflow-wrap:anywhere]">
+                  <h4 className="mb-2 break-words font-semibold text-slate-950 dark:text-white [overflow-wrap:anywhere]">
                     {review.title}
                   </h4>
                 )}
 
-                <p className="mb-4 break-words leading-relaxed text-slate-300 [overflow-wrap:anywhere]">
+                <p className="mb-4 break-words leading-relaxed text-slate-600 dark:text-slate-300 [overflow-wrap:anywhere]">
                   {review.comment}
                 </p>
 
@@ -213,7 +213,7 @@ export default function ReviewsList({
                         key={imgIndex}
                         type="button"
                         onClick={() => setLightboxImage(img.url)}
-                        className="overflow-hidden rounded-lg border border-white/15 transition-opacity hover:opacity-90"
+                        className="overflow-hidden rounded-lg border border-slate-900/10 transition-opacity hover:opacity-90 dark:border-white/15"
                       >
                         <img
                           src={img.url}
@@ -225,12 +225,12 @@ export default function ReviewsList({
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-900/10 pt-4 dark:border-white/10">
                   <button
                     type="button"
                     onClick={() => handleHelpful(review._id, true)}
                     disabled={helpfulLoading === review._id}
-                    className="flex items-center gap-2 text-sm tabular-nums text-slate-300 transition-colors hover:text-amber-300 disabled:opacity-50"
+                    className="flex items-center gap-2 text-sm tabular-nums text-slate-600 transition-colors hover:text-amber-700 disabled:opacity-50 dark:text-slate-300 dark:hover:text-amber-300"
                   >
                     <ThumbsUp className="h-4 w-4" />
                     Helpful ({review.helpfulVotes || 0})
@@ -238,7 +238,7 @@ export default function ReviewsList({
                   <button
                     type="button"
                     onClick={handleReport}
-                    className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+                    className="flex items-center gap-2 text-sm text-slate-500 transition-colors hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
                   >
                     <Flag className="h-4 w-4" />
                     Report
@@ -251,13 +251,13 @@ export default function ReviewsList({
 
         {reviews.length === 0 && (
           <div className="py-12 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-[#081521]">
-              <Star className="h-8 w-8 text-slate-500" />
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-slate-900/10 bg-[#f4f6f8] dark:border-white/10 dark:bg-[#081521]">
+              <Star className="h-8 w-8 text-slate-400 dark:text-slate-500" />
             </div>
-            <h3 className="mb-2 text-lg font-semibold text-white">
+            <h3 className="mb-2 text-lg font-semibold text-slate-950 dark:text-white">
               No reviews yet
             </h3>
-            <p className="text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Be the first to review this product.
             </p>
           </div>

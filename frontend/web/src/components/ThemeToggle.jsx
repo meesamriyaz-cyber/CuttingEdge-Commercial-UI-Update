@@ -21,7 +21,7 @@ export default function ThemeToggle() {
     <div className="relative">
       <Motion.button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/12 bg-white/75 text-slate-700 backdrop-blur-md transition-colors hover:border-[#145b7d]/40 hover:text-[#145b7d] dark:border-white/10 dark:bg-[#0b131e]/75 dark:text-slate-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
+        className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-900/12 bg-white/85 text-slate-700 backdrop-blur-md transition-colors hover:border-amber-500/50 hover:text-amber-700 dark:border-white/10 dark:bg-[#0c1d2c]/85 dark:text-slate-200 dark:hover:border-amber-400/40 dark:hover:text-amber-300"
         aria-label="Toggle theme"
         title="Switch theme"
         variants={themeToggleVariants}
@@ -67,7 +67,7 @@ export default function ThemeToggle() {
                     }}
                     className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[#145b7d]/12 text-[#0f4d6b] dark:bg-amber-400/15 dark:text-amber-300"
+                        ? "bg-amber-50 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300"
                         : "text-slate-700 hover:bg-slate-900/5 dark:text-slate-300 dark:hover:bg-white/5"
                     }`}
                   >

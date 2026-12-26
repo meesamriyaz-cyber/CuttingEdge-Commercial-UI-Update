@@ -144,11 +144,11 @@ export default function ProductList() {
           <div className="shimmer-skeleton h-14 w-full border-y border-slate-900/10 dark:border-white/10" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c]">
-                <div className="shimmer-skeleton h-[220px] w-full opacity-25" />
+              <div key={i} className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white dark:border-white/10 dark:bg-[#0c1d2c]">
+                <div className="shimmer-skeleton h-[220px] w-full opacity-50 dark:opacity-25" />
                 <div className="space-y-3 p-6">
-                  <div className="shimmer-skeleton h-3 w-28 opacity-20" />
-                  <div className="shimmer-skeleton h-6 w-3/4 opacity-20" />
+                  <div className="shimmer-skeleton h-3 w-28 opacity-40 dark:opacity-20" />
+                  <div className="shimmer-skeleton h-6 w-3/4 opacity-40 dark:opacity-20" />
                 </div>
               </div>
             ))}
@@ -219,7 +219,7 @@ export default function ProductList() {
                 aria-label="Gallery view"
                 className={`p-1.5 transition-colors ${
                   viewMode === "grid"
-                    ? "text-[#c2640c] dark:text-amber-400"
+                    ? "text-amber-700 dark:text-amber-400"
                     : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -231,7 +231,7 @@ export default function ProductList() {
                 aria-label="Index view"
                 className={`p-1.5 transition-colors ${
                   viewMode === "list"
-                    ? "text-[#c2640c] dark:text-amber-400"
+                    ? "text-amber-700 dark:text-amber-400"
                     : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -242,11 +242,11 @@ export default function ProductList() {
         />
 
         {filteredProducts.length === 0 ? (
-          <div className="rounded-2xl border border-white/10 bg-[#0c1d2c] py-20 text-center text-white">
+          <div className="rounded-2xl border border-slate-900/10 bg-white py-20 text-center text-slate-950 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
             <h3 className="font-display text-2xl font-semibold">
               {searchTerm ? "No matching products" : "No products available"}
             </h3>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               {searchTerm
                 ? `No products match "${searchTerm}".`
                 : "Products visible to this account will appear here."}
@@ -281,7 +281,7 @@ export default function ProductList() {
                   onOpenFull={() => navigate(`/products/${product._id}`)}
                   footerMeta={
                     <div className="flex items-baseline gap-2">
-                      <span className="tabular-nums-mono text-base font-semibold text-white">
+                      <span className="tabular-nums-mono text-base font-semibold text-slate-950 dark:text-white">
                         {isGovt
                           ? "Quote basis"
                           : PRICE_FORMATTER.format(product.price || 0)}
@@ -289,7 +289,9 @@ export default function ProductList() {
                       {!isGovt && (
                         <span
                           className={`text-[11px] font-medium ${
-                            inStock ? "text-emerald-400" : "text-red-400"
+                            inStock
+                              ? "text-emerald-700 dark:text-emerald-400"
+                              : "text-red-600 dark:text-red-400"
                           }`}
                         >
                           {inStock ? `${product.stock} left` : "Out"}
@@ -327,7 +329,7 @@ export default function ProductList() {
             })}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c] divide-y divide-white/10 text-white">
+          <div className="divide-y divide-slate-900/10 overflow-hidden rounded-2xl border border-slate-900/10 bg-white text-slate-950 shadow-[0_12px_36px_-22px_rgba(12,29,44,0.12)] dark:divide-white/10 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
             {filteredProducts.map((product, index) => (
               <div
                 key={product._id}
@@ -335,9 +337,9 @@ export default function ProductList() {
                   setSelectedProduct(product);
                   setSelectedIndex(String(index + 1).padStart(2, "0"));
                 }}
-                className="group grid cursor-pointer items-center gap-4 px-4 py-4 transition-colors hover:bg-[#12273a] md:grid-cols-[44px_92px_minmax(0,1fr)_160px_auto] md:gap-5 md:px-6"
+                className="group grid cursor-pointer items-center gap-4 px-4 py-4 transition-colors hover:bg-[#f4f6f8] dark:hover:bg-[#12273a] md:grid-cols-[44px_92px_minmax(0,1fr)_160px_auto] md:gap-5 md:px-6"
               >
-                <span className="hidden tabular-nums-mono text-xs text-amber-400/90 md:block">
+                <span className="hidden tabular-nums-mono text-xs text-amber-700 dark:text-amber-400/90 md:block">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
@@ -351,21 +353,21 @@ export default function ProductList() {
                 </div>
 
                 <div className="min-w-0">
-                  <span className="font-mono text-[11px] text-amber-300">
+                  <span className="font-mono text-[11px] text-amber-700 dark:text-amber-300">
                     {product.category || "Catalogue item"}
                   </span>
-                  <h3 className="font-display mt-0.5 text-base font-semibold text-white transition-colors group-hover:text-amber-300">
+                  <h3 className="font-display mt-0.5 text-base font-semibold text-slate-950 transition-colors group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300">
                     {product.name}
                   </h3>
                   {product.description && (
-                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
+                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
                       {product.description}
                     </p>
                   )}
                 </div>
 
                 <div className="md:text-right">
-                  <div className="tabular-nums-mono text-sm font-semibold text-white">
+                  <div className="tabular-nums-mono text-sm font-semibold text-slate-950 dark:text-white">
                     {isGovt
                       ? "Quote basis"
                       : PRICE_FORMATTER.format(product.price || 0)}
@@ -374,8 +376,8 @@ export default function ProductList() {
                     <p
                       className={`mt-0.5 text-[11px] ${
                         Number(product.stock || 0) > 0
-                          ? "text-emerald-400"
-                          : "text-red-400"
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-red-600 dark:text-red-400"
                       }`}
                     >
                       {Number(product.stock || 0) > 0
@@ -414,7 +416,7 @@ export default function ProductList() {
                   <Link
                     to={`/products/${product._id}`}
                     aria-label={`Open ${product.name}`}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-slate-200 transition-colors hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/15 text-slate-700 transition-colors hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/20 dark:text-slate-200 dark:hover:border-amber-400 dark:hover:bg-amber-400"
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>

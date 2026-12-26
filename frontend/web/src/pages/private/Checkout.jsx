@@ -302,7 +302,7 @@ export default function Checkout() {
                         {selectedAddress.label}
                       </span>
                       {selectedAddress.isDefault && (
-                        <span className="tabular-nums-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#145b7d] dark:text-amber-400">
+                        <span className="tabular-nums-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
                           Default
                         </span>
                       )}

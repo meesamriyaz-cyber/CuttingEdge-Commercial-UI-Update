@@ -70,7 +70,7 @@ export default function MyEnquiries() {
   const getStatusClass = (status = "NEW") => {
     switch (status) {
       case "NEW":
-        return "text-[#145b7d] dark:text-amber-300";
+        return "text-amber-700 dark:text-amber-300";
       case "IN_REVIEW":
         return "text-amber-700 dark:text-amber-400";
       case "QUOTED":
@@ -142,7 +142,7 @@ export default function MyEnquiries() {
                 setSelectedEnquiry(item);
                 setShowRequirements(true);
               }}
-              className="text-xs font-semibold text-[#145b7d] transition hover:text-slate-950 dark:text-amber-400 dark:hover:text-amber-300"
+              className="text-xs font-semibold text-amber-700 transition hover:text-slate-950 dark:text-amber-400 dark:hover:text-amber-300"
             >
               Requirements
             </button>

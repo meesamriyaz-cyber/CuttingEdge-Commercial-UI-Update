@@ -137,7 +137,7 @@ export default function ServicesList() {
       <div className="grid gap-6 border-b border-slate-900/10 pb-8 dark:border-white/10 sm:grid-cols-2 lg:grid-cols-4">
         {SERVICE_STEPS.map((step) => (
           <div key={step.title}>
-            <span className="tabular-nums-mono text-xs font-semibold text-[#c2640c] dark:text-amber-400">
+            <span className="tabular-nums-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
               {step.index}
             </span>
             <h2 className="font-display mt-1 text-sm font-semibold text-slate-950 dark:text-white">
@@ -174,7 +174,7 @@ export default function ServicesList() {
             ? [...Array(4)].map((_, i) => (
                 <div
                   key={i}
-                  className="shimmer-skeleton min-h-[340px] rounded-2xl bg-[#0c1d2c] opacity-35"
+                  className="shimmer-skeleton min-h-[340px] rounded-2xl bg-slate-200/70 dark:bg-[#0c1d2c] dark:opacity-35"
                 />
               ))
             : filteredServices.map((service, idx) => {
@@ -223,11 +223,11 @@ export default function ServicesList() {
         </div>
 
         {!loading && filteredServices.length === 0 && (
-          <div className="rounded-2xl border border-white/10 bg-[#0c1d2c] py-20 text-center text-white">
+          <div className="rounded-2xl border border-slate-900/10 bg-white py-20 text-center text-slate-950 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
             <h3 className="font-display text-2xl font-semibold">
               No services match right now
             </h3>
-            <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
+            <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
               {services.length === 0
                 ? "Services will appear here once connected to your backend inventory."
                 : "Try clearing your search or selecting another category."}

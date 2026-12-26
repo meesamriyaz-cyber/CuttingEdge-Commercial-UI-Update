@@ -96,7 +96,7 @@ export default function AdminQuoteDetails() {
         <h2 className="font-mono text-2xl font-bold tabular-nums text-slate-900 dark:text-white">
           Quote #{quote.quoteNumber || quote._id.slice(-6).toUpperCase()}
         </h2>
-        <span className="inline-flex items-center rounded-md border border-[#145b7d]/25 bg-[#f4f6f8] px-2.5 py-1 text-xs font-semibold text-[#145b7d] dark:border-amber-400/30 dark:bg-[#12273a]/75 dark:text-amber-300">
+        <span className="inline-flex items-center rounded-md border border-amber-600/25 bg-[#f4f6f8] px-2.5 py-1 text-xs font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-[#12273a]/75 dark:text-amber-300">
           {quote.status}
         </span>
       </div>

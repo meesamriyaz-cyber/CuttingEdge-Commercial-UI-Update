@@ -39,7 +39,7 @@ export default function MyServiceEnquiries() {
   const getStatusStyle = (status) => {
     const styles = {
       NEW: "text-slate-600 dark:text-slate-300",
-      IN_PROGRESS: "text-[#145b7d] dark:text-amber-300",
+      IN_PROGRESS: "text-amber-700 dark:text-amber-300",
       QUOTED: "text-emerald-700 dark:text-emerald-400",
       COMPLETED: "text-amber-700 dark:text-amber-400",
       CLOSED: "text-red-600 dark:text-red-400",

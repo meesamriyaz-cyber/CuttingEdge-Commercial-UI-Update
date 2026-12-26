@@ -87,7 +87,7 @@ export default function Register() {
             className="flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-10"
           >
             <div className="mb-7">
-              <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+              <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
                 Account Setup
               </p>
               <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
@@ -138,7 +138,7 @@ export default function Register() {
                           : "bg-slate-100/80 text-slate-900 ring-1 ring-slate-900/6 hover:bg-slate-100 dark:bg-[#081521] dark:text-white dark:ring-white/10 dark:hover:bg-white/[0.08]"
                       }`}
                     >
-                      <Icon className={`h-5 w-5 ${active ? "text-amber-400 dark:text-slate-950" : "text-[#145b7d] dark:text-amber-400"}`} />
+                      <Icon className={`h-5 w-5 ${active ? "text-amber-400 dark:text-slate-950" : "text-amber-700 dark:text-amber-400"}`} />
                       <h2 className="font-display mt-3 text-sm font-semibold">
                         {type.title}
                       </h2>
@@ -224,7 +224,7 @@ export default function Register() {
               Already registered?{" "}
               <Link
                 to="/login"
-                className="font-semibold text-[#145b7d] transition-colors hover:text-[#c2640c] dark:text-amber-400 dark:hover:text-amber-300"
+                className="font-semibold text-amber-700 transition-colors hover:text-amber-800 dark:text-amber-400 dark:hover:text-amber-300"
               >
                 Sign in
               </Link>

@@ -132,7 +132,7 @@ export default function ProductRecommendations({
     <section className={`py-4 ${className}`}>
       <div className="mb-8 flex flex-col gap-4 border-b border-slate-900/10 pb-6 dark:border-white/10 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="font-mono text-xs font-medium tracking-wide text-[#c2640c] dark:text-amber-400">
+          <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
             Recommended
           </p>
           <h2 className="font-display mt-2 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
@@ -145,7 +145,7 @@ export default function ProductRecommendations({
 
         <Link
           to="/products/all"
-          className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-slate-950 transition-colors hover:text-[#c2640c] dark:text-white dark:hover:text-amber-400 md:self-auto"
+          className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-slate-950 transition-colors hover:text-amber-700 dark:text-white dark:hover:text-amber-400 md:self-auto"
         >
           View all products
           <ArrowUpRight className="h-4 w-4" />
@@ -157,12 +157,12 @@ export default function ProductRecommendations({
           ? Array.from({ length: Math.min(limit, 3) }).map((_, index) => (
               <div
                 key={index}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c]"
+                className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white dark:border-white/10 dark:bg-[#0c1d2c]"
               >
-                <div className="shimmer-skeleton h-[220px] w-full opacity-25" />
+                <div className="shimmer-skeleton h-[220px] w-full opacity-50 dark:opacity-25" />
                 <div className="space-y-3 p-6">
-                  <div className="shimmer-skeleton h-3 w-24 opacity-20" />
-                  <div className="shimmer-skeleton h-6 w-3/4 opacity-20" />
+                  <div className="shimmer-skeleton h-3 w-24 opacity-40 dark:opacity-20" />
+                  <div className="shimmer-skeleton h-6 w-3/4 opacity-40 dark:opacity-20" />
                 </div>
               </div>
             ))
@@ -185,7 +185,7 @@ export default function ProductRecommendations({
                   }}
                   onOpenFull={() => navigate(`/products/${product._id}`)}
                   footerMeta={
-                    <span className="tabular-nums-mono text-base font-semibold text-white">
+                    <span className="tabular-nums-mono text-base font-semibold text-slate-950 dark:text-white">
                       {isGovt
                         ? "Quote basis"
                         : PRICE_FORMATTER.format(product.price || 0)}

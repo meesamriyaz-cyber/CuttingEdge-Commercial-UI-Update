@@ -104,7 +104,7 @@ const DataTable = ({
 
     return sortConfig.direction === "asc" ? (
       <svg
-        className="w-4 h-4 text-[#145b7d] dark:text-amber-400"
+        className="w-4 h-4 text-amber-700 dark:text-amber-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -118,7 +118,7 @@ const DataTable = ({
       </svg>
     ) : (
       <svg
-        className="w-4 h-4 text-[#145b7d] dark:text-amber-400"
+        className="w-4 h-4 text-amber-700 dark:text-amber-400"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"
@@ -258,7 +258,7 @@ const DataTable = ({
         {isLoading ? (
           <div className="p-6 text-center">
             <div className="flex items-center justify-center gap-3">
-              <div className="animate-spin h-5 w-5 border-b-2 border-[#145b7d] dark:border-amber-400 rounded-full" />
+              <div className="animate-spin h-5 w-5 border-b-2 border-amber-600 dark:border-amber-400 rounded-full" />
               <span className="text-text-muted">Loading data...</span>
             </div>
           </div>

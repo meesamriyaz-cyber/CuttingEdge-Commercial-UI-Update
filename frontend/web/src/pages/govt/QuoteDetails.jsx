@@ -114,7 +114,7 @@ export default function QuoteDetails() {
         <div className="min-h-screen bg-page px-4 py-12">
           <div className="mx-auto max-w-4xl">
             <div className="theme-card rounded-[24px] p-10 text-center">
-              <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-[#145b7d] border-t-transparent dark:border-amber-400 dark:border-t-transparent" />
+              <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-amber-600 border-t-transparent dark:border-amber-400 dark:border-t-transparent" />
               <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
                 Loading quote...
               </p>
@@ -294,7 +294,7 @@ export default function QuoteDetails() {
                           ? "text-emerald-600 dark:text-emerald-400"
                           : displayStatus === "REJECTED" || displayStatus === "EXPIRED"
                             ? "text-red-600 dark:text-red-400"
-                            : "text-[#145b7d] dark:text-[#7dd3fc]"
+                            : "text-amber-700 dark:text-amber-300"
                       }`}
                     >
                       {displayStatus}
@@ -491,7 +491,7 @@ export default function QuoteDetails() {
           {/* Action Buttons for Quote Decision - Hidden when printing */}
           {canDecide && (
             <div className="px-4 pb-6 sm:px-8 sm:pb-8 print:hidden">
-              <div className="rounded-xl border border-[#1d6fa3]/30 bg-[#145b7d]/10 p-6 dark:border-[#38a3cc]/30 dark:bg-[#145b7d]/15">
+              <div className="rounded-xl border border-amber-600/25 bg-amber-50/70 p-6 dark:border-amber-400/25 dark:bg-amber-400/10">
                 <h4 className="mb-4 font-bold text-slate-900 dark:text-white">Quote Actions</h4>
                 <div className="flex flex-col gap-3 sm:flex-row">
                   <button

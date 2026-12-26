@@ -88,7 +88,7 @@ export default function PostLoginVerification() {
             className="flex flex-col justify-center px-5 py-8 sm:px-10 sm:py-12"
           >
             <div className="mb-7">
-              <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+              <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
                 Verification Code
               </p>
               <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">

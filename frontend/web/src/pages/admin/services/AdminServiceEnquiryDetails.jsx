@@ -9,7 +9,7 @@ import { toast } from "react-hot-toast";
 const STATUSES = ["NEW", "IN_PROGRESS", "QUOTED", "COMPLETED", "CLOSED"];
 
 const STATUS_BADGES = {
-  NEW: "border-[#1d6fa3]/30 bg-[#145b7d]/10 text-[#145b7d] dark:border-[#38a3cc]/30 dark:bg-[#145b7d]/25 dark:text-[#7dd3fc]",
+  NEW: "border-amber-600/30 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300",
   IN_PROGRESS:
     "border-amber-600/30 bg-amber-500/10 text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200",
   QUOTED:

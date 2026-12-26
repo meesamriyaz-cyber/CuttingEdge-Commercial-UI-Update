@@ -12,7 +12,7 @@ function getQuoteStatusClass(status) {
     case "EXPIRED":
       return "border-red-300/70 bg-red-50 text-red-800 dark:border-red-500/30 dark:bg-red-950/35 dark:text-red-300";
     case "SENT":
-      return "border-[#145b7d]/25 bg-[#f4f6f8] text-[#145b7d] dark:border-amber-400/30 dark:bg-[#12273a]/75 dark:text-amber-300";
+      return "border-amber-600/25 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300";
     default:
       return "border-slate-300/70 bg-slate-100 text-slate-700 dark:border-white/10 dark:bg-[#12273a] dark:text-slate-300";
   }

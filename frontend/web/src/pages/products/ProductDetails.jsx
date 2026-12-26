@@ -186,7 +186,7 @@ export default function ProductDetails() {
         className={`h-4 w-4 ${
           index < rating
             ? "fill-amber-400 text-amber-400"
-            : "text-slate-700"
+            : "text-slate-300 dark:text-slate-700"
         }`}
       />
     ));
@@ -196,11 +196,11 @@ export default function ProductDetails() {
       <div className="min-h-screen bg-page px-4 py-16 sm:px-6">
         <div className="mx-auto max-w-[1440px]">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-            <div className="shimmer-skeleton aspect-square rounded-2xl bg-[#0c1d2c] opacity-30 lg:aspect-[5/4]" />
-            <div className="space-y-4 rounded-2xl border border-white/10 bg-[#0c1d2c] p-8">
-              <div className="shimmer-skeleton h-4 w-32 opacity-20" />
-              <div className="shimmer-skeleton h-10 w-4/5 opacity-20" />
-              <div className="shimmer-skeleton h-28 w-full opacity-15" />
+            <div className="shimmer-skeleton aspect-square rounded-2xl bg-slate-200/70 dark:bg-[#0c1d2c] dark:opacity-30 lg:aspect-[5/4]" />
+            <div className="space-y-4 rounded-2xl border border-slate-900/10 bg-white p-8 dark:border-white/10 dark:bg-[#0c1d2c]">
+              <div className="shimmer-skeleton h-4 w-32 opacity-50 dark:opacity-20" />
+              <div className="shimmer-skeleton h-10 w-4/5 opacity-50 dark:opacity-20" />
+              <div className="shimmer-skeleton h-28 w-full opacity-40 dark:opacity-15" />
             </div>
           </div>
         </div>
@@ -211,12 +211,12 @@ export default function ProductDetails() {
   if (error) {
     return (
       <div className="min-h-screen bg-page px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-lg rounded-2xl border border-white/10 bg-[#0c1d2c] p-10 text-center text-white">
-          <AlertTriangle className="mx-auto h-9 w-9 text-red-400" />
+        <div className="mx-auto max-w-lg rounded-2xl border border-slate-900/10 bg-white p-10 text-center text-slate-950 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
+          <AlertTriangle className="mx-auto h-9 w-9 text-red-500 dark:text-red-400" />
           <h1 className="font-display mt-4 text-2xl font-semibold">
             Error loading product
           </h1>
-          <p className="mt-2 text-sm text-slate-400">{error}</p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{error}</p>
           <Button onClick={() => navigate(-1)} className="mt-6 gap-2 rounded-full">
             <ArrowLeft size={16} />
             Go Back
@@ -248,17 +248,17 @@ export default function ProductDetails() {
       <div className="mx-auto max-w-[1440px] min-w-0">
         <button
           onClick={() => navigate(-1)}
-          className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#0c1d2c] px-4 py-2 text-sm font-medium text-white transition hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-slate-900/12 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/15 dark:bg-[#0c1d2c] dark:text-white dark:hover:border-amber-400 dark:hover:bg-amber-400"
         >
           <ArrowLeft size={15} />
           Back to catalogue
         </button>
 
-        {/* Darkroom Gallery + Sticky Spec & Buy Panel */}
+        {/* Studio Gallery + Sticky Spec & Buy Panel */}
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-start">
           {/* Left: Studio Gallery */}
           <div className="min-w-0 space-y-4">
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-[#f2f5f8] sm:aspect-[5/4]">
+            <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-900/10 bg-[#f2f5f8] dark:border-white/10 sm:aspect-[5/4]">
               {hasImages ? (
                 <img
                   key={currentImageIndex}
@@ -267,14 +267,14 @@ export default function ProductDetails() {
                   className="h-full w-full object-contain p-8 mix-blend-multiply sm:p-12"
                 />
               ) : (
-                <div className="flex h-full items-center justify-center bg-[#0c1d2c]">
-                  <Package className="h-24 w-24 text-slate-600" />
+                <div className="flex h-full items-center justify-center bg-[#f4f6f8] dark:bg-[#0c1d2c]">
+                  <Package className="h-24 w-24 text-slate-400 dark:text-slate-600" />
                 </div>
               )}
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0c1d2c]/35 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-900/8 to-transparent dark:from-[#0c1d2c]/35"
               />
 
               {hasImages && displayImages.length > 1 && (
@@ -282,14 +282,14 @@ export default function ProductDetails() {
                   <button
                     onClick={prevImage}
                     aria-label="Previous image"
-                    className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#07131e]/70 text-white backdrop-blur transition hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
+                    className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-900/15 bg-white/85 text-slate-900 backdrop-blur transition hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/25 dark:bg-[#07131e]/70 dark:text-white dark:hover:border-amber-400 dark:hover:bg-amber-400"
                   >
                     <ChevronLeft size={18} />
                   </button>
                   <button
                     onClick={nextImage}
                     aria-label="Next image"
-                    className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/25 bg-[#07131e]/70 text-white backdrop-blur transition hover:border-amber-400 hover:bg-amber-400 hover:text-slate-950"
+                    className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-900/15 bg-white/85 text-slate-900 backdrop-blur transition hover:border-amber-500 hover:bg-amber-500 hover:text-slate-950 dark:border-white/25 dark:bg-[#07131e]/70 dark:text-white dark:hover:border-amber-400 dark:hover:bg-amber-400"
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -305,8 +305,8 @@ export default function ProductDetails() {
                     onClick={() => setCurrentImageIndex(index)}
                     className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#f2f5f8] transition ${
                       index === currentImageIndex
-                        ? "ring-2 ring-amber-400"
-                        : "opacity-65 ring-1 ring-white/15 hover:opacity-100"
+                        ? "ring-2 ring-amber-500 dark:ring-amber-400"
+                        : "opacity-65 ring-1 ring-slate-900/10 hover:opacity-100 dark:ring-white/15"
                     }`}
                   >
                     <img src={img} alt="" className="h-full w-full object-contain p-2 mix-blend-multiply" />
@@ -316,16 +316,16 @@ export default function ProductDetails() {
             )}
           </div>
 
-          {/* Right: Sticky Darkroom Spec & Purchase Card */}
+          {/* Right: Sticky Spec & Purchase Card */}
           <div className="min-w-0 lg:sticky lg:top-24">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c] text-white shadow-2xl">
+            <div className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white text-slate-950 shadow-[0_18px_50px_-28px_rgba(12,29,44,0.16)] dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white dark:shadow-2xl">
               <div className="p-7 sm:p-8">
-                <p className="font-mono text-xs font-medium tracking-wide text-amber-400">
+                <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
                   {product.category || "Hardware"}
                   {product.sku ? ` · ${product.sku}` : ""}
                 </p>
 
-                <h1 className="font-display mt-2.5 text-balance break-words text-3xl font-semibold leading-[1.1] tracking-tight text-white [overflow-wrap:anywhere] sm:text-4xl">
+                <h1 className="font-display mt-2.5 text-balance break-words text-3xl font-semibold leading-[1.1] tracking-tight text-slate-950 [overflow-wrap:anywhere] dark:text-white sm:text-4xl">
                   {product.name}
                 </h1>
 
@@ -334,27 +334,27 @@ export default function ProductDetails() {
                     <div className="flex items-center gap-0.5">
                       {renderStars(Math.round(product.rating.average))}
                     </div>
-                    <span className="tabular-nums-mono text-sm font-semibold text-white">
+                    <span className="tabular-nums-mono text-sm font-semibold text-slate-950 dark:text-white">
                       {product.rating.average.toFixed(1)}
                     </span>
-                    <span className="text-sm text-slate-400">
+                    <span className="text-sm text-slate-500 dark:text-slate-400">
                       ({product.rating.count} review{product.rating.count !== 1 ? "s" : ""})
                     </span>
                   </div>
                 )}
 
-                <p className="mt-4 break-words text-sm leading-relaxed text-slate-300 [overflow-wrap:anywhere] sm:text-[15px]">
+                <p className="mt-4 break-words text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300 sm:text-[15px]">
                   {product.description || "Authorized OEM hardware backed by Srinagar warranty and on-site support."}
                 </p>
 
-                <dl className="mt-7 divide-y divide-white/10 border-y border-white/10">
+                <dl className="mt-7 divide-y divide-slate-900/10 border-y border-slate-900/10 dark:divide-white/10 dark:border-white/10">
                   {specRows.map((row) => (
                     <div
                       key={row.label}
                       className="flex items-center justify-between gap-4 py-3.5 text-sm"
                     >
-                      <dt className="text-slate-400">{row.label}</dt>
-                      <dd className="tabular-nums-mono text-right font-medium text-white">
+                      <dt className="text-slate-500 dark:text-slate-400">{row.label}</dt>
+                      <dd className="tabular-nums-mono text-right font-medium text-slate-950 dark:text-white">
                         {row.value}
                       </dd>
                     </div>
@@ -367,23 +367,23 @@ export default function ProductDetails() {
                     <div className="mt-7 space-y-5">
                       <div className="flex items-end justify-between gap-4">
                         <div>
-                          <p className="font-mono text-xs text-slate-400">
+                          <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                             Price (incl. GST)
                           </p>
-                          <div className="font-display tabular-nums-mono mt-1 text-3xl font-semibold text-white sm:text-4xl">
+                          <div className="font-display tabular-nums-mono mt-1 text-3xl font-semibold text-slate-950 dark:text-white sm:text-4xl">
                             {currencyFormatter.format(product.price || 0)}
                           </div>
                         </div>
 
-                        <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#081521] p-1">
+                        <div className="inline-flex items-center gap-2 rounded-full border border-slate-900/12 bg-[#f4f6f8] p-1 dark:border-white/15 dark:bg-[#081521]">
                           <button
                             onClick={() => setQuantity(Math.max(1, quantity - 1))}
                             aria-label="Decrease quantity"
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-amber-400 hover:text-slate-950"
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-sm transition hover:bg-amber-500 hover:text-slate-950 dark:bg-white/10 dark:text-white dark:hover:bg-amber-400"
                           >
                             <Minus size={14} />
                           </button>
-                          <span className="tabular-nums-mono min-w-[2rem] text-center text-sm font-semibold text-white">
+                          <span className="tabular-nums-mono min-w-[2rem] text-center text-sm font-semibold text-slate-950 dark:text-white">
                             {quantity}
                           </span>
                           <button
@@ -392,7 +392,7 @@ export default function ProductDetails() {
                             }
                             disabled={quantity >= availableStock}
                             aria-label="Increase quantity"
-                            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-amber-400 hover:text-slate-950 disabled:opacity-40"
+                            className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-sm transition hover:bg-amber-500 hover:text-slate-950 disabled:opacity-40 dark:bg-white/10 dark:text-white dark:hover:bg-amber-400"
                           >
                             <Plus size={14} />
                           </button>
@@ -410,7 +410,7 @@ export default function ProductDetails() {
                         </button>
                         <button
                           onClick={() => setShowDetailsDrawer(true)}
-                          className="inline-flex flex-1 items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/50"
+                          className="inline-flex flex-1 items-center justify-center rounded-full border border-slate-900/15 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-amber-500/60 dark:border-white/20 dark:text-white dark:hover:border-white/50"
                         >
                           Quick spec sheet
                         </button>
@@ -431,7 +431,7 @@ export default function ProductDetails() {
                       </button>
                       <button
                         onClick={() => setShowDetailsDrawer(true)}
-                        className="inline-flex flex-1 items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/50"
+                        className="inline-flex flex-1 items-center justify-center rounded-full border border-slate-900/15 px-6 py-3 text-sm font-semibold text-slate-900 transition hover:border-amber-500/60 dark:border-white/20 dark:text-white dark:hover:border-white/50"
                       >
                         Quick spec sheet
                       </button>
@@ -445,13 +445,13 @@ export default function ProductDetails() {
         </div>
 
         {/* Customer Reviews */}
-        <section className="mt-10 rounded-2xl border border-white/10 bg-[#0c1d2c] p-6 text-white sm:p-8 lg:p-10">
-          <div className="mb-8 flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <section className="mt-10 rounded-2xl border border-slate-900/10 bg-white p-6 text-slate-950 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white sm:p-8 lg:p-10">
+          <div className="mb-8 flex flex-col gap-4 border-b border-slate-900/10 pb-6 dark:border-white/10 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-xs font-medium tracking-wide text-amber-400">
+              <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
                 Feedback
               </p>
-              <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="font-display mt-1 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
                 Customer reviews
               </h2>
             </div>
@@ -470,7 +470,7 @@ export default function ProductDetails() {
             )}
 
             {canReview.reason === "already_reviewed" && (
-              <span className="inline-flex items-center gap-2 text-sm font-medium text-emerald-400">
+              <span className="inline-flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-400">
                 <CheckCircle2 size={17} />
                 You have reviewed this product
               </span>
@@ -479,7 +479,7 @@ export default function ProductDetails() {
 
           {reviewsLoading ? (
             <div className="flex justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-2 border-amber-400 border-t-transparent" />
+              <div className="h-8 w-8 animate-spin rounded-full border-2 border-amber-500 border-t-transparent" />
             </div>
           ) : (
             <ReviewsList

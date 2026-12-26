@@ -81,7 +81,7 @@ export default function ServiceDetail() {
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{error}</p>
           <Link
             to="/services"
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#145b7d] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
           >
             <ArrowLeft size={16} />
             Back to services
@@ -157,7 +157,7 @@ export default function ServiceDetail() {
 
           <Link
             to={user ? `/services/enquiry/${service.slug}` : "/login"}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-slate-950 px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-[#145b7d] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
           >
             {user ? "Request Service" : "Sign in to continue"}
             {user ? <ArrowUpRight className="h-4 w-4" /> : <LogIn className="h-4 w-4" />}

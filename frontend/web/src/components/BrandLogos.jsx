@@ -23,7 +23,7 @@ const brands = [
 export default function BrandLogos() {
   return (
       <div className="max-w-6xl mx-auto px-6 py-4">
-        <h2 className="text-sm font-bold text-center tracking-widest uppercase mb-6 bg-linear-to-r from-[#145b7d] via-[#1d6fa3] to-[#c2640c] dark:from-[#38a3cc] dark:via-[#7dd3fc] dark:to-[#f59e0b] bg-clip-text text-transparent">
+        <h2 className="text-sm font-bold text-center tracking-widest uppercase mb-6 bg-linear-to-r from-amber-700 via-amber-600 to-amber-500 dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 bg-clip-text text-transparent">
           Authorized Services For
         </h2>
 

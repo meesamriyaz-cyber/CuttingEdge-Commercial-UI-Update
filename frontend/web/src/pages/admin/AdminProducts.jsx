@@ -226,7 +226,7 @@ export default function AdminProducts() {
                         setEditingId(product._id);
                         setEditedPrice(product.price);
                       }}
-                      className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-slate-900 hover:text-[#145b7d] dark:text-white dark:hover:text-amber-300"
+                      className="inline-flex items-center gap-1.5 font-semibold tabular-nums text-slate-900 hover:text-amber-700 dark:text-white dark:hover:text-amber-300"
                     >
                       ₹{Number(product.price || 0).toLocaleString("en-IN")}
                       <Pencil size={13} />

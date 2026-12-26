@@ -22,7 +22,7 @@ import stageLaptopImg from "../../assets/images/editorial/stage_laptop.jpg";
 const statusConfig = {
   PLACED: {
     label: "Order Placed",
-    color: "text-[#145b7d] dark:text-amber-300",
+    color: "text-amber-700 dark:text-amber-300",
     icon: ShoppingBag,
   },
   PROCESSING: {
@@ -248,7 +248,7 @@ export default function MyOrders() {
 
                         <Link
                           to={`/orders/${order._id}`}
-                          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#0c1d2c] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#145b7d] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-amber-500 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-amber-400"
                         >
                           View Details
                           <ChevronRight className="h-4 w-4" />

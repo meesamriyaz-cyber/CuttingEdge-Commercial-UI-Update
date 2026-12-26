@@ -45,7 +45,7 @@ export default function Checkout() {
       <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 dark:from-slate-950 dark:to-slate-900 py-8">
         <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-4">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-[#145b7d] to-[#c2640c] dark:from-[#38a3cc] dark:to-[#f59e0b] bg-clip-text text-transparent">
+            <h2 className="text-3xl font-bold bg-gradient-to-r from-amber-700 to-amber-500 dark:from-amber-300 dark:to-amber-500 bg-clip-text text-transparent">
               Checkout
             </h2>
 

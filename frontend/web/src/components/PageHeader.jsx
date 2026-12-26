@@ -35,7 +35,7 @@ export default function PageHeader({
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-[#1e7aa3]/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-slate-400/10 blur-3xl"
       />
 
       {/* Optional masked editorial photograph */}

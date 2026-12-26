@@ -142,12 +142,12 @@ export default function ProductListGuest() {
         <div className="shimmer-skeleton h-16 w-full border-y border-slate-900/10 dark:border-white/10" />
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c]">
-              <div className="shimmer-skeleton h-[220px] w-full opacity-25" />
+            <div key={i} className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white dark:border-white/10 dark:bg-[#0c1d2c]">
+              <div className="shimmer-skeleton h-[220px] w-full opacity-50 dark:opacity-25" />
               <div className="space-y-3 p-6">
-                <div className="shimmer-skeleton h-3 w-28 opacity-20" />
-                <div className="shimmer-skeleton h-6 w-3/4 opacity-20" />
-                <div className="shimmer-skeleton h-4 w-full opacity-15" />
+                <div className="shimmer-skeleton h-3 w-28 opacity-40 dark:opacity-20" />
+                <div className="shimmer-skeleton h-6 w-3/4 opacity-40 dark:opacity-20" />
+                <div className="shimmer-skeleton h-4 w-full opacity-30 dark:opacity-15" />
               </div>
             </div>
           ))}
@@ -255,7 +255,7 @@ export default function ProductListGuest() {
               aria-label="Gallery view"
               className={`p-1.5 transition-colors ${
                 viewMode === "grid"
-                  ? "text-[#c2640c] dark:text-amber-400"
+                  ? "text-amber-700 dark:text-amber-400"
                   : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -267,7 +267,7 @@ export default function ProductListGuest() {
               aria-label="Index view"
               className={`p-1.5 transition-colors ${
                 viewMode === "index"
-                  ? "text-[#c2640c] dark:text-amber-400"
+                  ? "text-amber-700 dark:text-amber-400"
                   : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
               }`}
             >
@@ -304,12 +304,12 @@ export default function ProductListGuest() {
                   onClick={() => openDrawer(product, displayIndex)}
                   onOpenFull={() => navigate(`/products-guest/${product._id}`)}
                   footerMeta={
-                    <span className="tabular-nums-mono text-[11px] text-slate-400">
+                    <span className="tabular-nums-mono text-[11px] text-slate-500 dark:text-slate-400">
                       {product.sku ? product.sku : "OEM specification"}
                     </span>
                   }
                   footerAction={
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-300 transition-colors group-hover:text-amber-200">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 transition-colors group-hover:text-amber-800 dark:text-amber-300 dark:group-hover:text-amber-200">
                       Quick spec
                       <ArrowRight className="h-3 w-3" />
                     </span>
@@ -319,7 +319,7 @@ export default function ProductListGuest() {
             })}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c] divide-y divide-white/10 text-white">
+          <div className="divide-y divide-slate-900/10 overflow-hidden rounded-2xl border border-slate-900/10 bg-white text-slate-950 shadow-[0_12px_36px_-22px_rgba(12,29,44,0.12)] dark:divide-white/10 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
             {paginatedProducts.map((product, index) => {
               const displayIndex = String(
                 (currentPage - 1) * itemsPerPage + index + 1,
@@ -329,9 +329,9 @@ export default function ProductListGuest() {
                 <article
                   key={product._id}
                   onClick={() => openDrawer(product, displayIndex)}
-                  className="group grid cursor-pointer grid-cols-[44px_76px_minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 transition-colors hover:bg-[#12273a] sm:grid-cols-[48px_92px_minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_auto] sm:px-6"
+                  className="group grid cursor-pointer grid-cols-[44px_76px_minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 transition-colors hover:bg-[#f4f6f8] dark:hover:bg-[#12273a] sm:grid-cols-[48px_92px_minmax(0,1.4fr)_minmax(0,0.8fr)_minmax(0,0.8fr)_auto] sm:px-6"
                 >
-                  <span className="tabular-nums-mono text-xs text-amber-400/90">
+                  <span className="tabular-nums-mono text-xs text-amber-700 dark:text-amber-400/90">
                     {displayIndex}
                   </span>
 
@@ -345,20 +345,20 @@ export default function ProductListGuest() {
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="font-display truncate text-base font-semibold text-white transition-colors group-hover:text-amber-300">
+                    <h3 className="font-display truncate text-base font-semibold text-slate-950 transition-colors group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300">
                       {product.name}
                     </h3>
-                    <p className="mt-0.5 truncate text-xs text-slate-400 sm:hidden">
+                    <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400 sm:hidden">
                       {product.category || "Hardware"}
                       {product.sku ? ` · ${product.sku}` : ""}
                     </p>
                   </div>
 
-                  <span className="hidden truncate font-mono text-xs text-amber-300 sm:block">
+                  <span className="hidden truncate font-mono text-xs text-amber-700 dark:text-amber-300 sm:block">
                     {product.category || "Hardware"}
                   </span>
 
-                  <span className="hidden truncate tabular-nums-mono text-xs text-slate-400 sm:block">
+                  <span className="hidden truncate tabular-nums-mono text-xs text-slate-500 dark:text-slate-400 sm:block">
                     {product.sku || "—"}
                   </span>
 
@@ -368,7 +368,7 @@ export default function ProductListGuest() {
                       e.stopPropagation();
                       navigate(`/products-guest/${product._id}`);
                     }}
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-slate-200 transition-colors group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-slate-950"
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/15 text-slate-700 transition-colors group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 dark:border-white/20 dark:text-slate-200 dark:group-hover:border-amber-400 dark:group-hover:bg-amber-400"
                     aria-label={`Open ${product.name}`}
                   >
                     <ArrowUpRight className="h-4 w-4" />
@@ -379,13 +379,13 @@ export default function ProductListGuest() {
           </div>
         )
       ) : (
-        <div className="rounded-2xl border border-white/10 bg-[#0c1d2c] py-20 text-center text-white">
+        <div className="rounded-2xl border border-slate-900/10 bg-white py-20 text-center text-slate-950 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
           <h2 className="font-display text-2xl font-semibold">
             {products.length === 0
               ? "Catalogue is waiting for database connection"
               : "No matching products"}
           </h2>
-          <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
+          <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
             {products.length === 0
               ? "Once MongoDB is configured with your product inventory, live hardware listings will appear here."
               : "Try another search term or clear the selected category."}

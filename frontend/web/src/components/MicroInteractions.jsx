@@ -63,7 +63,7 @@ export const LoadingSpinner = ({ size = 20, className = "", ...props }) => (
     {...props}
   >
     <div 
-      className="rounded-full border-2 border-[#145b7d]/25 border-t-[#145b7d] dark:border-[#38a3cc]/25 dark:border-t-[#f59e0b]"
+      className="rounded-full border-2 border-amber-600/25 border-t-amber-600 dark:border-amber-400/25 dark:border-t-amber-400"
       style={{ width: size, height: size }}
     />
   </motion.div>
@@ -168,7 +168,7 @@ export const ProgressBar = ({ progress = 0, className = "", ...props }) => (
     {...props}
   >
     <motion.div
-      className="h-full bg-gradient-to-r from-[#145b7d] to-[#d97706] dark:from-[#38a3cc] dark:to-[#f59e0b] rounded-full"
+      className="h-full bg-gradient-to-r from-amber-600 to-amber-500 dark:from-amber-400 dark:to-amber-500 rounded-full"
       initial={{ width: 0 }}
       animate={{ width: `${progress}%` }}
       transition={{ duration: 1, ease: "easeOut" }}

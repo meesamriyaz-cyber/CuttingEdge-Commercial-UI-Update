@@ -34,7 +34,7 @@ export default function ForgotPassword() {
         className="mx-auto w-full max-w-md rounded-2xl bg-white p-8 shadow-[0_16px_50px_-24px_rgba(11,25,38,0.16)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10"
       >
         <div className="mb-7 text-center">
-          <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+          <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
             Password Reset
           </p>
           <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
@@ -55,7 +55,7 @@ export default function ForgotPassword() {
             </p>
             <Link
               to="/login"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#145b7d] hover:text-[#c2640c] dark:text-amber-400"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-amber-800 dark:text-amber-400"
             >
               <ArrowLeft size={15} />
               Back to login
@@ -80,7 +80,7 @@ export default function ForgotPassword() {
             <p className="text-center text-sm">
               <Link
                 to="/login"
-                className="inline-flex items-center gap-1 font-semibold text-[#145b7d] hover:text-[#c2640c] dark:text-amber-400"
+                className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-800 dark:text-amber-400"
               >
                 <ArrowLeft size={14} />
                 Back to login

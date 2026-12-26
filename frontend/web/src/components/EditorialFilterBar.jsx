@@ -109,7 +109,7 @@ export default function EditorialFilterBar({
                     <span
                       className={`ml-1.5 tabular-nums-mono text-[11px] ${
                         isActive
-                          ? "text-[#c2640c] dark:text-amber-400"
+                          ? "text-amber-700 dark:text-amber-400"
                           : "text-slate-400 dark:text-slate-500"
                       }`}
                     >
@@ -120,7 +120,7 @@ export default function EditorialFilterBar({
                     <Motion.span
                       layoutId={layoutId}
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
-                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[#c2640c] dark:bg-amber-400"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-amber-600 dark:bg-amber-400"
                     />
                   )}
                 </button>

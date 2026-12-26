@@ -111,14 +111,14 @@ export default function AdminServiceQuoteDetails() {
             </p>
           </div>
 
-          <span className="inline-flex w-fit rounded-md border border-[#1d6fa3]/30 bg-[#145b7d]/10 px-2.5 py-1 text-xs font-semibold text-[#145b7d] dark:border-[#38a3cc]/30 dark:bg-[#145b7d]/25 dark:text-[#7dd3fc]">
+          <span className="inline-flex w-fit rounded-md border border-amber-600/30 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300">
             {quote.status}
           </span>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           <div className="panel-muted p-4">
-            <FileText className="h-5 w-5 text-[#145b7d] dark:text-[#38a3cc]" />
+            <FileText className="h-5 w-5 text-amber-700 dark:text-amber-400" />
             <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Estimated amount
             </p>
@@ -128,7 +128,7 @@ export default function AdminServiceQuoteDetails() {
           </div>
 
           <div className="panel-muted p-4">
-            <CalendarDays className="h-5 w-5 text-[#c2640c] dark:text-[#f59e0b]" />
+            <CalendarDays className="h-5 w-5 text-amber-700 dark:text-amber-400" />
             <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Valid until
             </p>

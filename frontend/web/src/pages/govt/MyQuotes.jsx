@@ -106,7 +106,7 @@ export default function MyQuotes() {
                 const statusColor = isExpired
                   ? "text-red-600 dark:text-red-400"
                   : quote.status === "SENT"
-                    ? "text-[#145b7d] dark:text-amber-300"
+                    ? "text-amber-700 dark:text-amber-300"
                     : quote.status === "ACCEPTED"
                       ? "text-emerald-700 dark:text-emerald-400"
                       : "text-red-600 dark:text-red-400";

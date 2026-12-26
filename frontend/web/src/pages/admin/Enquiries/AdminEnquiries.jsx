@@ -27,7 +27,7 @@ export default function AdminEnquiries() {
   const getStatusColor = (status = "NEW") => {
     switch (status) {
       case "NEW":
-        return "border-[#145b7d]/25 bg-[#f4f6f8] text-[#145b7d] dark:border-amber-400/30 dark:bg-[#12273a]/75 dark:text-amber-300";
+        return "border-amber-600/25 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300";
       case "IN_REVIEW":
         return "border-amber-300/70 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/35 dark:text-amber-300";
       case "QUOTED":
@@ -53,7 +53,7 @@ export default function AdminEnquiries() {
       <div className="spatial-glass overflow-hidden rounded-xl">
         {loading ? (
           <div className="p-10 text-center">
-            <div className="mx-auto h-7 w-7 animate-spin rounded-full border-b-2 border-[#145b7d] dark:border-amber-400" />
+            <div className="mx-auto h-7 w-7 animate-spin rounded-full border-b-2 border-amber-600 dark:border-amber-400" />
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
               Loading enquiries...
             </p>

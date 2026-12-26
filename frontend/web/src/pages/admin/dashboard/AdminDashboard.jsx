@@ -125,7 +125,7 @@ function ActivityRow({ activity }) {
           {activity.meta}
         </p>
       </div>
-      <span className="font-mono shrink-0 text-xs font-medium text-[#145b7d] dark:text-amber-400">
+      <span className="font-mono shrink-0 text-xs font-medium text-amber-700 dark:text-amber-400">
         {activity.status}
       </span>
     </Link>
@@ -175,7 +175,7 @@ function SalesChart({ data, loading }) {
             <div key={item.key} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-2">
               <div className="flex h-32 w-full items-end justify-center">
                 <div
-                  className="w-full max-w-7 rounded-t-lg bg-[#0c1d2c] transition-all hover:bg-[#145b7d] dark:bg-amber-500 dark:hover:bg-amber-400"
+                  className="w-full max-w-7 rounded-t-lg bg-amber-500 transition-all hover:bg-amber-400"
                   style={{ height }}
                   title={`${item.label}: ${formatMoney(item.revenue)}`}
                 />

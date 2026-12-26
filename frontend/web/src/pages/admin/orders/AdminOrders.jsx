@@ -22,7 +22,7 @@ const statusConfig = {
   PLACED: {
     label: "Placed",
     color:
-      "border-[#145b7d]/25 bg-[#f4f6f8] text-[#145b7d] dark:border-amber-400/30 dark:bg-[#12273a]/75 dark:text-amber-300",
+      "border-amber-600/25 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300",
     icon: ShoppingBag,
   },
   PENDING: {
@@ -107,7 +107,7 @@ export default function AdminOrders() {
     return (
       <div className="flex min-h-[420px] items-center justify-center py-8">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-[#145b7d] dark:text-amber-400" />
+          <Loader2 className="h-8 w-8 animate-spin text-amber-700 dark:text-amber-400" />
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Loading orders...
           </p>
@@ -132,7 +132,7 @@ export default function AdminOrders() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="spatial-glass rounded-xl p-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#f4f6f8] text-[#145b7d] dark:bg-[#12273a]/75 dark:text-amber-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-400/12 dark:text-amber-300">
               <Package className="h-5 w-5" />
             </div>
             <div>
@@ -274,7 +274,7 @@ export default function AdminOrders() {
                       </td>
                       <td className="p-4">
                         <div className="flex items-center gap-2.5">
-                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f4f6f8] text-[#145b7d] dark:bg-[#12273a]/75 dark:text-amber-300">
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-700 dark:bg-amber-400/12 dark:text-amber-300">
                             <Users className="h-4 w-4" />
                           </div>
                           <div>

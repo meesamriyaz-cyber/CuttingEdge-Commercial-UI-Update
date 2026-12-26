@@ -205,7 +205,7 @@ function AddressCard({
             {address.label}
           </span>
           {address.isDefault && (
-            <span className="tabular-nums-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#145b7d] dark:text-amber-400">
+            <span className="tabular-nums-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
               Default
             </span>
           )}
@@ -239,7 +239,7 @@ function AddressCard({
                 type="button"
                 onClick={() => onEdit(address)}
                 disabled={loading}
-                className="text-xs font-semibold text-[#145b7d] hover:underline disabled:opacity-50 dark:text-amber-400"
+                className="text-xs font-semibold text-amber-700 hover:underline disabled:opacity-50 dark:text-amber-400"
               >
                 Edit
               </button>
@@ -272,7 +272,7 @@ function AddressCard({
           type="button"
           onClick={() => onSetDefault(address._id)}
           disabled={loading}
-          className="relative z-10 mt-3 text-xs font-semibold text-[#145b7d] hover:underline disabled:opacity-50 dark:text-amber-400"
+          className="relative z-10 mt-3 text-xs font-semibold text-amber-700 hover:underline disabled:opacity-50 dark:text-amber-400"
         >
           Set as Default
         </button>

@@ -132,7 +132,7 @@ export default function CategoryList() {
                 aria-label="Gallery view"
                 className={`p-1.5 transition-colors ${
                   viewMode === "grid"
-                    ? "text-[#c2640c] dark:text-amber-400"
+                    ? "text-amber-700 dark:text-amber-400"
                     : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -144,7 +144,7 @@ export default function CategoryList() {
                 aria-label="Index view"
                 className={`p-1.5 transition-colors ${
                   viewMode === "compact"
-                    ? "text-[#c2640c] dark:text-amber-400"
+                    ? "text-amber-700 dark:text-amber-400"
                     : "text-slate-400 hover:text-slate-900 dark:hover:text-white"
                 }`}
               >
@@ -155,11 +155,11 @@ export default function CategoryList() {
         />
 
         {filteredCategories.length === 0 ? (
-          <div className="rounded-2xl border border-white/10 bg-[#0c1d2c] py-20 text-center text-white">
+          <div className="rounded-2xl border border-slate-900/10 bg-white py-20 text-center text-slate-950 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
             <h3 className="font-display text-2xl font-semibold">
               {searchTerm ? "No matching categories" : "No categories available"}
             </h3>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               {searchTerm
                 ? `No categories match "${searchTerm}".`
                 : "Categories will appear here when products are available."}
@@ -196,26 +196,26 @@ export default function CategoryList() {
             })}
           </div>
         ) : (
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0c1d2c] divide-y divide-white/10 text-white">
+          <div className="divide-y divide-slate-900/10 overflow-hidden rounded-2xl border border-slate-900/10 bg-white text-slate-950 shadow-[0_12px_36px_-22px_rgba(12,29,44,0.12)] dark:divide-white/10 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
             {filteredCategories.map((category, index) => (
               <Link
                 key={category.name}
                 to={`/products/category/${encodeURIComponent(category.name)}`}
-                className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#12273a]"
+                className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#f4f6f8] dark:hover:bg-[#12273a]"
               >
                 <div className="flex min-w-0 items-center gap-5">
-                  <span className="tabular-nums-mono text-xs font-medium text-amber-400">
+                  <span className="tabular-nums-mono text-xs font-medium text-amber-700 dark:text-amber-400">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-display truncate text-base font-semibold text-white transition-colors group-hover:text-amber-300">
+                  <span className="font-display truncate text-base font-semibold text-slate-950 transition-colors group-hover:text-amber-700 dark:text-white dark:group-hover:text-amber-300">
                     {category.name}
                   </span>
                 </div>
                 <div className="flex shrink-0 items-center gap-4">
-                  <span className="tabular-nums-mono text-xs text-slate-400">
+                  <span className="tabular-nums-mono text-xs text-slate-500 dark:text-slate-400">
                     {category.count} {category.count === 1 ? "item" : "items"}
                   </span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 text-slate-200 transition-colors group-hover:border-amber-400 group-hover:bg-amber-400 group-hover:text-slate-950">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-900/15 text-slate-700 transition-colors group-hover:border-amber-500 group-hover:bg-amber-500 group-hover:text-slate-950 dark:border-white/20 dark:text-slate-200 dark:group-hover:border-amber-400 dark:group-hover:bg-amber-400">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </div>

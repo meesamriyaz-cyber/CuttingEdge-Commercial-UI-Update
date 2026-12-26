@@ -112,7 +112,7 @@ export default function Navbar() {
                           ? "text-amber-300"
                           : "text-white/80 hover:text-white"
                         : active
-                          ? "text-slate-950 dark:text-amber-300"
+                          ? "text-amber-700 dark:text-amber-300"
                           : "text-slate-600 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
                     }`}
                   >
@@ -140,7 +140,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => navigate("/cart")}
-                className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white text-slate-700 transition-colors hover:border-slate-900/30 hover:text-slate-950 dark:border-white/15 dark:bg-[#0c1d2c] dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300 md:inline-flex"
+                className="relative hidden h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white text-slate-700 transition-colors hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-[#0c1d2c] dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300 md:inline-flex"
                 aria-label="Cart"
               >
                 <ShoppingCart className="h-4 w-4" />
@@ -158,7 +158,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => navigate("/wishlist")}
-                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white text-slate-700 transition-colors hover:border-slate-900/30 hover:text-slate-950 dark:border-white/15 dark:bg-[#0c1d2c] dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300 md:inline-flex"
+                  className="hidden h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white text-slate-700 transition-colors hover:border-amber-500/50 hover:text-amber-700 dark:border-white/15 dark:bg-[#0c1d2c] dark:text-slate-200 dark:hover:border-amber-400/50 dark:hover:text-amber-300 md:inline-flex"
                   aria-label="Wishlist"
                 >
                   <Heart className="h-4 w-4" />
@@ -183,7 +183,7 @@ export default function Navbar() {
                     className={`whitespace-nowrap shrink-0 rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${
                       isHeroOverlay
                         ? "bg-white text-slate-950 hover:bg-amber-400"
-                        : "bg-slate-950 text-white hover:bg-[#145b7d] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400"
+                        : "bg-amber-500 text-slate-950 hover:bg-amber-400"
                     }`}
                   >
                     Sign In
@@ -233,7 +233,7 @@ export default function Navbar() {
                   }}
                   className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
                     isActive(item.to)
-                      ? "bg-slate-900/8 text-slate-950 dark:bg-amber-400/15 dark:text-amber-300"
+                      ? "bg-amber-50 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300"
                       : "text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/5"
                   }`}
                 >

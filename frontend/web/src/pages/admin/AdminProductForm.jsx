@@ -451,7 +451,7 @@ export default function AdminProductForm({ mode }) {
           </label>
 
           <div className="space-y-4">
-            <div className="rounded-xl border border-dashed border-slate-300 p-4 transition-colors hover:border-[#145b7d] dark:border-white/10 dark:hover:border-amber-400/60">
+            <div className="rounded-xl border border-dashed border-slate-300 p-4 transition-colors hover:border-amber-600 dark:border-white/10 dark:hover:border-amber-400/60">
               <input
                 type="file"
                 accept="image/*"
@@ -463,7 +463,7 @@ export default function AdminProductForm({ mode }) {
 
               {isProcessingImages && (
                 <div className="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-300">
-                  <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-[#145b7d] dark:border-amber-400" />
+                  <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-amber-600 dark:border-amber-400" />
                   Processing images...
                 </div>
               )}
@@ -526,7 +526,7 @@ export default function AdminProductForm({ mode }) {
             <div className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
               {totalImagesCount()} image{totalImagesCount() !== 1 ? "s" : ""} total
               {totalImagesCount() > 0 && (
-                <span className="ml-2 text-[#145b7d] dark:text-amber-300">
+                <span className="ml-2 text-amber-700 dark:text-amber-300">
                   ({existingImages.length} existing, {preview.length} new)
                 </span>
               )}

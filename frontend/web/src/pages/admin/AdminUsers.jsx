@@ -213,7 +213,7 @@ export default function AdminUsers() {
                   <tr key={user._id} className="transition hover:bg-slate-900/[0.025] dark:hover:bg-white/[0.03]">
                     <td className="py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#f4f6f8] text-[#145b7d] dark:bg-[#12273a]/75 dark:text-amber-300">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-50 text-amber-700 dark:bg-amber-400/12 dark:text-amber-300">
                           <UserRound size={16} />
                         </div>
                         <span className="font-medium text-slate-900 dark:text-white">{user.name}</span>

@@ -3,15 +3,15 @@ import { useNavigate } from "react-router-dom";
 
 const variants = {
   primary:
-    "bg-slate-950 text-white hover:bg-[#145b7d] dark:bg-amber-500 dark:text-slate-950 dark:hover:bg-amber-400 shadow-sm hover:-translate-y-0.5",
+    "bg-amber-500 text-slate-950 hover:bg-amber-400 shadow-sm hover:-translate-y-0.5",
   secondary:
-    "bg-white text-slate-900 border border-slate-900/12 hover:border-slate-900/35 dark:bg-[#0c1d2c] dark:text-slate-100 dark:border-white/15 dark:hover:border-amber-400/50 hover:-translate-y-0.5",
+    "bg-white text-slate-900 border border-slate-900/12 hover:border-amber-500/60 dark:bg-[#0c1d2c] dark:text-slate-100 dark:border-white/15 dark:hover:border-amber-400/50 hover:-translate-y-0.5",
   ghost:
     "hover:bg-slate-900/5 dark:hover:bg-white/8 text-slate-700 dark:text-slate-200",
   danger:
     "bg-[#9f2b2b] hover:bg-[#872323] text-white shadow-sm",
   link:
-    "text-[#145b7d] dark:text-amber-400 hover:text-[#c2640c] dark:hover:text-amber-300 underline-offset-4 hover:underline",
+    "text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 underline-offset-4 hover:underline",
 };
 
 const sizes = {

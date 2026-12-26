@@ -16,7 +16,7 @@ export function Badge({
     warning:
       "border border-amber-300/70 bg-amber-50 text-amber-800 dark:border-amber-500/30 dark:bg-amber-950/35 dark:text-amber-200",
     info:
-      "border border-[#145b7d]/25 bg-[#f4f6f8] text-[#145b7d] dark:border-amber-400/30 dark:bg-[#12273a]/70 dark:text-amber-300",
+      "border border-amber-300/70 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-[#12273a]/70 dark:text-amber-300",
   };
 
   const sizes = {

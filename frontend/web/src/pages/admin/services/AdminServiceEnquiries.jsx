@@ -5,7 +5,7 @@ import { useAuthStore } from "../../../store/authStore";
 import { Button } from "../../../components/ui";
 
 const STATUS_BADGES = {
-  NEW: "border-[#1d6fa3]/30 bg-[#145b7d]/10 text-[#145b7d] dark:border-[#38a3cc]/30 dark:bg-[#145b7d]/25 dark:text-[#7dd3fc]",
+  NEW: "border-amber-600/30 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300",
   IN_PROGRESS:
     "border-amber-600/30 bg-amber-500/10 text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200",
   QUOTED:
@@ -63,7 +63,7 @@ export default function AdminServiceEnquiries() {
       <div className="spatial-glass overflow-hidden rounded-2xl">
         {loading ? (
           <div className="p-10 text-center">
-            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-[#145b7d]/25 border-t-[#145b7d] dark:border-[#38a3cc]/25 dark:border-t-[#f59e0b]" />
+            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-amber-600/25 border-t-amber-600 dark:border-amber-400/25 dark:border-t-amber-400" />
             <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
               Loading enquiries…
             </p>

@@ -96,30 +96,30 @@ export default function App() {
 
         {/* Hide footer on invoice page */}
         {!isInvoicePage && (
-          <footer className="mt-20 bg-gradient-to-b from-[#0c1d2c] to-[#08141f] text-slate-300">
+          <footer className="mt-20 bg-white text-slate-600 transition-colors duration-300 dark:bg-gradient-to-b dark:from-[#0c1d2c] dark:to-[#08141f] dark:text-slate-300">
             <div aria-hidden="true" className="khatamband-divider opacity-90" />
             <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
               <div className="grid gap-10 md:grid-cols-12">
                 <div className="md:col-span-5">
-                  <div className="font-display text-2xl font-semibold tracking-tight text-white">
+                  <div className="font-display text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
                     Cutting Edge Enterprises
                   </div>
-                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-400">
+                  <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     Enterprise IT hardware, GeM-authorized public procurement, structured networking, and SLA-backed AMC support across Kashmir Division.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
                   <div>
-                    <p className="text-xs font-semibold text-white">Catalogue</p>
-                    <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+                    <p className="text-xs font-semibold text-slate-950 dark:text-white">Catalogue</p>
+                    <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
                       <li>
-                        <a href={user ? "/products" : "/products-guest"} className="transition-colors hover:text-amber-400">
+                        <a href={user ? "/products" : "/products-guest"} className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
                           All products
                         </a>
                       </li>
                       <li>
-                        <a href="/services" className="transition-colors hover:text-amber-400">
+                        <a href="/services" className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
                           Services &amp; AMC
                         </a>
                       </li>
@@ -127,15 +127,15 @@ export default function App() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-white">Workflows</p>
-                    <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+                    <p className="text-xs font-semibold text-slate-950 dark:text-white">Workflows</p>
+                    <ul className="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
                       <li>
-                        <a href="/login" className="transition-colors hover:text-amber-400">
+                        <a href="/login" className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
                           Private ordering
                         </a>
                       </li>
                       <li>
-                        <a href="/login" className="transition-colors hover:text-amber-400">
+                        <a href="/login" className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
                           Government / GeM
                         </a>
                       </li>
@@ -143,8 +143,8 @@ export default function App() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-white">Location</p>
-                    <p className="mt-4 text-sm leading-relaxed text-slate-400">
+                    <p className="text-xs font-semibold text-slate-950 dark:text-white">Location</p>
+                    <p className="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                       Srinagar, Jammu &amp; Kashmir
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
@@ -154,7 +154,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center">
+              <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-slate-900/10 pt-6 text-xs text-slate-500 dark:border-white/10 sm:flex-row sm:items-center">
                 <span>&copy; 2026 Cutting Edge Enterprises. All rights reserved.</span>
                 <span>GeM Authorized Seller · Kashmir Division</span>
               </div>

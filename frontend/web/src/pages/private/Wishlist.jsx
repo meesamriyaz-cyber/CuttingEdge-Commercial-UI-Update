@@ -110,12 +110,12 @@ export default function Wishlist() {
 
         <div>
           {wishlist.length === 0 ? (
-            <div className="rounded-2xl border border-white/10 bg-[#0c1d2c] py-20 text-center text-white">
-              <Heart className="mx-auto mb-4 h-8 w-8 text-slate-500" />
+            <div className="rounded-2xl border border-slate-900/10 bg-white py-20 text-center text-slate-950 dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white">
+              <Heart className="mx-auto mb-4 h-8 w-8 text-slate-400 dark:text-slate-500" />
               <h2 className="font-display text-2xl font-semibold">
                 Your wishlist is empty
               </h2>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                 Start saving products you want to revisit later.
               </p>
               <Button to="/products" className="mt-6 rounded-full">
@@ -151,7 +151,7 @@ export default function Wishlist() {
                         onClick={(e) => handleRemoveFromWishlist(product._id, e)}
                         disabled={removingItem === product._id}
                         aria-label="Remove from wishlist"
-                        className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-[#07131e]/65 text-slate-200 backdrop-blur-md transition-colors hover:border-red-400 hover:bg-red-500 hover:text-white disabled:opacity-40"
+                        className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/15 bg-white/85 text-slate-700 backdrop-blur-md transition-colors hover:border-red-500 hover:bg-red-500 hover:text-white disabled:opacity-40 dark:border-white/25 dark:bg-[#07131e]/65 dark:text-slate-200 dark:hover:border-red-400"
                       >
                         {removingItem === product._id ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -161,7 +161,7 @@ export default function Wishlist() {
                       </button>
                     }
                     footerMeta={
-                      <span className="tabular-nums-mono text-base font-semibold text-white">
+                      <span className="tabular-nums-mono text-base font-semibold text-slate-950 dark:text-white">
                         {currencyFormatter.format(product.price || 0)}
                       </span>
                     }

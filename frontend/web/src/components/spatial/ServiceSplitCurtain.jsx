@@ -44,7 +44,7 @@ export default function ServiceSplitCurtain() {
   const [activeId, setActiveId] = useState("network");
 
   return (
-    <section id="infrastructure" className="bg-[#091724] pb-2">
+    <section id="infrastructure" className="bg-[#f4f6f8] pb-2 transition-colors duration-300 dark:bg-[#091724]">
       <div className="mx-auto flex w-full flex-col lg:h-[540px] lg:flex-row">
         {PANELS.map((panel) => {
           const isActive = activeId === panel.id;
@@ -54,7 +54,7 @@ export default function ServiceSplitCurtain() {
               onMouseEnter={() => setActiveId(panel.id)}
               onFocus={() => setActiveId(panel.id)}
               style={{ flexGrow: isActive ? 1.38 : 1 }}
-              className="group relative flex min-h-[420px] flex-1 basis-0 flex-col justify-end overflow-hidden border-t border-white/10 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] lg:min-h-0 lg:border-r lg:last:border-r-0"
+              className="group relative flex min-h-[420px] flex-1 basis-0 flex-col justify-end overflow-hidden border-t border-slate-900/10 transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] dark:border-white/10 lg:min-h-0 lg:border-r lg:last:border-r-0"
             >
               <img
                 src={panel.image}

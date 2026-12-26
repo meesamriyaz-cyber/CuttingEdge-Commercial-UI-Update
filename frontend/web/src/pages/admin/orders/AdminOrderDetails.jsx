@@ -36,7 +36,7 @@ const statusConfig = {
   PLACED: {
     label: "Placed",
     color:
-      "border-[#145b7d]/25 bg-[#f4f6f8] text-[#145b7d] dark:border-amber-400/30 dark:bg-[#12273a]/75 dark:text-amber-300",
+      "border-amber-600/25 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300",
     icon: ShoppingBag,
   },
   PENDING: {
@@ -113,7 +113,7 @@ export default function AdminOrderDetails() {
     return (
       <div className="flex min-h-[420px] items-center justify-center py-8">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-[#145b7d] dark:text-amber-400" />
+          <Loader2 className="h-8 w-8 animate-spin text-amber-700 dark:text-amber-400" />
           <p className="text-sm text-slate-600 dark:text-slate-400">
             Loading order details...
           </p>
@@ -135,7 +135,7 @@ export default function AdminOrderDetails() {
           </p>
           <Link
             to="/admin/orders"
-            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#145b7d] hover:underline dark:text-amber-300"
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:underline dark:text-amber-300"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Orders
@@ -211,7 +211,7 @@ export default function AdminOrderDetails() {
             Customer Information
           </h3>
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#f4f6f8] text-[#145b7d] dark:bg-[#12273a]/75 dark:text-amber-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-amber-50 text-amber-700 dark:bg-amber-400/12 dark:text-amber-300">
               <Users className="h-5 w-5" />
             </div>
             <div>

@@ -15,7 +15,7 @@ export default function BackendWakeNotice() {
     <AnimatePresence>
       {visible && (
         <Motion.aside
-          className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-sm overflow-hidden rounded-xl border border-[#145b7d]/20 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#0c1d2c]/95 sm:bottom-6 sm:right-6 sm:left-auto sm:mx-0"
+          className="fixed inset-x-4 bottom-4 z-[70] mx-auto max-w-sm overflow-hidden rounded-xl border border-amber-600/20 bg-white/95 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-[#0c1d2c]/95 sm:bottom-6 sm:right-6 sm:left-auto sm:mx-0"
           initial={{ opacity: 0, y: 18, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -31,7 +31,7 @@ export default function BackendWakeNotice() {
                   ? "bg-red-50 text-red-600 dark:bg-red-950/35 dark:text-red-300"
                   : isReady
                     ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/35 dark:text-emerald-300"
-                    : "bg-[#f4f6f8] text-[#145b7d] dark:bg-[#12273a]/70 dark:text-amber-300"
+                    : "bg-[#f4f6f8] text-amber-700 dark:bg-[#12273a]/70 dark:text-amber-300"
               }`}
             >
               {isIssue ? (
@@ -73,7 +73,7 @@ export default function BackendWakeNotice() {
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#145b7d] dark:text-amber-300">
+                <div className="flex items-center gap-2 text-xs font-semibold text-amber-700 dark:text-amber-300">
                   {!isIssue && !isReady && (
                     <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
                   )}

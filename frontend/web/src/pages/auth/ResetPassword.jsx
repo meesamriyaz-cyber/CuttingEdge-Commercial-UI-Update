@@ -55,7 +55,7 @@ export default function ResetPassword() {
             </p>
             <Link
               to="/forgot-password"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#145b7d] hover:text-[#c2640c] dark:text-amber-400"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-amber-800 dark:text-amber-400"
             >
               <ArrowLeft size={15} />
               Request a new link
@@ -74,7 +74,7 @@ export default function ResetPassword() {
             </p>
             <Link
               to="/login"
-              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#145b7d] hover:text-[#c2640c] dark:text-amber-400"
+              className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700 hover:text-amber-800 dark:text-amber-400"
             >
               <ArrowLeft size={15} />
               Back to login
@@ -83,7 +83,7 @@ export default function ResetPassword() {
         ) : (
           <>
             <div className="mb-7 text-center">
-              <p className="font-mono text-xs font-medium text-[#c2640c] dark:text-amber-400">
+              <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
                 New Password
               </p>
               <h1 className="font-display mt-2 text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
@@ -123,7 +123,7 @@ export default function ResetPassword() {
               <p className="text-center text-sm">
                 <Link
                   to="/login"
-                  className="inline-flex items-center gap-1 font-semibold text-[#145b7d] hover:text-[#c2640c] dark:text-amber-400"
+                  className="inline-flex items-center gap-1 font-semibold text-amber-700 hover:text-amber-800 dark:text-amber-400"
                 >
                   <ArrowLeft size={14} />
                   Back to login
