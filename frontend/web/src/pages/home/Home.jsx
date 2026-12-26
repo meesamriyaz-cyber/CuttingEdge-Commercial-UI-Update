@@ -584,7 +584,7 @@ function CinemaHeroSection() {
   return (
     <section
       ref={heroRef}
-      className="relative flex min-h-[90svh] w-full flex-col justify-end overflow-hidden bg-[#0a1926]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#0a1926]"
     >
       {/* Full-bleed parallax background photograph */}
       <Motion.div
