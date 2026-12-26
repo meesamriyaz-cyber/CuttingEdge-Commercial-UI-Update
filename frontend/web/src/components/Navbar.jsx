@@ -80,7 +80,7 @@ export default function Navbar() {
         isGuestCinemaHero ? "fixed inset-x-0 top-0" : "sticky top-0"
       } z-50 transition-all duration-300 ${
         isHeroOverlay
-          ? "border-b border-white/10 bg-gradient-to-b from-[#081521]/70 via-[#081521]/30 to-transparent"
+          ? "bg-gradient-to-b from-[#081521]/70 via-[#081521]/30 to-transparent"
           : "bg-[#f4f6f8]/92 backdrop-blur-xl dark:bg-[#08121b]/92"
       }`}
     >

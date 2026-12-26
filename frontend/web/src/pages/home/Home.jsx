@@ -601,17 +601,22 @@ function CinemaHeroSection() {
       {/* Measured cinematic scrims for razor-sharp contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1d2c] via-[#0c1d2c]/45 to-[#081521]/30"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c1d2c]/90 via-[#0c1d2c]/45 to-[#081521]/28"
       />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0c1d2c]/86 via-[#0c1d2c]/32 to-transparent"
       />
+      {/* Seamless fade into the section below */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#f4f6f8] dark:to-[#0c1d2c]"
+      />
 
       {/* Foreground asymmetric hero content */}
       <Motion.div
         style={{ opacity: copyOpacity }}
-        className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-32 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20"
+        className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-10 pt-32 sm:px-8 sm:pb-12 lg:px-12 lg:pb-14"
       >
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
@@ -686,20 +691,20 @@ function CinemaHeroSection() {
         </div>
       </Motion.div>
 
-      {/* Seamless proof ribbon anchored to bottom edge */}
-      <div className="relative z-10 border-t border-slate-900/10 bg-white/95 backdrop-blur-md transition-colors duration-300 dark:border-white/10 dark:bg-[#0c1d2c]/84">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-slate-900/10 px-5 dark:divide-white/10 sm:grid-cols-4 sm:px-8 lg:px-12">
+      {/* Seamless borderless proof strip floating over the fading hero photograph */}
+      <div className="relative z-10 pb-20 pt-2 sm:pb-24">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-5 px-5 sm:grid-cols-4 sm:gap-x-8 sm:px-8 lg:px-12">
           {[
             { value: "GeM", label: "Authorized Seller" },
             { value: "15+", label: "OEM Hardware Brands" },
             { value: "40+", label: "Offices & Institutions" },
             { value: "24h", label: "SLA Maintenance Response" },
           ].map((stat) => (
-            <div key={stat.label} className="py-5 pr-4 sm:px-6 sm:first:pl-0">
-              <div className="tabular-nums-mono text-xl font-semibold text-slate-950 dark:text-white sm:text-2xl">
+            <div key={stat.label} className="pr-4 sm:pr-0">
+              <div className="tabular-nums-mono text-xl font-semibold text-white sm:text-2xl">
                 {stat.value}
               </div>
-              <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">{stat.label}</div>
+              <div className="mt-0.5 text-xs text-slate-200/85">{stat.label}</div>
             </div>
           ))}
         </div>
