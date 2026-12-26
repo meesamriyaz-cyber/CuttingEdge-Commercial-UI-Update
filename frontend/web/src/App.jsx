@@ -105,7 +105,7 @@ export default function App() {
                     Cutting Edge Enterprises
                   </div>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    Enterprise IT hardware, GeM-authorized public procurement, structured networking, and SLA-backed AMC support across Kashmir Division.
+                    Enterprise IT hardware, GeM-authorized public procurement, structured networking, SLA-backed AMC support, and custom web development across Kashmir Division.
                   </p>
                 </div>
 
@@ -120,7 +120,7 @@ export default function App() {
                       </li>
                       <li>
                         <a href="/services" className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
-                          Services &amp; AMC
+                          Services &amp; Web
                         </a>
                       </li>
                     </ul>

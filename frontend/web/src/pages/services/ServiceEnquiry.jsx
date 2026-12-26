@@ -1,20 +1,23 @@
-import { useParams, useNavigate, Link } from "react-router-dom";
+import { useParams, useNavigate, useLocation, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { API_URL } from "../../api/client";
 import { useAuthStore } from "../../store/authStore";
 import { Button } from "../../components/ui";
 import toast from "react-hot-toast";
-import serviceAmcImg from "../../assets/images/editorial/service_amc.jpg";
+import { getServiceContent } from "../../data/serviceContent";
 
 export default function ServiceEnquiry() {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const { accessToken, user } = useAuthStore();
 
   const [service, setService] = useState(null);
-  const [requirement, setRequirement] = useState("");
+  const [requirement, setRequirement] = useState(
+    () => location.state?.prefill || "",
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
@@ -32,6 +35,10 @@ export default function ServiceEnquiry() {
           headers: { Accept: "application/json" },
           cache: "no-store",
         });
+        const contentType = res.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new Error("Unable to load service details. Please try again.");
+        }
         const data = await res.json();
 
         if (res.ok) {
@@ -51,7 +58,7 @@ export default function ServiceEnquiry() {
   async function handleSubmit(e) {
     e.preventDefault();
 
-    if (!requirement) {
+    if (!requirement.trim()) {
       toast.error("Please describe your requirement");
       return;
     }
@@ -135,22 +142,24 @@ export default function ServiceEnquiry() {
     );
   }
 
+  const content = getServiceContent(service);
+
   return (
     <section className="min-h-screen bg-page px-4 py-10 sm:px-6 lg:py-14">
       <div className="mx-auto max-w-5xl">
         <Link
           to={service?.slug ? `/services/${service.slug}` : "/services"}
-          className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-900/8 transition hover:bg-slate-950 hover:text-white dark:bg-[#0c1d2c] dark:text-slate-200 dark:ring-white/10 dark:hover:bg-amber-500 dark:hover:text-slate-950"
+          className="mb-6 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-900/10 transition hover:bg-slate-950 hover:text-white dark:bg-[#0c1d2c] dark:text-slate-200 dark:ring-white/10 dark:hover:bg-amber-500 dark:hover:text-slate-950"
         >
           <ArrowLeft size={15} />
           Back to service
         </Link>
 
         <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.18)] ring-1 ring-slate-900/10 lg:grid-cols-[0.85fr_1.15fr] dark:bg-[#0c1d2c] dark:ring-white/10">
-          {/* Dal-Slate photographic side panel */}
+          {/* Tailored photographic side panel */}
           <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] p-8 text-white">
             <img
-              src={serviceAmcImg}
+              src={content.image}
               alt=""
               aria-hidden="true"
               className="absolute inset-0 h-full w-full object-cover opacity-32"
@@ -159,19 +168,19 @@ export default function ServiceEnquiry() {
 
             <div className="relative">
               <p className="font-mono text-xs font-medium text-amber-300">
-                Service Request
+                {content.enquiry.eyebrow}
               </p>
               <h1 className="font-display mt-3 text-3xl font-semibold leading-tight text-white">
                 {service?.name}
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                Share your scope, site location, and timeline. Our Srinagar engineering desk will respond with a formal quotation.
+                {content.enquiry.sideDescription}
               </p>
             </div>
 
             <div className="relative mt-10 flex items-center gap-2.5 text-xs text-slate-300">
               <ShieldCheck className="h-4 w-4 shrink-0 text-amber-400" />
-              <span>Track approvals and PDF quotes right from your account.</span>
+              <span>{content.enquiry.sideNote}</span>
             </div>
           </div>
 
@@ -179,10 +188,10 @@ export default function ServiceEnquiry() {
           <form onSubmit={handleSubmit} className="space-y-6 p-8 sm:p-10">
             <div>
               <h2 className="font-display text-2xl font-semibold text-slate-950 dark:text-white">
-                Service Enquiry
+                {content.enquiry.formHeading}
               </h2>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                Provide as much context as possible for an accurate quote.
+                {content.enquiry.formSubtitle}
               </p>
             </div>
 
@@ -202,9 +211,9 @@ export default function ServiceEnquiry() {
                 Requirement details
               </label>
               <textarea
-                rows={5}
+                rows={6}
                 required
-                placeholder="Describe your requirement, site location, number of devices, and preferred timeline"
+                placeholder={content.enquiry.placeholder}
                 value={requirement}
                 onChange={(e) => setRequirement(e.target.value)}
                 className="theme-input"
@@ -218,7 +227,7 @@ export default function ServiceEnquiry() {
               disabled={submitting}
               isLoading={submitting}
             >
-              {submitting ? "Submitting..." : "Submit Enquiry"}
+              {submitting ? "Submitting..." : content.enquiry.buttonLabel}
             </Button>
           </form>
         </div>

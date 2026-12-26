@@ -8,51 +8,22 @@ import ProductSpecDrawer from "../../components/ProductSpecDrawer";
 import { useAuthStore } from "../../store/authStore";
 import { API_URL } from "../../api/client";
 import PageHeader from "../../components/PageHeader";
+import {
+  SERVICE_META_BY_SLUG,
+  getServiceContent,
+  getServiceImage,
+} from "../../data/serviceContent";
 
 import amcHeroPhoto from "../../assets/images/editorial/service_amc.jpg";
-import networkingPhoto from "../../assets/images/editorial/stage_networking.jpg";
-import workstationPhoto from "../../assets/images/editorial/stage_workstation.jpg";
-import printerPhoto from "../../assets/images/editorial/stage_printer.jpg";
-import laptopPhoto from "../../assets/images/editorial/stage_laptop.jpg";
-import upsPhoto from "../../assets/images/editorial/stage_ups.jpg";
 
 const SERVICE_STEPS = [
-  { index: "01", title: "Submit Scope", text: "Share the issue, site location, or installation requirement." },
-  { index: "02", title: "Receive Quote", text: "Itemized estimate or annual AMC proposal with SLA terms." },
-  { index: "03", title: "On-Site Execution", text: "Certified technician dispatch, installation, or repair." },
-  { index: "04", title: "Sign-Off & Care", text: "Handover documentation and ongoing preventive support." },
+  { index: "01", title: "Submit Scope", text: "Share your technical requirement, site details, or web project brief." },
+  { index: "02", title: "Receive Quote", text: "Itemized project estimate, milestone plan, or annual AMC proposal." },
+  { index: "03", title: "Execution & Build", text: "On-site engineering, repair dispatch, or milestone-based web delivery." },
+  { index: "04", title: "Handover & Care", text: "Documentation, deployment sign-off, and ongoing support when needed." },
 ];
 
-const SERVICE_IMAGES = {
-  "office-network-installation": networkingPhoto,
-  "amc-maintenance": amcHeroPhoto,
-  "repairs-troubleshooting": printerPhoto,
-  "enterprise-it-solutions": workstationPhoto,
-  "web-development": laptopPhoto,
-};
-
-const SERVICE_META = {
-  "office-network-installation": "Site survey · Structured setup · Wi-Fi & LAN",
-  "amc-maintenance": "Preventive checks · Priority support · SLA reports",
-  "repairs-troubleshooting": "Diagnostics · On-site support · Genuine parts",
-  "enterprise-it-solutions": "Procurement · Deployment · Managed support",
-  "web-development": "Websites · Web apps · Deployment",
-};
-
 const CATEGORIES = ["ALL", "Networking", "Maintenance", "Repairs", "Enterprise", "Development"];
-
-function getServiceImage(service) {
-  if (service?.slug && SERVICE_IMAGES[service.slug]) {
-    return SERVICE_IMAGES[service.slug];
-  }
-  const cat = (service?.category || "").toLowerCase();
-  if (cat.includes("network")) return networkingPhoto;
-  if (cat.includes("maint")) return amcHeroPhoto;
-  if (cat.includes("repair")) return printerPhoto;
-  if (cat.includes("dev")) return laptopPhoto;
-  if (cat.includes("power") || cat.includes("ups")) return upsPhoto;
-  return workstationPhoto;
-}
 
 export default function ServicesList() {
   const navigate = useNavigate();
@@ -106,9 +77,10 @@ export default function ServicesList() {
         : services.filter((s) => s.category === cat).length,
   }));
 
+  const selectedContent = selectedService ? getServiceContent(selectedService) : null;
   const drawerSpecs = selectedService
     ? [
-        { label: "Category", value: selectedService.category || "Managed IT" },
+        selectedContent.drawerSpecs[0],
         {
           label: "Rate Basis",
           value:
@@ -116,8 +88,8 @@ export default function ServicesList() {
               ? selectedService.rateLabel || "Custom quote"
               : "Sign in to view",
         },
-        { label: "Coverage", value: "Srinagar & Kashmir Division" },
-        { label: "Delivery", value: "On-Site & Remote SLA" },
+        selectedContent.drawerSpecs[1],
+        selectedContent.drawerSpecs[2],
       ]
     : [];
 
@@ -127,9 +99,9 @@ export default function ServicesList() {
         variant="photo"
         image={amcHeroPhoto}
         imageAlt="IT systems engineer checking structured fiber connections in server room"
-        eyebrow="Professional Services & AMC"
+        eyebrow="IT Services, AMC & Web Development"
         title="Service support without guesswork."
-        description="Installation, structured fiber, annual maintenance contracts, repairs, and web delivery—select any tile to inspect its scope and SLA."
+        description="Structured networking, annual maintenance contracts, diagnostics, enterprise IT rollouts, and custom web development—select any scope to inspect deliverables or request a quote."
         rightSlot={
           <div className="flex items-baseline gap-2.5">
             <span className="tabular-nums-mono text-3xl font-semibold text-amber-300 sm:text-4xl">
@@ -171,7 +143,7 @@ export default function ServicesList() {
           layoutId="service-filter-underline"
           searchValue={search}
           onSearchChange={setSearch}
-          searchPlaceholder="Search services or AMC plans"
+          searchPlaceholder="Search IT services, AMC plans, or web development"
           countLabel={`${filteredServices.length} ${filteredServices.length === 1 ? "service" : "services"}`}
         />
 
@@ -188,7 +160,7 @@ export default function ServicesList() {
                 const displayIndex = String(idx + 1).padStart(2, "0");
                 const canShowRate = isAuthenticated || service.showRateToGuests;
                 const metaLine =
-                  SERVICE_META[service.slug] || service.category || "Managed IT";
+                  SERVICE_META_BY_SLUG[service.slug] || service.category || "Managed IT";
 
                 return (
                   <ProductPhotoCard
@@ -221,7 +193,7 @@ export default function ServicesList() {
                     }
                     footerAction={
                       <span className="text-xs font-semibold text-amber-300 transition-colors group-hover:text-amber-200">
-                        Inspect scope →
+                        {service.slug === "web-development" ? "View demos & scope →" : "Inspect scope →"}
                       </span>
                     }
                   />
@@ -254,14 +226,14 @@ export default function ServicesList() {
         title={selectedService?.name || ""}
         description={
           selectedService?.description ||
-          "Scoped, documented, and delivered by certified engineers across Srinagar and Kashmir Division."
+          "Scoped, documented, and delivered by our Srinagar team."
         }
         specs={drawerSpecs}
         primaryAction={
           selectedService
             ? isAuthenticated
               ? {
-                  label: "Request service",
+                  label: selectedContent?.cta?.buttonLabel || "Request service",
                   onClick: () => {
                     navigate(`/services/enquiry/${selectedService.slug}`);
                     setSelectedService(null);
@@ -279,7 +251,10 @@ export default function ServicesList() {
         secondaryAction={
           selectedService
             ? {
-                label: "Full scope page",
+                label:
+                  selectedService.slug === "web-development"
+                    ? "View demo gallery"
+                    : "Full scope page",
                 onClick: () => {
                   navigate(`/services/${selectedService.slug}`);
                   setSelectedService(null);

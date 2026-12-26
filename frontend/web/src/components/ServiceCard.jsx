@@ -1,18 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
-
-const SERVICE_META = {
-  "office-network-installation": "Site survey · Structured setup · Wi-Fi & LAN",
-  "amc-maintenance": "Preventive checks · Priority support · SLA reports",
-  "repairs-troubleshooting": "Diagnostics · On-site support · Genuine parts",
-  "enterprise-it-solutions": "Procurement · Deployment · Managed support",
-  "web-development": "Websites · Web apps · Deployment",
-};
+import { SERVICE_META_BY_SLUG, getServiceContent } from "../data/serviceContent";
 
 export default function ServiceCard({ service, index, isAuthenticated }) {
   const canShowRate = isAuthenticated || service.showRateToGuests;
   const metaLine =
-    SERVICE_META[service.slug] || "Assessment · Quotation · Support";
+    SERVICE_META_BY_SLUG[service.slug] || "Assessment · Quotation · Support";
+  const content = getServiceContent(service);
   const num = String((index ?? 0) + 1).padStart(2, "0");
 
   return (
@@ -62,7 +56,7 @@ export default function ServiceCard({ service, index, isAuthenticated }) {
           to={`/services/${service.slug}`}
           className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 transition-colors hover:text-amber-700 dark:text-slate-200 dark:hover:text-amber-400"
         >
-          View scope
+          {service.slug === "web-development" ? "View demos" : "View scope"}
           <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
 
@@ -71,7 +65,7 @@ export default function ServiceCard({ service, index, isAuthenticated }) {
             to={`/services/enquiry/${service.slug}`}
             className="inline-flex items-center gap-1.5 rounded-full bg-amber-500 px-5 py-2 text-xs font-semibold text-slate-950 transition-colors hover:bg-amber-400"
           >
-            Request Service
+            {content.cardButtonLabel}
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         ) : (

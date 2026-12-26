@@ -4,7 +4,7 @@ import { API_URL } from "../../api/client";
 import RoleGate from "../../components/RoleGate";
 import { Button } from "../../components/ui";
 import PageHeader from "../../components/PageHeader";
-import serviceAmcImg from "../../assets/images/editorial/service_amc.jpg";
+import servicesHeaderImg from "../../assets/images/editorial/stage_workstation.jpg";
 
 export default function MyServiceEnquiries() {
   const { accessToken } = useAuthStore();
@@ -78,7 +78,7 @@ export default function MyServiceEnquiries() {
       <div className="mx-auto min-h-screen max-w-[1440px] space-y-8 px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <PageHeader
           variant="compact"
-          image={serviceAmcImg}
+          image={servicesHeaderImg}
           eyebrow="Service workflow"
           title="My Service Enquiries"
           description="Track submitted service requirements, response progress, and issued quotes."
@@ -99,7 +99,7 @@ export default function MyServiceEnquiries() {
                 No service enquiries submitted yet
               </h2>
               <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-                Explore our IT services and AMC plans to begin an enquiry.
+                Explore our IT services, AMC plans, and web development to begin an enquiry.
               </p>
               <Button to="/services" className="mt-6">
                 Browse Services
