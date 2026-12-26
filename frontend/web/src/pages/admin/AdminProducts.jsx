@@ -101,7 +101,7 @@ export default function AdminProducts() {
         <div className="khatamband-divider absolute inset-x-0 bottom-0 opacity-85" />
       </section>
 
-      <section className="rounded-2xl bg-white p-4 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+      <section className="rounded-2xl bg-white p-4 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-5">
           <div className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -160,7 +160,7 @@ export default function AdminProducts() {
         </div>
       </section>
 
-      <div className="theme-card hidden overflow-hidden rounded-lg lg:block border border-slate-200 dark:border-slate-700">
+      <div className="theme-card hidden overflow-hidden rounded-2xl border border-slate-900/10 dark:border-white/10 lg:block">
         <table className="w-full text-sm">
           <thead className="bg-slate-50/80 dark:bg-[#12273a]/60">
             <tr>

@@ -94,7 +94,7 @@ export default function MyServiceEnquiries() {
 
         <div>
           {enquiries.length === 0 ? (
-            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
               <h2 className="font-display text-2xl font-semibold text-slate-950 dark:text-white">
                 No service enquiries submitted yet
               </h2>
@@ -110,7 +110,7 @@ export default function MyServiceEnquiries() {
               {enquiries.map((enquiry) => (
                 <div
                   key={enquiry._id}
-                  className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_12px_36px_-24px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 transition hover:shadow-[0_18px_46px_-24px_rgba(15,23,42,0.18)] dark:bg-[#0c1d2c] dark:ring-white/10"
+                  className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 transition hover:shadow-[0_18px_46px_-24px_rgba(12,29,44,0.18)] dark:bg-[#0c1d2c] dark:ring-white/10"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
@@ -138,7 +138,7 @@ export default function MyServiceEnquiries() {
                   </p>
 
                   <div className="mt-auto pt-6">
-                    <div className="border-t border-slate-900/8 pt-4 dark:border-white/10">
+                    <div className="border-t border-slate-900/10 pt-4 dark:border-white/10">
                       {enquiry.status === "QUOTED" ? (
                         <Button to={`/service-quotes/enquiry/${enquiry._id}`}>
                           View Quote

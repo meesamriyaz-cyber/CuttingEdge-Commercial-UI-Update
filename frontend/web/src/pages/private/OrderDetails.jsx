@@ -218,7 +218,7 @@ export default function OrderDetails() {
     return (
       <RoleGate allow={["PRIVATE"]} showFallback>
         <div className="min-h-screen bg-page px-4 py-16">
-          <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
             <Package className="mx-auto mb-3 h-10 w-10 text-slate-400" />
             <h3 className="font-display text-xl font-semibold text-slate-950 dark:text-white">
               Order Not Found
@@ -323,12 +323,12 @@ export default function OrderDetails() {
 
           <div className="grid gap-6 md:grid-cols-3">
             <div className="space-y-6 md:col-span-2">
-              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <h2 className="font-display mb-5 flex items-center gap-2 text-lg font-semibold text-slate-950 dark:text-white">
                   <Package className="h-5 w-5 text-slate-400" />
                   Order Items
                 </h2>
-                <div className="divide-y divide-slate-900/8 dark:divide-white/10">
+                <div className="divide-y divide-slate-900/10 dark:divide-white/10">
                   {order.items.map((item, index) => (
                     <div key={index} className="flex items-center gap-4 py-4 first:pt-0 last:pb-0">
                       <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#f2f5f8] dark:bg-white/95">
@@ -360,7 +360,7 @@ export default function OrderDetails() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <h2 className="font-display mb-4 flex flex-wrap items-center gap-2 text-lg font-semibold text-slate-950 dark:text-white">
                   <MapPin className="h-5 w-5 text-slate-400" />
                   Shipping Address
@@ -382,7 +382,7 @@ export default function OrderDetails() {
             </div>
 
             <div className="md:col-span-1">
-              <div className="sticky top-24 rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="sticky top-24 rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <h2 className="font-display mb-5 text-lg font-semibold text-slate-950 dark:text-white">
                   Order Summary
                 </h2>

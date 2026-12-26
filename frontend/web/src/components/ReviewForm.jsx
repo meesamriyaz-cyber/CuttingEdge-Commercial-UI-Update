@@ -104,17 +104,17 @@ export default function ReviewForm({
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.95, opacity: 0 }}
         onClick={(e) => e.stopPropagation()}
-        className="theme-card max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-[24px]"
+        className="theme-card max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl"
       >
-        <div className="sticky top-0 flex items-center justify-between border-b border-slate-200/80 bg-white/85 px-6 py-4 backdrop-blur dark:border-slate-800 dark:bg-slate-950/80">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+        <div className="sticky top-0 flex items-center justify-between border-b border-slate-900/10 bg-white/95 px-6 py-4 backdrop-blur dark:border-white/10 dark:bg-[#0c1d2c]/95">
+          <h2 className="font-display text-xl font-semibold text-slate-950 dark:text-white">
             {isEditing ? "Edit Review" : "Write a Review"}
           </h2>
           <button
             onClick={onClose}
-            className="rounded-full p-2 transition-colors hover:bg-slate-100 dark:hover:bg-slate-900"
+            className="rounded-full p-2 transition-colors hover:bg-slate-900/5 dark:hover:bg-white/10"
           >
-            <X className="h-5 w-5 text-slate-500" />
+            <X className="h-5 w-5 text-slate-500 dark:text-slate-400" />
           </button>
         </div>
 
@@ -202,7 +202,7 @@ export default function ReviewForm({
                   <img
                     src={preview}
                     alt={`Preview ${index + 1}`}
-                    className="h-20 w-20 rounded-lg border border-slate-200 object-cover dark:border-slate-800"
+                    className="h-20 w-20 rounded-lg border border-slate-900/10 object-cover dark:border-white/15"
                   />
                   <button
                     type="button"

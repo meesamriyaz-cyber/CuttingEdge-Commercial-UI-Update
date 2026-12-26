@@ -68,7 +68,7 @@ export default function Login() {
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center px-5 py-10 sm:px-8">
-      <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_16px_60px_-24px_rgba(11,25,38,0.18)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10 sm:p-3">
+      <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_16px_60px_-24px_rgba(11,25,38,0.18)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10 sm:p-3">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.08fr_0.92fr]">
           <div className="hidden lg:block">
             <HeroLeftContent />
@@ -165,7 +165,7 @@ export default function Login() {
               </Button>
             </form>
 
-            <div className="mt-8 border-t border-slate-900/8 pt-6 text-center text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
+            <div className="mt-8 border-t border-slate-900/10 pt-6 text-center text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
               New here?{" "}
               <Link
                 to="/register"

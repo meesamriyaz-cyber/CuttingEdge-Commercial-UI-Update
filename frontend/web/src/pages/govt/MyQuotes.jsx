@@ -89,7 +89,7 @@ export default function MyQuotes() {
           />
 
           {quotes.length === 0 ? (
-            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
               <h2 className="font-display text-2xl font-semibold text-slate-950 dark:text-white">
                 No quotes issued yet
               </h2>
@@ -114,7 +114,7 @@ export default function MyQuotes() {
                 return (
                   <div
                     key={quote._id}
-                    className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 transition hover:shadow-[0_18px_46px_-24px_rgba(12,29,44,0.18)] dark:bg-[#0c1d2c] dark:ring-white/10"
+                    className="flex flex-col rounded-2xl bg-white p-6 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 transition hover:shadow-[0_18px_46px_-24px_rgba(12,29,44,0.18)] dark:bg-[#0c1d2c] dark:ring-white/10"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="min-w-0">
@@ -133,7 +133,7 @@ export default function MyQuotes() {
                       </span>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-3 gap-4 border-t border-slate-900/8 pt-5 dark:border-white/10">
+                    <div className="mt-5 grid grid-cols-3 gap-4 border-t border-slate-900/10 pt-5 dark:border-white/10">
                       <div>
                         <p className="font-mono text-xs text-slate-400">Amount</p>
                         <p className="font-display tabular-nums-mono mt-1 text-xl font-semibold text-slate-950 dark:text-white">

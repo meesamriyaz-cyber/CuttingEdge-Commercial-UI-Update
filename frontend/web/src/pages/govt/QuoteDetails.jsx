@@ -113,7 +113,7 @@ export default function QuoteDetails() {
       <RoleGate allow={["PUBLIC"]} showFallback>
         <div className="min-h-screen bg-page px-4 py-12">
           <div className="mx-auto max-w-4xl">
-            <div className="theme-card rounded-[24px] p-10 text-center">
+            <div className="theme-card rounded-2xl p-10 text-center">
               <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-amber-600 border-t-transparent dark:border-amber-400 dark:border-t-transparent" />
               <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
                 Loading quote...
@@ -129,7 +129,7 @@ export default function QuoteDetails() {
     return (
       <RoleGate allow={["PUBLIC"]} showFallback>
         <div className="min-h-screen bg-page px-4 py-12">
-        <div className="theme-card mx-auto max-w-xl rounded-[24px] p-8 text-center">
+        <div className="theme-card mx-auto max-w-xl rounded-2xl p-8 text-center">
           <p className="mb-4 text-sm font-medium text-red-600 dark:text-red-300">{error}</p>
           <button
             onClick={() => navigate(-1)}
@@ -146,7 +146,7 @@ export default function QuoteDetails() {
     return (
       <RoleGate allow={["PUBLIC"]} showFallback>
         <div className="min-h-screen bg-page px-4 py-12">
-          <div className="theme-card mx-auto max-w-xl rounded-[24px] p-8 text-center">
+          <div className="theme-card mx-auto max-w-xl rounded-2xl p-8 text-center">
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Quote not available
             </p>
@@ -221,7 +221,7 @@ export default function QuoteDetails() {
         </div>
 
         {/* Quote Container */}
-        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.2)] ring-1 ring-slate-900/6 print:rounded-none print:border-0 print:bg-white print:shadow-none print:ring-0 dark:bg-[#0c1d2c] dark:ring-white/10">
+        <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.2)] ring-1 ring-slate-900/10 print:rounded-none print:border-0 print:bg-white print:shadow-none print:ring-0 dark:bg-[#0c1d2c] dark:ring-white/10">
           {/* Header Section */}
           <div className="relative bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] p-6 text-white sm:p-8 print:bg-[#0c1d2c]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

@@ -22,7 +22,7 @@ export default function OrderSummary({ deliveryCharge = 0, distanceKm }) {
   const totalPayable = grandTotal + deliveryCharge;
 
   return (
-    <div className="space-y-5 rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+    <div className="space-y-5 rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
       <div>
         <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
           Order Summary
@@ -43,12 +43,12 @@ export default function OrderSummary({ deliveryCharge = 0, distanceKm }) {
         <Row label="CGST @ 9%" value={cgst} />
         <Row label="SGST @ 9%" value={sgst} />
 
-        <div className="border-t border-slate-900/8 pt-3 dark:border-white/10">
+        <div className="border-t border-slate-900/10 pt-3 dark:border-white/10">
           <Row label="Total tax" value={totalTax} />
         </div>
 
         {deliveryCharge > 0 && (
-          <div className="border-t border-slate-900/8 pt-3 dark:border-white/10">
+          <div className="border-t border-slate-900/10 pt-3 dark:border-white/10">
             <Row
               label={
                 distanceKm != null

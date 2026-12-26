@@ -71,7 +71,7 @@ export default function PostLoginVerification() {
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center px-5 py-10 sm:px-8">
-      <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_16px_60px_-24px_rgba(11,25,38,0.18)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10 sm:p-3">
+      <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_16px_60px_-24px_rgba(11,25,38,0.18)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10 sm:p-3">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr]">
           <div className="hidden lg:block">
             <HeroLeftContent

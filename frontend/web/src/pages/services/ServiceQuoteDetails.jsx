@@ -147,7 +147,7 @@ export default function ServiceQuoteDetails() {
     return (
       <RoleGate allow={["PRIVATE", "PUBLIC"]} showFallback>
         <div className="min-h-screen bg-page px-4 py-12 sm:px-6">
-          <div className="mx-auto max-w-xl rounded-2xl bg-white p-10 text-center ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="mx-auto max-w-xl rounded-2xl bg-white p-10 text-center ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
             <p className="text-sm text-slate-600 dark:text-slate-300">Quote not available</p>
           </div>
         </div>
@@ -208,11 +208,11 @@ export default function ServiceQuoteDetails() {
           </div>
 
           {/* Quote Details Card */}
-          <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
             <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
               Quotation Metadata
             </h2>
-            <div className="mt-5 grid grid-cols-1 gap-5 border-t border-slate-900/8 pt-5 sm:grid-cols-3 dark:border-white/10">
+            <div className="mt-5 grid grid-cols-1 gap-5 border-t border-slate-900/10 pt-5 sm:grid-cols-3 dark:border-white/10">
               <div>
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                   Category
@@ -252,7 +252,7 @@ export default function ServiceQuoteDetails() {
             </div>
 
             {quote.notes && (
-              <div className="mt-6 border-t border-slate-900/8 pt-5 dark:border-white/10">
+              <div className="mt-6 border-t border-slate-900/10 pt-5 dark:border-white/10">
                 <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                   Notes from admin
                 </p>
@@ -264,7 +264,7 @@ export default function ServiceQuoteDetails() {
           </div>
 
           {/* Requirements */}
-          <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
             <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
               Your Requirements
             </h2>
@@ -298,7 +298,7 @@ export default function ServiceQuoteDetails() {
           </div>
 
           {/* Actions */}
-          <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
             <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
               Actions
             </h2>
@@ -348,7 +348,7 @@ export default function ServiceQuoteDetails() {
               </div>
             )}
 
-            <div className="mt-6 border-t border-slate-900/8 pt-5 dark:border-white/10">
+            <div className="mt-6 border-t border-slate-900/10 pt-5 dark:border-white/10">
               <button
                 onClick={downloadPDF}
                 className="btn-spatial-secondary px-5 py-2.5 text-sm"

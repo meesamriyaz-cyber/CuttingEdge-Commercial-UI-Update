@@ -43,7 +43,7 @@ export default function ResetPassword() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.3 }}
-        className="mx-auto w-full max-w-md rounded-2xl bg-white p-8 shadow-[0_16px_50px_-24px_rgba(11,25,38,0.16)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10"
+        className="mx-auto w-full max-w-md rounded-2xl bg-white p-8 shadow-[0_16px_50px_-24px_rgba(11,25,38,0.16)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10"
       >
         {!token ? (
           <div className="text-center">

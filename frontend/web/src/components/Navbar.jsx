@@ -258,7 +258,7 @@ export default function Navbar() {
                   <ShoppingCart size={17} />
                   <span>Cart</span>
                   {cartCount > 0 && (
-                    <span className="ml-auto rounded-full bg-amber-600 px-2 py-0.5 text-xs font-bold text-white tabular-nums-mono">
+                    <span className="ml-auto rounded-full bg-amber-500 px-2 py-0.5 text-xs font-bold text-slate-950 tabular-nums-mono">
                       {cartCount}
                     </span>
                   )}

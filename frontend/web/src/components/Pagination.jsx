@@ -82,7 +82,7 @@ const Pagination = ({
   }
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-6">
+    <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
       {/* Items per page selector */}
       <div className="flex items-center gap-2">
         <label className="text-sm text-text-muted">Items per page:</label>
@@ -146,8 +146,8 @@ const Pagination = ({
                   transition-all duration-150
                   ${
                     currentPage === pageNumber
-                      ? "bg-slate-950 text-white dark:bg-amber-500 dark:text-slate-950"
-                      : "bg-[#f4f6f8] text-slate-700 hover:bg-slate-200 dark:bg-white/[0.06] dark:text-slate-300 dark:hover:bg-white/15"
+                      ? "bg-amber-500 text-slate-950"
+                      : "bg-white text-slate-700 ring-1 ring-slate-900/10 hover:bg-[#eaedf1] dark:bg-white/[0.06] dark:text-slate-300 dark:ring-white/10 dark:hover:bg-white/15"
                   }
                 `}
                 variants={cardHoverVariants}

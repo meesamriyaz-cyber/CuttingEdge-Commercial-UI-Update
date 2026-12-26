@@ -19,7 +19,7 @@ export default function CartItem({ item, onIncrease, onDecrease, onRemove }) {
     typeof product?.stock === "number" && quantity >= product.stock;
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-[0_12px_36px_-24px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 sm:p-5 dark:bg-[#0c1d2c] dark:ring-white/10">
+    <div className="rounded-2xl bg-white p-4 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 sm:p-5 dark:bg-[#0c1d2c] dark:ring-white/10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-4">
           <div className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#f2f5f8] dark:bg-white/95">
@@ -60,7 +60,7 @@ export default function CartItem({ item, onIncrease, onDecrease, onRemove }) {
               onClick={onDecrease}
               disabled={quantity <= 1}
               aria-label="Decrease quantity"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-xs transition hover:bg-slate-950 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#0c1d2c] dark:text-white dark:hover:bg-amber-500 dark:hover:text-slate-950"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-xs transition hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#0c1d2c] dark:text-white dark:hover:bg-amber-500 dark:hover:text-slate-950"
             >
               <Minus size={14} />
             </button>
@@ -73,7 +73,7 @@ export default function CartItem({ item, onIncrease, onDecrease, onRemove }) {
               onClick={onIncrease}
               disabled={outOfStock || maxStockReached}
               aria-label="Increase quantity"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-xs transition hover:bg-slate-950 hover:text-white disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#0c1d2c] dark:text-white dark:hover:bg-amber-500 dark:hover:text-slate-950"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-slate-900 shadow-xs transition hover:bg-amber-500 hover:text-slate-950 disabled:cursor-not-allowed disabled:opacity-40 dark:bg-[#0c1d2c] dark:text-white dark:hover:bg-amber-500 dark:hover:text-slate-950"
             >
               <Plus size={14} />
             </button>

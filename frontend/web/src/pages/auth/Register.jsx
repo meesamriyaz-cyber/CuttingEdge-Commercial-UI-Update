@@ -70,7 +70,7 @@ export default function Register() {
 
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center px-5 py-10 sm:px-8">
-      <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_16px_60px_-24px_rgba(11,25,38,0.18)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10 sm:p-3">
+      <div className="mx-auto w-full max-w-6xl overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_16px_60px_-24px_rgba(11,25,38,0.18)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10 sm:p-3">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="hidden lg:block">
             <HeroLeftContent
@@ -135,7 +135,7 @@ export default function Register() {
                       className={`rounded-2xl p-4 text-left transition-all ${
                         active
                           ? "bg-slate-950 text-white ring-1 ring-slate-950 dark:bg-amber-500 dark:text-slate-950 dark:ring-amber-400"
-                          : "bg-slate-100/80 text-slate-900 ring-1 ring-slate-900/6 hover:bg-slate-100 dark:bg-[#081521] dark:text-white dark:ring-white/10 dark:hover:bg-white/[0.08]"
+                          : "bg-slate-100/80 text-slate-900 ring-1 ring-slate-900/10 hover:bg-slate-100 dark:bg-[#081521] dark:text-white dark:ring-white/10 dark:hover:bg-white/[0.08]"
                       }`}
                     >
                       <Icon className={`h-5 w-5 ${active ? "text-amber-400 dark:text-slate-950" : "text-amber-700 dark:text-amber-400"}`} />
@@ -220,7 +220,7 @@ export default function Register() {
               </Button>
             </form>
 
-            <div className="mt-7 border-t border-slate-900/8 pt-5 text-center text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
+            <div className="mt-7 border-t border-slate-900/10 pt-5 text-center text-sm text-slate-600 dark:border-white/10 dark:text-slate-400">
               Already registered?{" "}
               <Link
                 to="/login"

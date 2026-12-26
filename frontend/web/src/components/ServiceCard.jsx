@@ -16,7 +16,7 @@ export default function ServiceCard({ service, index, isAuthenticated }) {
   const num = String((index ?? 0) + 1).padStart(2, "0");
 
   return (
-    <article className="group relative flex flex-col justify-between bg-white p-7 transition-colors duration-300 hover:bg-[#f8fafc] dark:bg-[#0c1c2b] dark:hover:bg-[#12273a] sm:p-9">
+    <article className="group relative flex flex-col justify-between bg-white p-7 transition-colors duration-300 hover:bg-[#f4f6f8] dark:bg-[#0c1c2b] dark:hover:bg-[#12273a] sm:p-9">
       {/* Top hover reveal hairline */}
       <span
         aria-hidden="true"
@@ -57,7 +57,7 @@ export default function ServiceCard({ service, index, isAuthenticated }) {
         </p>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-900/8 pt-5 dark:border-white/10">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-900/10 pt-5 dark:border-white/10">
         <Link
           to={`/services/${service.slug}`}
           className="inline-flex items-center gap-1 text-sm font-semibold text-slate-900 transition-colors hover:text-amber-700 dark:text-slate-200 dark:hover:text-amber-400"

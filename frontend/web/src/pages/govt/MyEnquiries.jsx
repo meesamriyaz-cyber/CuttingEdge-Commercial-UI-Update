@@ -216,7 +216,7 @@ export default function MyEnquiries() {
           />
 
           {/* Filter Bar */}
-          <div className="rounded-2xl bg-white p-5 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="rounded-2xl bg-white p-5 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
             <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
               <div>
                 <label className="mb-1.5 block font-mono text-xs text-slate-500 dark:text-slate-400">
@@ -293,7 +293,7 @@ export default function MyEnquiries() {
           </div>
 
           {/* Data Table */}
-          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <div className="overflow-hidden rounded-2xl bg-white shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
             <DataTable
               data={enquiries}
               columns={columns}
@@ -305,7 +305,7 @@ export default function MyEnquiries() {
             />
 
             {totalPages > 1 && (
-              <div className="border-t border-slate-900/8 px-5 py-4 dark:border-white/10">
+              <div className="border-t border-slate-900/10 px-5 py-4 dark:border-white/10">
                 <Pagination
                   currentPage={currentPage}
                   totalPages={totalPages}
@@ -335,7 +335,7 @@ export default function MyEnquiries() {
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center justify-between border-b border-slate-900/8 px-6 py-4 dark:border-white/10">
+              <div className="flex items-center justify-between border-b border-slate-900/10 px-6 py-4 dark:border-white/10">
                 <h3 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
                   Requirements
                 </h3>

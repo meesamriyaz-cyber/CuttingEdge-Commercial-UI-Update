@@ -84,7 +84,7 @@ export default function EditorialFilterBar({
 
       {/* Bottom row: clean underline tabs (zero pill soup) */}
       {tabs && tabs.length > 0 && (
-        <div className="border-t border-slate-900/8 dark:border-white/8">
+        <div className="border-t border-slate-900/10 dark:border-white/8">
           <div
             role="tablist"
             className="flex items-center gap-6 overflow-x-auto sm:gap-7"

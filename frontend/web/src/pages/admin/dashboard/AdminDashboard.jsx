@@ -71,7 +71,7 @@ function StatCard({ title, value, description, icon: Icon, highlight = false }) 
       className={`rounded-2xl p-5 transition ${
         highlight
           ? "bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] text-white ring-1 ring-white/10 dark:bg-amber-500 dark:from-amber-500 dark:via-amber-500 dark:to-amber-400 dark:text-slate-950"
-          : "bg-white text-slate-950 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:text-white dark:ring-white/10"
+          : "bg-white text-slate-950 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:text-white dark:ring-white/10"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
@@ -138,7 +138,7 @@ function SalesChart({ data, loading }) {
   const totalOrders = data.reduce((sum, item) => sum + item.orders, 0);
 
   return (
-    <section className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+    <section className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
@@ -404,7 +404,7 @@ export default function AdminDashboard() {
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
         <Motion.section
           variants={fadeInVariants}
-          className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10"
+          className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10"
         >
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
@@ -442,7 +442,7 @@ export default function AdminDashboard() {
         <Motion.aside variants={fadeInVariants} className="space-y-6">
           <SalesChart data={salesSeries} loading={loading} />
 
-          <section className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <section className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
             <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
               Quote overview
             </h2>
@@ -466,7 +466,7 @@ export default function AdminDashboard() {
             </Button>
           </section>
 
-          <section className="rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+          <section className="rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
             <div className="flex items-center gap-3.5">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#f4f6f8] text-slate-900 dark:bg-white/10 dark:text-amber-400">
                 <Users size={19} />

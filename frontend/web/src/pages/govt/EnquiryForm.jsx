@@ -24,7 +24,7 @@ export default function EnquiryForm() {
   if (!productId) {
     return (
       <div className="min-h-screen bg-page px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-[0_18px_50px_-28px_rgba(12,29,44,0.14)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+        <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-[0_18px_50px_-28px_rgba(12,29,44,0.14)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
           <h1 className="font-display text-2xl font-semibold text-slate-950 dark:text-white">
             Invalid enquiry request
           </h1>
@@ -83,7 +83,7 @@ export default function EnquiryForm() {
           Back
         </button>
 
-        <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.2)] ring-1 ring-slate-900/6 lg:grid-cols-[0.85fr_1.15fr] dark:bg-[#0c1d2c] dark:ring-white/10">
+        <div className="grid overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.2)] ring-1 ring-slate-900/10 lg:grid-cols-[0.85fr_1.15fr] dark:bg-[#0c1d2c] dark:ring-white/10">
           <div className="relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] p-8 text-white">
             <img
               src={stageNetworkingImg}

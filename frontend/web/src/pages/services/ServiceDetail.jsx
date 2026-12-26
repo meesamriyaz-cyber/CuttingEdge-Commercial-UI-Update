@@ -74,7 +74,7 @@ export default function ServiceDetail() {
   if (error) {
     return (
       <section className="min-h-screen bg-page px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-[0_18px_50px_-28px_rgba(15,23,42,0.14)] ring-1 ring-red-200/80 dark:bg-[#0c1d2c] dark:ring-red-900/40">
+        <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-[0_18px_50px_-28px_rgba(12,29,44,0.14)] ring-1 ring-red-200/80 dark:bg-[#0c1d2c] dark:ring-red-900/40">
           <h1 className="font-display text-2xl font-bold text-red-700 dark:text-red-300">
             Service unavailable
           </h1>
@@ -123,7 +123,7 @@ export default function ServiceDetail() {
           {SERVICE_POINTS.map(({ icon: Icon, title, body }, index) => (
             <div
               key={title}
-              className="rounded-2xl bg-white p-6 shadow-[0_12px_36px_-24px_rgba(15,23,42,0.14)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10"
+              className="rounded-2xl bg-white p-6 shadow-[0_12px_36px_-24px_rgba(12,29,44,0.14)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10"
             >
               <div className="flex items-center justify-between">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950 text-white dark:bg-amber-500 dark:text-slate-950">
@@ -143,7 +143,7 @@ export default function ServiceDetail() {
           ))}
         </div>
 
-        <div className="flex flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_18px_50px_-30px_rgba(15,23,42,0.14)] ring-1 ring-slate-900/6 sm:flex-row sm:items-center sm:justify-between sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
+        <div className="flex flex-col gap-6 rounded-2xl bg-white p-6 shadow-[0_18px_50px_-30px_rgba(12,29,44,0.14)] ring-1 ring-slate-900/10 sm:flex-row sm:items-center sm:justify-between sm:p-8 dark:bg-[#0c1d2c] dark:ring-white/10">
           <div>
             <h2 className="font-display text-2xl font-bold text-slate-950 dark:text-white">
               Ready to initiate this service?

@@ -56,7 +56,7 @@ export function Modal({
         `}
       >
         {(title || description) && (
-          <div className="flex items-start justify-between border-b border-slate-900/8 p-6 pb-4 dark:border-white/10">
+          <div className="flex items-start justify-between border-b border-slate-900/10 p-6 pb-4 dark:border-white/10">
             <div>
               {title && (
                 <h2 className="font-display text-xl font-semibold text-slate-950 dark:text-white">
@@ -83,7 +83,7 @@ export function Modal({
         <div className="px-6 py-5">{children}</div>
 
         {footer && (
-          <div className="border-t border-slate-900/8 px-6 py-4 dark:border-white/10">
+          <div className="border-t border-slate-900/10 px-6 py-4 dark:border-white/10">
             {footer}
           </div>
         )}

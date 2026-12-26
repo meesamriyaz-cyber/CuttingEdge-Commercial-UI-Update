@@ -9,15 +9,15 @@ import { toast } from "react-hot-toast";
 const STATUSES = ["NEW", "IN_PROGRESS", "QUOTED", "COMPLETED", "CLOSED"];
 
 const STATUS_BADGES = {
-  NEW: "border-amber-600/30 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/12 dark:text-amber-300",
+  NEW: "border-slate-900/15 bg-slate-100 text-slate-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200",
   IN_PROGRESS:
-    "border-amber-600/30 bg-amber-500/10 text-amber-800 dark:border-amber-400/30 dark:bg-amber-500/15 dark:text-amber-200",
+    "border-amber-600/30 bg-amber-50 text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-300",
   QUOTED:
     "border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300",
   COMPLETED:
     "border-emerald-600/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-500/15 dark:text-emerald-300",
   CLOSED:
-    "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-[#12273a]/80 dark:text-slate-300",
+    "border-slate-900/12 bg-slate-100 text-slate-600 dark:border-white/10 dark:bg-[#12273a]/80 dark:text-slate-300",
 };
 
 export default function AdminServiceEnquiryDetails() {

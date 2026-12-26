@@ -20,7 +20,7 @@ export default function OrderSuccess() {
   return (
     <RoleGate allow={["PRIVATE"]} showFallback>
       <div className="min-h-screen bg-page px-4 py-14 sm:px-6">
-        <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.2)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+        <div className="mx-auto max-w-2xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_70px_-34px_rgba(12,29,44,0.2)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
           <div className="relative bg-gradient-to-br from-[#0c1d2c] via-[#12273a] to-[#0a1926] px-8 py-12 text-center text-white">
             <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-400/30">
               <CheckCircle2 className="h-9 w-9" />
@@ -36,7 +36,7 @@ export default function OrderSuccess() {
           </div>
 
           <div className="space-y-6 p-6 sm:p-8">
-            <div className="divide-y divide-slate-900/8 rounded-2xl bg-[#f4f6f8] px-5 py-1 dark:divide-white/10 dark:bg-[#081521]">
+            <div className="divide-y divide-slate-900/10 rounded-2xl bg-[#f4f6f8] px-5 py-1 dark:divide-white/10 dark:bg-[#081521]">
               <Row label="Order ID" value={orderId} mono />
               <Row label="Order date" value={new Date().toLocaleDateString("en-IN")} mono />
               <Row

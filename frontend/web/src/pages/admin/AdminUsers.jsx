@@ -149,7 +149,7 @@ export default function AdminUsers() {
 
       <Motion.section
         variants={fadeInVariants}
-        className="rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 sm:p-6 dark:bg-[#0c1d2c] dark:ring-white/10"
+        className="rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 sm:p-6 dark:bg-[#0c1d2c] dark:ring-white/10"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-1 items-center gap-3">
@@ -307,12 +307,12 @@ export default function AdminUsers() {
       {/* Edit User Modal */}
       {editingUser && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="theme-card max-h-[90vh] w-full max-w-lg overflow-hidden rounded-[24px]">
-            <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-4 dark:border-slate-800">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-white">Edit User</h3>
+          <div className="theme-card max-h-[90vh] w-full max-w-lg overflow-hidden rounded-2xl">
+            <div className="flex items-center justify-between border-b border-slate-900/10 px-5 py-4 dark:border-white/10">
+              <h3 className="font-display text-lg font-semibold text-slate-950 dark:text-white">Edit User</h3>
               <button
                 onClick={() => setEditingUser(null)}
-                className="rounded-lg p-1 text-slate-400 transition hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="rounded-full p-1.5 text-slate-400 transition hover:bg-slate-900/5 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
               >
                 <X size={18} />
               </button>
@@ -367,7 +367,7 @@ export default function AdminUsers() {
                   id="isActive"
                   checked={editingUser.isActive !== false}
                   onChange={(e) => setEditingUser({ ...editingUser, isActive: e.target.checked })}
-                  className="h-4 w-4 rounded border-slate-300"
+                  className="h-4 w-4 rounded border-slate-300 accent-amber-500 dark:border-white/20"
                 />
                 <label htmlFor="isActive" className="text-sm text-slate-700 dark:text-slate-300">
                   Active
@@ -390,7 +390,7 @@ export default function AdminUsers() {
       {/* Delete Confirmation Modal */}
       {showDeleteConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm">
-          <div className="theme-card max-w-sm rounded-[24px] p-6 text-center">
+          <div className="theme-card max-w-sm rounded-2xl p-6 text-center">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-950/25 dark:text-red-200">
               <Trash2 size={22} />
             </div>

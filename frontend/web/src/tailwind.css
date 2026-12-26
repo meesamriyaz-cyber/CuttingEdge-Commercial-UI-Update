@@ -345,9 +345,9 @@
 
   .glass-premium {
     background: #ffffff;
-    border: 1px solid rgba(11, 25, 38, 0.07);
+    border: 1px solid rgba(12, 29, 44, 0.1);
     border-radius: 1.25rem;
-    box-shadow: 0 4px 20px -8px rgb(11 25 38 / 0.09);
+    box-shadow: 0 4px 20px -8px rgb(12 29 44 / 0.09);
   }
 
   .dark .glass-premium {
@@ -360,9 +360,9 @@
   .premium-card,
   .soft-card {
     background: #ffffff;
-    border: 1px solid rgba(11, 25, 38, 0.07);
+    border: 1px solid rgba(12, 29, 44, 0.1);
     border-radius: 1rem;
-    box-shadow: 0 2px 12px -4px rgb(11 25 38 / 0.08);
+    box-shadow: 0 2px 12px -4px rgb(12 29 44 / 0.08);
     transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
   }
 
@@ -376,7 +376,7 @@
 
   .premium-card:hover,
   .soft-card:hover {
-    border-color: rgba(217, 119, 6, 0.4);
+    border-color: rgba(217, 119, 6, 0.45);
     box-shadow: 0 14px 32px -14px rgb(12 29 44 / 0.14);
     transform: translateY(-2px);
   }
@@ -390,9 +390,9 @@
   .tech-panel {
     position: relative;
     background: #ffffff;
-    border: 1px solid rgba(11, 25, 38, 0.07);
+    border: 1px solid rgba(12, 29, 44, 0.1);
     border-radius: 1rem;
-    box-shadow: 0 2px 12px -4px rgb(11 25 38 / 0.07);
+    box-shadow: 0 2px 12px -4px rgb(12 29 44 / 0.07);
   }
 
   .dark .tech-panel {
@@ -406,9 +406,9 @@
     position: relative;
     overflow: hidden;
     background: #ffffff;
-    border: 1px solid rgba(11, 25, 38, 0.07);
+    border: 1px solid rgba(12, 29, 44, 0.1);
     border-radius: 1.5rem;
-    box-shadow: 0 6px 28px -12px rgb(11 25 38 / 0.1);
+    box-shadow: 0 6px 28px -12px rgb(12 29 44 / 0.1);
   }
 
   .dark .hero-shell,
@@ -425,17 +425,17 @@
     border-radius: 1rem;
     padding: 1.75rem;
     background:
-      radial-gradient(circle at 84% 18%, rgba(245, 158, 11, 0.24), transparent 42%),
-      radial-gradient(circle at 14% 88%, rgba(56, 163, 204, 0.28), transparent 48%),
-      linear-gradient(145deg, #07111c 0%, #0d2c42 58%, #0b1824 100%);
-    border: 1px solid rgba(148, 197, 224, 0.2);
+      radial-gradient(circle at 84% 18%, rgba(245, 158, 11, 0.2), transparent 44%),
+      radial-gradient(circle at 14% 88%, rgba(255, 255, 255, 0.06), transparent 50%),
+      linear-gradient(145deg, #08121b 0%, #0c1d2c 58%, #12273a 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: var(--shadow-xl);
   }
 
   .auth-metric-tile {
     min-width: 0;
     border-radius: 0.75rem;
-    border: 1px solid rgba(186, 224, 245, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(255, 255, 255, 0.07);
     padding: 0.85rem 0.75rem;
     backdrop-filter: blur(12px);
@@ -469,27 +469,27 @@
   }
 
   .auth-mode-tile:hover {
-    border-color: rgba(20, 91, 125, 0.45);
+    border-color: rgba(217, 119, 6, 0.45);
   }
 
   .dark .auth-mode-tile:hover {
-    border-color: rgba(56, 163, 204, 0.42);
+    border-color: rgba(245, 158, 11, 0.45);
   }
 
   .auth-mode-tile-active {
-    border-color: var(--dal);
-    background: rgba(20, 91, 125, 0.1);
-    box-shadow: 0 14px 32px -22px rgba(20, 91, 125, 0.4);
+    border-color: rgba(217, 119, 6, 0.65);
+    background: rgba(245, 158, 11, 0.09);
+    box-shadow: 0 14px 32px -22px rgba(12, 29, 44, 0.25);
   }
 
   .dark .auth-mode-tile-active {
     border-color: rgba(245, 158, 11, 0.55);
-    background: rgba(29, 111, 163, 0.18);
+    background: rgba(245, 158, 11, 0.14);
   }
 
   .scan-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.45), rgba(56, 163, 204, 0.45), transparent);
+    background: linear-gradient(90deg, transparent, rgba(217, 119, 6, 0.45), rgba(12, 29, 44, 0.16), transparent);
   }
 
   /* Buttons — Sleek Pill Architecture */
@@ -611,15 +611,14 @@
   }
 
   .panel-muted {
-    background: rgba(235, 242, 248, 0.72);
+    background: #f4f6f8;
     border: 1px solid var(--glass-border);
     border-radius: 0.75rem;
-    backdrop-filter: blur(10px);
   }
 
   .dark .panel-muted {
-    background: rgba(10, 18, 28, 0.62);
-    border-color: rgba(148, 197, 224, 0.12);
+    background: #081521;
+    border-color: rgba(255, 255, 255, 0.09);
   }
 
   .btn-muted,
@@ -668,9 +667,14 @@
   }
 
   .shimmer-skeleton {
-    background: linear-gradient(90deg, var(--surface-alt) 25%, rgba(148, 197, 224, 0.18) 50%, var(--surface-alt) 75%);
+    background: linear-gradient(90deg, var(--surface-alt) 25%, rgba(255, 255, 255, 0.55) 50%, var(--surface-alt) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  .dark .shimmer-skeleton {
+    background: linear-gradient(90deg, #0c1d2c 25%, #12273a 50%, #0c1d2c 75%);
+    background-size: 200% 100%;
   }
 }
 
@@ -766,8 +770,8 @@
   /* Subtle Kashmiri 8-point Khatamband diamond geometric background pattern */
   .khatamband-grid {
     background-image:
-      linear-gradient(45deg, rgba(20, 91, 125, 0.035) 25%, transparent 25%),
-      linear-gradient(-45deg, rgba(20, 91, 125, 0.035) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(12, 29, 44, 0.035) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(12, 29, 44, 0.035) 25%, transparent 25%),
       linear-gradient(45deg, transparent 75%, rgba(217, 119, 6, 0.025) 75%),
       linear-gradient(-45deg, transparent 75%, rgba(217, 119, 6, 0.025) 75%);
     background-size: 48px 48px;
@@ -776,8 +780,8 @@
 
   .dark .khatamband-grid {
     background-image:
-      linear-gradient(45deg, rgba(56, 163, 204, 0.035) 25%, transparent 25%),
-      linear-gradient(-45deg, rgba(56, 163, 204, 0.035) 25%, transparent 25%),
+      linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
       linear-gradient(45deg, transparent 75%, rgba(245, 158, 11, 0.025) 75%),
       linear-gradient(-45deg, transparent 75%, rgba(245, 158, 11, 0.025) 75%);
   }

@@ -65,7 +65,7 @@ export default function BackendWakeNotice() {
                 <button
                   type="button"
                   onClick={dismiss}
-                  className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-900 dark:hover:text-slate-200"
+                  className="rounded-md p-1 text-slate-400 transition-colors hover:bg-slate-900/5 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
                   aria-label="Dismiss status"
                 >
                   <X className="h-4 w-4" />

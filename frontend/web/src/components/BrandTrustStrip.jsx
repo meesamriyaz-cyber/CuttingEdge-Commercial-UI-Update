@@ -83,7 +83,7 @@ export default function BrandTrustStrip({ clientType }) {
         {brands.map((brand, index) => (
           <div
             key={`${brand.name}-${index}`}
-            className="flex h-20 items-center justify-center rounded-xl bg-white px-5 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ring-1 ring-slate-900/6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:bg-white/95 dark:ring-white/10"
+            className="flex h-20 items-center justify-center rounded-xl bg-white px-5 py-4 shadow-[0_1px_2px_rgba(12,29,44,0.04)] ring-1 ring-slate-900/10 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:bg-white/95 dark:ring-white/10"
           >
             <img
               src={brand.src}

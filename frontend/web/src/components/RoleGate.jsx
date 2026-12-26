@@ -19,7 +19,7 @@ export default function RoleGate({
 
     return (
       <div className="min-h-[60vh] bg-page px-4 py-16 sm:px-6">
-        <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-[0_18px_50px_-28px_rgba(15,23,42,0.14)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+        <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-[0_18px_50px_-28px_rgba(12,29,44,0.14)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
           <p className="tabular-nums-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-700 dark:text-amber-400">
             Account Area
           </p>

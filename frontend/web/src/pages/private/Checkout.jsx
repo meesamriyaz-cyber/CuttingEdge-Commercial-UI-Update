@@ -255,11 +255,11 @@ export default function Checkout() {
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-start">
             <div className="space-y-5">
               {/* Order Items */}
-              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
                   Items in this order
                 </h2>
-                <div className="mt-4 divide-y divide-slate-900/8 dark:divide-white/10">
+                <div className="mt-4 divide-y divide-slate-900/10 dark:divide-white/10">
                   {!cart?.items?.length ? (
                     <p className="py-2 text-sm text-slate-500 dark:text-slate-400">
                       Your cart is empty.
@@ -280,7 +280,7 @@ export default function Checkout() {
               </div>
 
               {/* Address */}
-              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <div className="mb-4 flex items-center justify-between gap-4">
                   <div>
                     <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
@@ -348,7 +348,7 @@ export default function Checkout() {
               </div>
 
               {/* Payment */}
-              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="rounded-2xl bg-white p-6 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
                   Payment method
                 </h2>
@@ -414,7 +414,7 @@ export default function Checkout() {
                 deliveryCharge={deliveryInfo?.deliveryCharge || 0}
                 distanceKm={deliveryInfo?.distanceKm}
               />
-              <div className="rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+              <div className="rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                 <Button
                   size="lg"
                   disabled={
@@ -442,7 +442,7 @@ export default function Checkout() {
       {showAddressModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
-            <div className="flex items-center justify-between border-b border-slate-900/8 px-6 py-4 dark:border-white/10">
+            <div className="flex items-center justify-between border-b border-slate-900/10 px-6 py-4 dark:border-white/10">
               <h3 className="font-display text-lg font-bold text-slate-950 dark:text-white">
                 Select delivery address
               </h3>

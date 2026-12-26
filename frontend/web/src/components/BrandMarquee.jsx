@@ -9,7 +9,6 @@ import kvkSrinagarImage from "../assets/images/kvk-srinagar.jpg";
 import rbSoporeImage from "../assets/images/R&B-sopore.jpg";
 import skaustImage from "../assets/images/skaust.jpg";
 import phq from "../assets/images/jk-phq.png";
-import rbsopore from "../assets/images/R&B-sopore.jpg";
 export default function BrandMarquee() {
   const brands = [
     { src: indianRailwayImage, alt: "Indian Railway" },
@@ -19,19 +18,16 @@ export default function BrandMarquee() {
     { src: kvkBudgamImage, alt: "KVK Budgam" },
     { src: universityOfKashmirImage, alt: "University of Kashmir" },
     { src: kvkSrinagarImage, alt: "kvk srinagar" },
-    { src: rbSoporeImage, alt: "HP" },
-    { src: skaustImage, alt: "skaust" },
+    { src: rbSoporeImage, alt: "R&B Sopore" },
+    { src: skaustImage, alt: "SKUAST" },
     { src: phq, alt: "JK PHQ" },
-    { src: rbsopore, alt: "R&B Sopore" },
   ];
   return (
     <div className="relative mt-6 overflow-hidden w-full max-w-md">
       <div className="text-xs uppercase tracking-wider text-center lg:text-left mb-3">
-        <h1
-          className="text-sm font-semibold bg-linear-to-r from-amber-700 via-amber-600 to-amber-500 dark:from-amber-300 dark:via-amber-400 dark:to-amber-500 bg-clip-text text-transparent"
-        >
+        <p className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">
           Our Clients
-        </h1>
+        </p>
       </div>
 
       <div className="relative overflow-hidden">
@@ -46,19 +42,16 @@ export default function BrandMarquee() {
         >
           {/* duplicate list for seamless loop */}
           {[...brands, ...brands].map((b, idx) => (
-            <img
+            <div
               key={idx}
-              src={b.src}
-              alt={b.alt}
-              className="
-                object-contain
-                hover:grayscale-0 hover:opacity-100
-                h-15 w-15
-                scale-90  
-                
-                transition
-              "
-            />
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white p-1.5 ring-1 ring-slate-900/10 dark:bg-white/95 dark:ring-white/10"
+            >
+              <img
+                src={b.src}
+                alt={b.alt}
+                className="h-full w-full object-contain transition-opacity hover:opacity-100"
+              />
+            </div>
           ))}
         </motion.div>
       </div>

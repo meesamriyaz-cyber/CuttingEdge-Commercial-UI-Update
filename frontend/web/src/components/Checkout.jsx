@@ -42,7 +42,7 @@ export default function Checkout() {
 
   return (
     <RoleGate allow={["PRIVATE"]}>
-      <div className="min-h-screen bg-gradient-to-b from-white to-slate-50 dark:from-slate-950 dark:to-slate-900 py-8">
+      <div className="min-h-screen bg-page py-8">
         <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-3 gap-6">
           <div className="md:col-span-2 space-y-4">
             <h2 className="text-3xl font-bold bg-gradient-to-r from-amber-700 to-amber-500 dark:from-amber-300 dark:to-amber-500 bg-clip-text text-transparent">
@@ -57,7 +57,7 @@ export default function Checkout() {
               cart.items.map((item) => (
                 <div
                   key={item.product._id}
-                  className="bg-white dark:bg-[#081521] rounded-lg shadow p-4 border border-slate-200 dark:border-slate-700"
+                  className="rounded-2xl border border-slate-900/10 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-[#0c1d2c]"
                 >
                   <p className="font-medium text-slate-900 dark:text-white">{item.product.name}</p>
                   <p className="text-sm text-slate-500 dark:text-slate-400">Qty: {item.quantity}</p>

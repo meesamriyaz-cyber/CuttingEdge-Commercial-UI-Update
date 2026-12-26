@@ -134,10 +134,10 @@ const DataTable = ({
   };
 
   return (
-    <div className={`overflow-hidden rounded-2xl bg-white ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10 ${className}`}>
+    <div className={`overflow-hidden rounded-2xl bg-white ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10 ${className}`}>
       {/* Search Bar */}
       {searchable && (
-        <div className="border-b border-slate-900/8 p-4 dark:border-white/10">
+        <div className="border-b border-slate-900/10 p-4 dark:border-white/10">
           <div className="relative">
             <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
               <svg

@@ -141,7 +141,7 @@ export default function MyOrders() {
           />
 
           {orders.length === 0 ? (
-            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
               <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#f2f5f8] dark:bg-white/10">
                 <Package className="h-9 w-9 text-slate-400" />
               </div>
@@ -169,9 +169,9 @@ export default function MyOrders() {
                 return (
                   <div
                     key={order._id}
-                    className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/6 transition hover:shadow-[0_18px_46px_-24px_rgba(12,29,44,0.18)] dark:bg-[#0c1d2c] dark:ring-white/10"
+                    className="overflow-hidden rounded-2xl bg-white shadow-[0_12px_36px_-24px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 transition hover:shadow-[0_18px_46px_-24px_rgba(12,29,44,0.18)] dark:bg-[#0c1d2c] dark:ring-white/10"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-900/8 px-6 py-4 dark:border-white/10">
+                    <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-900/10 px-6 py-4 dark:border-white/10">
                       <div className="flex flex-wrap items-center gap-6 sm:gap-8">
                         <div>
                           <p className="font-mono text-xs text-slate-400">Order ID</p>

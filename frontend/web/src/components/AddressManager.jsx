@@ -47,7 +47,7 @@ function AddressForm({ address, onSubmit, onCancel, loading }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl bg-[#f4f6f8] p-5 ring-1 ring-slate-900/6 dark:bg-[#081521] dark:ring-white/10">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-2xl bg-[#f4f6f8] p-5 ring-1 ring-slate-900/10 dark:bg-[#081521] dark:ring-white/10">
       <h4 className="font-display text-base font-bold text-slate-950 dark:text-white">
         {address ? "Edit Address" : "Add New Address"}
       </h4>

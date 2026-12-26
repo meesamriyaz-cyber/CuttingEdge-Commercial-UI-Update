@@ -77,7 +77,7 @@ export default function Cart() {
 
         <div>
           {!cart?.items?.length ? (
-            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+            <div className="rounded-2xl bg-white p-14 text-center shadow-[0_18px_50px_-30px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
               <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-[#f2f5f8] dark:bg-white/10">
                 <Package className="h-9 w-9 text-slate-400" />
               </div>
@@ -109,7 +109,7 @@ export default function Cart() {
                 <div className="space-y-4 lg:sticky lg:top-24">
                   <OrderSummary />
 
-                  <div className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(15,23,42,0.12)] ring-1 ring-slate-900/6 dark:bg-[#0c1d2c] dark:ring-white/10">
+                  <div className="space-y-3 rounded-2xl bg-white p-5 shadow-[0_14px_40px_-28px_rgba(12,29,44,0.12)] ring-1 ring-slate-900/10 dark:bg-[#0c1d2c] dark:ring-white/10">
                     <Button
                       onClick={() => navigate("/checkout")}
                       className="w-full gap-2"
