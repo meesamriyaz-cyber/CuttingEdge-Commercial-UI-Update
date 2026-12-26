@@ -1,0 +1,27 @@
+# Dependencies
+backend/node_modules
+backend/src/node_modules
+frontend/web/node_modules
+frontend/mobile/node_modules
+
+# Empty directories
+frontend/web/frontend
+frontend/web/public/assets/images copy
+
+# Environment files
+.env
+frontend/web/.env.development
+frontend/web/.env.production
+frontend/web/.gitignore
+
+# Build outputs
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
