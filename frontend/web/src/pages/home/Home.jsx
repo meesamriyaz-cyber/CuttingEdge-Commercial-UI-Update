@@ -652,7 +652,7 @@ function CinemaHeroSection() {
                 to="/products-guest"
                 className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-950/30 transition-all hover:bg-amber-400 hover:-translate-y-0.5"
               >
-                Explore Hardware
+                Explore Products
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
@@ -692,7 +692,7 @@ function CinemaHeroSection() {
           {[
             { value: "GeM", label: "Authorized Seller" },
             { value: "15+", label: "OEM Hardware Brands" },
-            { value: "500+", label: "Offices & Institutions" },
+            { value: "75+", label: "Offices & Institutions" },
             { value: "24h", label: "SLA Maintenance Response" },
           ].map((stat) => (
             <div key={stat.label} className="py-5 pr-4 sm:px-6 sm:first:pl-0">
