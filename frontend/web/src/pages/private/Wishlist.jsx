@@ -93,7 +93,7 @@ export default function Wishlist() {
       <div className="mx-auto min-h-screen max-w-[1440px] space-y-8 px-5 py-8 sm:px-8 sm:py-10 lg:px-12">
         <PageHeader
           variant="compact"
-          eyebrow="Saved hardware"
+          eyebrow="Saved products"
           title="My Wishlist"
           description="Saved products ready to compare or move directly into your cart."
           rightSlot={
@@ -194,7 +194,7 @@ export default function Wishlist() {
         title={selectedProduct?.name || ""}
         description={
           selectedProduct?.description ||
-          "Authorized OEM hardware backed by Srinagar warranty and on-site support."
+          "Authorized OEM products backed by Srinagar warranty and on-site support."
         }
         specs={drawerSpecs}
         primaryAction={

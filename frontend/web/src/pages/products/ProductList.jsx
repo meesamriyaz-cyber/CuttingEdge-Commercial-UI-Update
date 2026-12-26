@@ -192,7 +192,7 @@ export default function ProductList() {
           title="All visible products"
           description={
             isGovt
-              ? "Select any hardware tile to inspect specifications and initiate a formal enquiry."
+              ? "Select any product tile to inspect specifications and initiate a formal enquiry."
               : "Select any tile to inspect specifications, add to cart, or open the full product view."
           }
           rightSlot={
@@ -442,7 +442,7 @@ export default function ProductList() {
         title={selectedProduct?.name || ""}
         description={
           selectedProduct?.description ||
-          "Authorized OEM hardware backed by Srinagar warranty and on-site support."
+          "Authorized OEM products backed by Srinagar warranty and on-site support."
         }
         specs={drawerSpecs}
         primaryAction={

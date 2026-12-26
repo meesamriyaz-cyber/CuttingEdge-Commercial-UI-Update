@@ -36,7 +36,7 @@ const COPY_BY_TYPE = {
   PUBLIC: {
     heading: "Authorized supply partners",
     description:
-      "Genuine OEM hardware backed by official warranty across government tenders.",
+      "Genuine OEM products backed by official warranty across government tenders.",
   },
   PRIVATE: {
     heading: "OEM brands we carry",

@@ -62,7 +62,7 @@ export default function Cart() {
           variant="compact"
           eyebrow="Private checkout"
           title="Shopping cart"
-          description="Review your selected hardware, adjust quantities, and continue to delivery and payment."
+          description="Review your selected products, adjust quantities, and continue to delivery and payment."
           rightSlot={
             <div className="flex items-baseline gap-2.5">
               <span className="tabular-nums-mono text-3xl font-semibold text-amber-300">

@@ -103,7 +103,7 @@ export default function ProductListGuest() {
     });
 
   const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
-  const pageTitle = selectedCategory ? `${selectedCategory}` : "Hardware Catalogue";
+  const pageTitle = selectedCategory ? `${selectedCategory}` : "Product Catalogue";
   const pageDescription = selectedCategory
     ? `Explore ${selectedCategory.toLowerCase()} options, compare specs, and sign in to order or request a quote.`
     : "Select any product tile to inspect specifications, procurement workflow, and OEM support details.";
@@ -180,7 +180,7 @@ export default function ProductListGuest() {
 
   const drawerSpecs = selectedProduct
     ? [
-        { label: "Category", value: selectedProduct.category || "Hardware" },
+        { label: "Category", value: selectedProduct.category || "Products" },
         { label: "SKU", value: selectedProduct.sku || "On Request" },
         { label: "Procurement", value: "GeM & Direct Order" },
         { label: "Dispatch", value: "Srinagar Division" },
@@ -289,7 +289,7 @@ export default function ProductListGuest() {
                 <ProductPhotoCard
                   key={product._id}
                   indexLabel={displayIndex}
-                  kicker={product.category || "Hardware"}
+                  kicker={product.category || "Products"}
                   title={product.name}
                   description={
                     product.description ||
@@ -349,13 +349,13 @@ export default function ProductListGuest() {
                       {product.name}
                     </h3>
                     <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400 sm:hidden">
-                      {product.category || "Hardware"}
+                      {product.category || "Products"}
                       {product.sku ? ` · ${product.sku}` : ""}
                     </p>
                   </div>
 
                   <span className="hidden truncate font-mono text-xs text-amber-700 dark:text-amber-300 sm:block">
-                    {product.category || "Hardware"}
+                    {product.category || "Products"}
                   </span>
 
                   <span className="hidden truncate tabular-nums-mono text-xs text-slate-500 dark:text-slate-400 sm:block">
@@ -387,7 +387,7 @@ export default function ProductListGuest() {
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-slate-600 dark:text-slate-400">
             {products.length === 0
-              ? "Once MongoDB is configured with your product inventory, live hardware listings will appear here."
+              ? "Once MongoDB is configured with your product inventory, live product listings will appear here."
               : "Try another search term or clear the selected category."}
           </p>
         </div>
@@ -428,11 +428,11 @@ export default function ProductListGuest() {
         imageAlt={selectedProduct?.name}
         imageMode="studio"
         indexLabel={selectedIndex}
-        kicker={selectedProduct?.category || "Hardware"}
+        kicker={selectedProduct?.category || "Products"}
         title={selectedProduct?.name || ""}
         description={
           selectedProduct?.description ||
-          "Authorized OEM hardware backed by Srinagar warranty and institutional GeM procurement support."
+          "Authorized OEM products backed by Srinagar warranty and institutional GeM procurement support."
         }
         specs={drawerSpecs}
         primaryAction={{

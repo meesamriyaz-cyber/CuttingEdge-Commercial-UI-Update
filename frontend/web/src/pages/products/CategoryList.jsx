@@ -183,7 +183,7 @@ export default function CategoryList() {
                   indexLabel={displayIndex}
                   kicker={`${category.count} ${category.count === 1 ? "listing" : "listings"}`}
                   title={category.name}
-                  description={`Browse verified ${category.name.toLowerCase()} hardware with OEM warranty and local Srinagar support.`}
+                  description={`Browse verified ${category.name.toLowerCase()} products with OEM warranty and local Srinagar support.`}
                   image={imageSrc}
                   imageAlt={category.name}
                   imageMode="editorial"

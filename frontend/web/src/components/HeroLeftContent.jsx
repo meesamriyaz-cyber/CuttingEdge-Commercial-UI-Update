@@ -3,7 +3,7 @@ import kashmirHeroPhoto from "../assets/images/editorial/kashmir_tech_hero.jpg";
 
 export default function HeroLeftContent({
   eyebrow = "Srinagar · Kashmir Division",
-  heading = "One workspace for hardware, tenders, and service.",
+  heading = "One workspace for products, tenders, and service.",
   description = "Sign in once to place private orders, manage government quotations, or track active AMC maintenance requests.",
 }) {
   return (

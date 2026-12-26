@@ -527,7 +527,7 @@ export default function ProductListByCategory() {
         title={selectedProduct?.name || ""}
         description={
           selectedProduct?.description ||
-          "Authorized OEM hardware backed by Srinagar warranty and on-site support."
+          "Authorized OEM products backed by Srinagar warranty and on-site support."
         }
         specs={drawerSpecs}
         primaryAction={

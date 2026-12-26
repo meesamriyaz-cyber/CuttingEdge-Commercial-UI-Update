@@ -116,7 +116,7 @@ export default function ProductRecommendations({
 
   const drawerSpecs = selectedProduct
     ? [
-        { label: "Category", value: selectedProduct.category || "Hardware" },
+        { label: "Category", value: selectedProduct.category || "Products" },
         { label: "SKU", value: selectedProduct.sku || "On Request" },
         {
           label: isGovt ? "Pricing" : "Unit Price",
@@ -238,7 +238,7 @@ export default function ProductRecommendations({
         title={selectedProduct?.name || ""}
         description={
           selectedProduct?.description ||
-          "Authorized OEM hardware backed by Srinagar warranty and on-site support."
+          "Authorized OEM products backed by Srinagar warranty and on-site support."
         }
         specs={drawerSpecs}
         primaryAction={

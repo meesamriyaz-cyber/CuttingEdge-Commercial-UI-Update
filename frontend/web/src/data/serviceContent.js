@@ -53,7 +53,7 @@ export const WEB_DEV_DEMOS = [
   {
     id: "hardware-commerce",
     index: "01",
-    title: "B2B Hardware Catalogue & Ordering Portal",
+    title: "B2B Product Catalogue & Ordering Portal",
     category: "E-Commerce",
     typeLabel: "Reference Build",
     deliveryWindow: "5–7 weeks",
@@ -66,9 +66,9 @@ export const WEB_DEV_DEMOS = [
     ],
     stack: "React · Node.js · REST API · Responsive UI",
     image: demoEcommerceImg,
-    imageAlt: "Laptop showing a B2B hardware e-commerce storefront with product cards and search",
+    imageAlt: "Laptop showing a B2B product e-commerce storefront with product cards and search",
     enquiryPrompt:
-      "I am interested in a B2B catalogue / e-commerce web application similar to the B2B Hardware Catalogue & Ordering Portal demo.\n\nApproximate products/categories:\nKey features needed (cart, GST invoices, quotes, login roles):\nPreferred timeline:",
+      "I am interested in a B2B catalogue / e-commerce web application similar to the B2B Product Catalogue & Ordering Portal demo.\n\nApproximate products/categories:\nKey features needed (cart, GST invoices, quotes, login roles):\nPreferred timeline:",
   },
   {
     id: "ops-analytics-dashboard",

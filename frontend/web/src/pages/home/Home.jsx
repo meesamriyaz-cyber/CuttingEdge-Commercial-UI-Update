@@ -41,7 +41,7 @@ import kashmirHeroPhoto from "../../assets/images/editorial/kashmir_tech_hero.jp
 const GUEST_SEO = {
   title: "Cutting Edge Enterprises | Enterprise IT, GeM Procurement & AMC in Kashmir",
   description:
-    "Enterprise hardware, GeM-authorized government procurement, structured networking, and SLA-backed AMC support across Srinagar and Kashmir Division.",
+    "Quality products, GeM-authorized government procurement, structured networking, and SLA-backed AMC support across Srinagar and Kashmir Division.",
 };
 
 const CATALOGUE_GROUPS = [
@@ -151,7 +151,7 @@ const PRODUCT_PREVIEWS = [
     group: "power",
     title: "TVS-E Peripherals",
     category: "IT Accessories",
-    description: "Heavy-duty keyboards, peripherals, cabling, and desk hardware.",
+    description: "Keyboards, peripherals, cabling, accessories, and everyday essentials.",
     image: tvseLogo,
     leadBrand: "TVS-E",
     meta: "Accessories",
@@ -196,14 +196,14 @@ const WORKFLOW_TRACKS = {
     id: "private",
     label: "Private & Enterprise",
     eyebrow: "Direct Ecommerce Flow",
-    headline: "Order genuine hardware with instant GST billing.",
+    headline: "Order genuine products with instant GST billing.",
     description:
       "Designed for private offices, contractors, clinics, and individuals who want transparent pricing, direct checkout, and tracked fulfillment.",
     cta: "Start ordering",
     to: "/login",
     steps: [
       { index: "01", title: "Browse Catalogue", text: "Compare OEM specs, stock status, and configurations." },
-      { index: "02", title: "Sign In & Shortlist", text: "Save favorites and build your hardware cart." },
+      { index: "02", title: "Sign In & Shortlist", text: "Save favorites and build your product cart." },
       { index: "03", title: "Checkout & GST Invoice", text: "Place your order with itemized tax documentation." },
       { index: "04", title: "Dispatch & AMC Care", text: "Local delivery plus optional installation and support." },
     ],
@@ -575,7 +575,7 @@ function CinemaHeroSection() {
   const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.2]);
 
   const jumpLinks = [
-    { index: "01", label: "Hardware", href: "#hardware-showcase" },
+    { index: "01", label: "Products", href: "#hardware-showcase" },
     { index: "02", label: "Infrastructure", href: "#infrastructure" },
     { index: "03", label: "Catalogue", href: "#catalogue" },
     { index: "04", label: "Procurement", href: "#procurement" },
@@ -644,7 +644,7 @@ function CinemaHeroSection() {
               transition={{ delay: 0.16, duration: 0.5 }}
               className="mt-6 max-w-xl text-base leading-relaxed text-slate-200/90 sm:text-lg"
             >
-              Genuine OEM hardware, compliant government tenders, structured fiber networking, and responsive AMC maintenance—unified on one platform.
+              Genuine OEM products, compliant government tenders, structured fiber networking, and responsive AMC maintenance—unified on one platform.
             </Motion.p>
 
             <Motion.div
@@ -696,7 +696,7 @@ function CinemaHeroSection() {
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-y-5 px-5 sm:grid-cols-4 sm:gap-x-8 sm:px-8 lg:px-12">
           {[
             { value: "GeM", label: "Authorized Seller" },
-            { value: "15+", label: "OEM Hardware Brands" },
+            { value: "15+", label: "OEM Product Brands" },
             { value: "40+", label: "Offices & Institutions" },
             { value: "24h", label: "SLA Maintenance Response" },
           ].map((stat) => (
@@ -833,7 +833,7 @@ export default function Home() {
                 {/* Editorial Underline Tab Strip */}
                 <div
                   role="tablist"
-                  aria-label="Hardware categories"
+                  aria-label="Product categories"
                   className="flex flex-wrap items-center gap-6 border-b border-slate-900/12 dark:border-white/12 sm:gap-7"
                 >
                   {CATALOGUE_GROUPS.map((tab) => {

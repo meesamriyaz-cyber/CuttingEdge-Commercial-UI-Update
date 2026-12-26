@@ -136,7 +136,7 @@ export default function ProductDetailsGuest() {
   }
 
   const specRows = [
-    { label: "Category", value: product.category || "Hardware" },
+    { label: "Category", value: product.category || "Products" },
     { label: "SKU", value: product.sku || "On Request" },
     { label: "Procurement", value: "GeM & Direct Order" },
     { label: "Support", value: "Srinagar Onsite Care" },
@@ -219,7 +219,7 @@ export default function ProductDetailsGuest() {
             <div className="overflow-hidden rounded-2xl border border-slate-900/10 bg-white text-slate-950 shadow-[0_18px_50px_-28px_rgba(12,29,44,0.16)] dark:border-white/10 dark:bg-[#0c1d2c] dark:text-white dark:shadow-2xl">
               <div className="p-7 sm:p-8">
                 <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
-                  {product.category || "Hardware"}
+                  {product.category || "Products"}
                   {product.sku ? ` · ${product.sku}` : ""}
                 </p>
 
@@ -243,7 +243,7 @@ export default function ProductDetailsGuest() {
                 )}
 
                 <p className="mt-4 break-words text-sm leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300 sm:text-[15px]">
-                  {product.description || "Authorized OEM hardware backed by Srinagar warranty and institutional support."}
+                  {product.description || "Authorized OEM products backed by Srinagar warranty and institutional support."}
                 </p>
 
                 {/* Hairline Spec Ledger */}
@@ -408,11 +408,11 @@ export default function ProductDetailsGuest() {
         image={currentImage}
         imageAlt={product.name}
         imageMode="studio"
-        kicker={product.category || "Hardware"}
+        kicker={product.category || "Products"}
         title={product.name}
         description={
           product.description ||
-          "Authorized OEM hardware backed by Srinagar warranty and institutional GeM procurement support."
+          "Authorized OEM products backed by Srinagar warranty and institutional GeM procurement support."
         }
         specs={specRows}
         primaryAction={{

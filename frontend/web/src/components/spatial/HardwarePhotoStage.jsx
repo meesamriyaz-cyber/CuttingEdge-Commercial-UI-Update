@@ -123,7 +123,7 @@ export default function HardwarePhotoStage() {
         <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs font-medium tracking-wide text-amber-700 dark:text-amber-400">
-              Hardware Portfolio
+              Product Portfolio
             </p>
             <h2 className="font-display text-balance mt-3 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-slate-950 dark:text-white">
               Built for institutional uptime.
@@ -132,7 +132,7 @@ export default function HardwarePhotoStage() {
 
           <div className="flex flex-col items-start gap-3 md:items-end">
             <p className="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400 md:text-right">
-              Select any hardware discipline to inspect warranty, procurement, and deployment specifications.
+              Select any product category to inspect warranty, procurement, and deployment specifications.
             </p>
             <Link
               to="/products-guest"
