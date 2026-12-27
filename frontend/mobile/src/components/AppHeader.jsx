@@ -83,9 +83,11 @@ const styles = StyleSheet.create({
     textAlign: "center",
   },
   rightSlot: {
-    width: 40,
+    minWidth: 40,
     height: 40,
-    alignItems: "flex-end",
-    justifyContent: "center",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 8,
   },
 });

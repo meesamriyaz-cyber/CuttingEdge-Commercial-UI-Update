@@ -30,12 +30,18 @@ export function BottomSheet({
   const { colors } = useAppTheme();
   const insets = useSafeAreaInsets();
   const [mounted, setMounted] = useState(visible);
+  const mountedRef = useRef(visible);
   const translateY = useRef(new Animated.Value(SCREEN_HEIGHT)).current;
   const backdropOpacity = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (visible) {
-      setMounted(true);
+      if (!mountedRef.current) {
+        mountedRef.current = true;
+        setMounted(true);
+      }
+      translateY.stopAnimation();
+      backdropOpacity.stopAnimation();
       translateY.setValue(SCREEN_HEIGHT * 0.55);
       backdropOpacity.setValue(0);
       Animated.parallel([
@@ -51,7 +57,9 @@ export function BottomSheet({
           useNativeDriver: true,
         }),
       ]).start();
-    } else if (mounted) {
+    } else if (mountedRef.current) {
+      translateY.stopAnimation();
+      backdropOpacity.stopAnimation();
       Animated.parallel([
         Animated.timing(backdropOpacity, {
           toValue: 0,
@@ -64,10 +72,13 @@ export function BottomSheet({
           useNativeDriver: true,
         }),
       ]).start(({ finished }) => {
-        if (finished) setMounted(false);
+        if (finished) {
+          mountedRef.current = false;
+          setMounted(false);
+        }
       });
     }
-  }, [visible, mounted, backdropOpacity, translateY]);
+  }, [visible, backdropOpacity, translateY]);
 
   const panResponder = useRef(
     PanResponder.create({

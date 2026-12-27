@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   Animated,
+  BackHandler,
   Dimensions,
   PanResponder,
   Pressable,
@@ -89,13 +90,20 @@ export function AppDrawer() {
   );
 
   const [mounted, setMounted] = useState(drawerOpen);
+  const mountedRef = useRef(drawerOpen);
   const slideX = useRef(new Animated.Value(-DRAWER_WIDTH)).current;
   const backdrop = useRef(new Animated.Value(0)).current;
   const itemsAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (drawerOpen) {
-      setMounted(true);
+      if (!mountedRef.current) {
+        mountedRef.current = true;
+        setMounted(true);
+      }
+      slideX.stopAnimation();
+      backdrop.stopAnimation();
+      itemsAnim.stopAnimation();
       itemsAnim.setValue(0);
       Animated.parallel([
         Animated.spring(slideX, {
@@ -116,7 +124,10 @@ export function AppDrawer() {
           useNativeDriver: true,
         }),
       ]).start();
-    } else if (mounted) {
+    } else if (mountedRef.current) {
+      slideX.stopAnimation();
+      backdrop.stopAnimation();
+      itemsAnim.stopAnimation();
       Animated.parallel([
         Animated.timing(slideX, {
           toValue: -DRAWER_WIDTH,
@@ -134,10 +145,22 @@ export function AppDrawer() {
           useNativeDriver: true,
         }),
       ]).start(({ finished }) => {
-        if (finished) setMounted(false);
+        if (finished) {
+          mountedRef.current = false;
+          setMounted(false);
+        }
       });
     }
-  }, [drawerOpen, mounted, slideX, backdrop, itemsAnim]);
+  }, [drawerOpen, slideX, backdrop, itemsAnim]);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const sub = BackHandler.addEventListener("hardwareBackPress", () => {
+      closeDrawer();
+      return true;
+    });
+    return () => sub.remove();
+  }, [drawerOpen, closeDrawer]);
 
   const panResponder = useRef(
     PanResponder.create({

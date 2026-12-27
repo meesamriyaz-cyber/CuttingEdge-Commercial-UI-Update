@@ -37,19 +37,34 @@ export default function QuotesScreen() {
   const [busyId, setBusyId] = useState(null);
 
   const loadAll = useCallback(async () => {
+    let anyFailed = false;
     try {
       const tasks = [
-        apiRequest("/services/quote/my").catch(() => []),
-        apiRequest("/services/enquiry/my").catch(() => []),
+        apiRequest("/services/quote/my").catch(() => {
+          anyFailed = true;
+          return [];
+        }),
+        apiRequest("/services/enquiry/my").catch(() => {
+          anyFailed = true;
+          return [];
+        }),
       ];
       if (isGovtVerified) {
-        tasks.push(apiRequest("/govt/quotes/my").catch(() => []));
+        tasks.push(
+          apiRequest("/govt/quotes/my").catch(() => {
+            anyFailed = true;
+            return [];
+          }),
+        );
       }
 
       const [sq, se, gq] = await Promise.all(tasks);
       setServiceQuotes(Array.isArray(sq) ? sq : []);
       setServiceEnquiries(Array.isArray(se) ? se : []);
       setGovtQuotes(Array.isArray(gq) ? gq : []);
+      if (anyFailed) {
+        Alert.alert("Some records unavailable", "Pull down to retry loading your quotes.");
+      }
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -71,6 +86,21 @@ export default function QuotesScreen() {
     } finally {
       setBusyId(null);
     }
+  };
+
+  const confirmDecision = (label, onConfirm, destructive = false) => {
+    Alert.alert(
+      `${label} quote?`,
+      `Are you sure you want to ${label.toLowerCase()} this formal quotation?`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: label,
+          style: destructive ? "destructive" : "default",
+          onPress: onConfirm,
+        },
+      ],
+    );
   };
 
   const handleServiceDecision = async (id, decision) => {
@@ -268,9 +298,11 @@ export default function QuotesScreen() {
                         <ScalePressable
                           disabled={busy}
                           onPress={() =>
-                            isGovt
-                              ? void handleGovtDecision(item.enquiry?._id, "ACCEPTED", item._id)
-                              : void handleServiceDecision(item._id, "APPROVED")
+                            confirmDecision(isGovt ? "Accept" : "Approve", () =>
+                              isGovt
+                                ? void handleGovtDecision(item.enquiry?._id, "ACCEPTED", item._id)
+                                : void handleServiceDecision(item._id, "APPROVED"),
+                            )
                           }
                           style={[styles.actionBtn, { backgroundColor: colors.success }]}
                         >
@@ -281,9 +313,18 @@ export default function QuotesScreen() {
                         <ScalePressable
                           disabled={busy}
                           onPress={() =>
-                            isGovt
-                              ? void handleGovtDecision(item.enquiry?._id, "REJECTED", item._id)
-                              : void handleServiceDecision(item._id, "REJECTED")
+                            confirmDecision(
+                              "Reject",
+                              () =>
+                                isGovt
+                                  ? void handleGovtDecision(
+                                      item.enquiry?._id,
+                                      "REJECTED",
+                                      item._id,
+                                    )
+                                  : void handleServiceDecision(item._id, "REJECTED"),
+                              true,
+                            )
                           }
                           style={[styles.actionBtn, { backgroundColor: colors.dangerSoft }]}
                         >

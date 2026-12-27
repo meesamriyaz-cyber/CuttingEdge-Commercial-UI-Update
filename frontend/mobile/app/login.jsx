@@ -15,7 +15,9 @@ import { useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { X } from "lucide-react-native";
 import { BrandLogo } from "@/components/BrandLogo";
+import { BottomSheet } from "@/components/BottomSheet";
 import { FadeSlideIn, ScalePressable } from "@/components/Motion";
+import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import { useAppTheme } from "@/theme/colors";
 
@@ -28,6 +30,10 @@ export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const [forgotOpen, setForgotOpen] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [resetBusy, setResetBusy] = useState(false);
 
   const handleSubmit = async () => {
     if (!email.trim() || !password) {
@@ -43,6 +49,39 @@ export default function LoginScreen() {
       Alert.alert("Sign in failed", err?.message || "Invalid credentials");
     } finally {
       setBusy(false);
+    }
+  };
+
+  const handleRequestReset = async () => {
+    const trimmed = resetEmail.trim();
+    if (!trimmed) {
+      Alert.alert("Email required", "Enter your registered account email.");
+      return;
+    }
+
+    setResetBusy(true);
+    try {
+      await apiRequest("/auth/password/request-password-reset", {
+        method: "POST",
+        skipAuth: true,
+        body: { email: trimmed },
+      });
+      setForgotOpen(false);
+      Alert.alert(
+        "Reset link sent",
+        "Check your email for the password reset link. You can also open the reset screen to paste the token directly.",
+        [
+          { text: "Close", style: "cancel" },
+          { text: "Enter token", onPress: () => router.push("/reset-password") },
+        ],
+      );
+    } catch (err) {
+      Alert.alert(
+        "Request failed",
+        err?.message || "Could not send password reset email.",
+      );
+    } finally {
+      setResetBusy(false);
     }
   };
 
@@ -91,7 +130,20 @@ export default function LoginScreen() {
           </View>
 
           <View style={styles.field}>
-            <Text style={[styles.label, { color: colors.textSecondary }]}>Password</Text>
+            <View style={styles.labelRow}>
+              <Text style={[styles.label, { color: colors.textSecondary }]}>Password</Text>
+              <Pressable
+                onPress={() => {
+                  setResetEmail(email.trim());
+                  setForgotOpen(true);
+                }}
+                hitSlop={8}
+              >
+                <Text style={{ color: colors.accent, fontSize: 12.5, fontWeight: "700" }}>
+                  Forgot password?
+                </Text>
+              </Pressable>
+            </View>
             <TextInput
               value={password}
               onChangeText={setPassword}
@@ -130,6 +182,59 @@ export default function LoginScreen() {
           </Pressable>
         </FadeSlideIn>
       </ScrollView>
+
+      <BottomSheet
+        visible={forgotOpen}
+        onClose={() => setForgotOpen(false)}
+        title="Reset Password"
+        subtitle="We'll email a one-time reset link to your account."
+        footer={
+          <ScalePressable
+            disabled={resetBusy}
+            onPress={() => void handleRequestReset()}
+            style={[styles.btn, { backgroundColor: colors.accent, marginTop: 0 }]}
+          >
+            {resetBusy ? (
+              <ActivityIndicator color={colors.accentText} />
+            ) : (
+              <Text style={[styles.btnText, { color: colors.accentText }]}>
+                Send reset link
+              </Text>
+            )}
+          </ScalePressable>
+        }
+      >
+        <View style={styles.field}>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>Account email</Text>
+          <TextInput
+            value={resetEmail}
+            onChangeText={setResetEmail}
+            autoCapitalize="none"
+            keyboardType="email-address"
+            placeholder="you@example.com"
+            placeholderTextColor={colors.muted}
+            style={[
+              styles.input,
+              {
+                backgroundColor: colors.surfaceElevated,
+                borderColor: colors.border,
+                color: colors.text,
+              },
+            ]}
+          />
+        </View>
+        <Pressable
+          onPress={() => {
+            setForgotOpen(false);
+            router.push("/reset-password");
+          }}
+          style={styles.switchLink}
+        >
+          <Text style={{ color: colors.accent, fontSize: 13, fontWeight: "600" }}>
+            Already have a reset token?
+          </Text>
+        </Pressable>
+      </BottomSheet>
     </KeyboardAvoidingView>
   );
 }
@@ -159,6 +264,11 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 14, lineHeight: 20 },
   form: { gap: 16 },
   field: { gap: 6 },
+  labelRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
   label: { fontSize: 13, fontWeight: "600" },
   input: {
     borderWidth: StyleSheet.hairlineWidth,
