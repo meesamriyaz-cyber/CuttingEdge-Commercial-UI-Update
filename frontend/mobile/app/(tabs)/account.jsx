@@ -8,22 +8,38 @@ import {
   Text,
   TextInput,
   View,
-  useColorScheme,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { ChevronRight, FileText, Heart, MapPin, Package } from "lucide-react-native";
+import {
+  ChevronRight,
+  FileText,
+  Heart,
+  LogOut,
+  MapPin,
+  Monitor,
+  Moon,
+  Package,
+  Sun,
+  Trash2,
+  User,
+} from "lucide-react-native";
+import { AppHeader } from "@/components/AppHeader";
+import { BottomSheet } from "@/components/BottomSheet";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
-import { usePalette } from "@/theme/colors";
+import { useUIStore } from "@/store/uiStore";
+import { useAppTheme } from "@/theme/colors";
 
 export default function AccountScreen() {
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors, themeMode } = useAppTheme();
   const router = useRouter();
   const { user, logout, deleteAccount } = useAuthStore();
   const resetLocalCart = useCartStore((s) => s.resetLocal);
+  const setThemeMode = useUIStore((s) => s.setThemeMode);
 
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteSheetOpen, setDeleteSheetOpen] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -38,7 +54,7 @@ export default function AccountScreen() {
       await deleteAccount(deletePassword);
       resetLocalCart();
       setDeletePassword("");
-      setShowDeleteConfirm(false);
+      setDeleteSheetOpen(false);
       Alert.alert("Account deleted", "Your account and personal data have been removed.");
     } catch (err) {
       Alert.alert("Could not delete account", err?.message || "Please try again.");
@@ -47,200 +63,390 @@ export default function AccountScreen() {
     }
   };
 
-  if (!user) {
-    return (
-      <View style={[styles.emptyWrap, { backgroundColor: colors.bg }]}>
-        <Text style={[styles.title, { color: colors.text }]}>Sign in to continue</Text>
-        <Text style={[styles.subtitle, { color: colors.muted }]}>
-          Access your cart, orders, invoices, and quote PDFs securely.
-        </Text>
-        <Pressable
-          onPress={() => router.push("/login")}
-          style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
-        >
-          <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>Sign in</Text>
-        </Pressable>
-        <Pressable
-          onPress={() => router.push("/register")}
-          style={[
-            styles.secondaryBtn,
-            { backgroundColor: colors.surface, borderColor: colors.border },
-          ]}
-        >
-          <Text style={[styles.secondaryBtnText, { color: colors.text }]}>
-            Create private account
-          </Text>
-        </Pressable>
-      </View>
-    );
-  }
+  const themeOptions = [
+    { key: "light", label: "Light", icon: Sun },
+    { key: "dark", label: "Dark", icon: Moon },
+    { key: "system", label: "Auto", icon: Monitor },
+  ];
+
+  const initials = user?.name
+    ? user.name
+        .split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0].toUpperCase())
+        .join("")
+    : "CE";
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.bg }}
-      contentContainerStyle={styles.container}
-    >
-      <View
-        style={[
-          styles.card,
-          { backgroundColor: colors.surface, borderColor: colors.border },
-        ]}
-      >
-        <Text style={[styles.name, { color: colors.text }]}>{user.name}</Text>
-        <Text style={{ color: colors.muted }}>{user.email}</Text>
-        <Text style={[styles.badge, { color: colors.amber }]}>
-          {user.clientType === "PUBLIC"
-            ? `Government · ${user.govtValidationStatus || "PENDING"}`
-            : user.roles?.includes("admin")
-              ? "Administrator"
-              : "Private Client"}
-        </Text>
-      </View>
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <AppHeader title="Account" />
 
-      <View
-        style={[
-          styles.menuCard,
-          { backgroundColor: colors.surface, borderColor: colors.border },
-        ]}
-      >
-        {[
-          ...(user.clientType === "PRIVATE"
-            ? [
-                { label: "My Orders", icon: Package, route: "/orders" },
-                { label: "Saved Addresses", icon: MapPin, route: "/addresses" },
-                { label: "Wishlist", icon: Heart, route: "/wishlist" },
-              ]
-            : []),
-          { label: "Quotes & Enquiries", icon: FileText, route: "/quotes" },
-        ].map((item, idx) => {
-          const Icon = item.icon;
-          return (
-            <Pressable
-              key={item.route}
-              onPress={() => router.push(item.route)}
-              style={[
-                styles.menuRow,
-                idx > 0 && { borderTopWidth: 1, borderTopColor: colors.border },
-              ]}
-            >
-              <Icon size={18} color={colors.accent} />
-              <Text style={[styles.menuLabel, { color: colors.text }]}>{item.label}</Text>
-              <ChevronRight size={18} color={colors.muted} />
-            </Pressable>
-          );
-        })}
-      </View>
-
-      <Pressable
-        onPress={() => {
-          resetLocalCart();
-          void logout();
-        }}
-        style={[
-          styles.secondaryBtn,
-          { backgroundColor: colors.surface, borderColor: colors.border },
-        ]}
-      >
-        <Text style={[styles.secondaryBtnText, { color: colors.text }]}>Sign out</Text>
-      </Pressable>
-
-      <View
-        style={[
-          styles.card,
-          { backgroundColor: colors.surface, borderColor: colors.border },
-        ]}
-      >
-        <Text style={[styles.dangerTitle, { color: colors.danger }]}>Delete Account</Text>
-        <Text style={[styles.subtitle, { color: colors.muted }]}>
-          Permanently removes your personal details, saved addresses, and wishlist while preserving tax invoices as required by law.
-        </Text>
-
-        {!showDeleteConfirm ? (
-          <Pressable
-            onPress={() => setShowDeleteConfirm(true)}
-            style={[styles.dangerBtn, { borderColor: colors.danger }]}
+      {!user ? (
+        <ScrollView contentContainerStyle={styles.guestWrap}>
+          <EmptyState
+            icon={User}
+            title="Sign in to continue"
+            description="Access your orders, GST invoices, saved addresses, and formal quote PDFs."
+            actionLabel="Sign in"
+            onAction={() => router.push("/login")}
+            colors={colors}
+          />
+          <ScalePressable
+            onPress={() => router.push("/register")}
+            style={[
+              styles.secondaryBtn,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
           >
-            <Text style={[styles.dangerBtnText, { color: colors.danger }]}>
-              Delete my account
+            <Text style={[styles.secondaryBtnText, { color: colors.text }]}>
+              Create private account
             </Text>
-          </Pressable>
-        ) : (
-          <View style={{ gap: 10 }}>
-            <TextInput
-              value={deletePassword}
-              onChangeText={setDeletePassword}
-              secureTextEntry
-              placeholder="Confirm your password"
-              placeholderTextColor={colors.muted}
+          </ScalePressable>
+
+          <View
+            style={[
+              styles.card,
+              { backgroundColor: colors.surface, borderColor: colors.border, marginTop: 12 },
+            ]}
+          >
+            <Text style={[styles.cardLabel, { color: colors.muted }]}>Appearance</Text>
+            <View
               style={[
-                styles.input,
-                {
-                  backgroundColor: colors.surfaceElevated,
-                  borderColor: colors.border,
-                  color: colors.text,
-                },
+                styles.themeSwitch,
+                { backgroundColor: colors.surfaceElevated },
               ]}
-            />
-            <Pressable
-              disabled={busy}
-              onPress={() => void handleDelete()}
-              style={[styles.primaryBtn, { backgroundColor: colors.danger }]}
             >
-              {busy ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <Text style={[styles.primaryBtnText, { color: "#fff" }]}>
-                  Confirm deletion
-                </Text>
-              )}
-            </Pressable>
+              {themeOptions.map((opt) => {
+                const Icon = opt.icon;
+                const active = themeMode === opt.key;
+                return (
+                  <Pressable
+                    key={opt.key}
+                    onPress={() => void setThemeMode(opt.key)}
+                    style={[
+                      styles.themeOption,
+                      active && { backgroundColor: colors.surface },
+                    ]}
+                  >
+                    <Icon size={15} color={active ? colors.accent : colors.muted} />
+                    <Text
+                      style={{
+                        fontSize: 13,
+                        fontWeight: "600",
+                        color: active ? colors.text : colors.muted,
+                      }}
+                    >
+                      {opt.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
           </View>
-        )}
-      </View>
-    </ScrollView>
+        </ScrollView>
+      ) : (
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.container}
+        >
+          <FadeSlideIn delay={0} offsetY={12}>
+            <View
+              style={[
+                styles.profileCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <View style={[styles.avatar, { backgroundColor: colors.accentSoft }]}>
+                <Text style={[styles.avatarText, { color: colors.accent }]}>{initials}</Text>
+              </View>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={[styles.name, { color: colors.text }]} numberOfLines={1}>
+                  {user.name}
+                </Text>
+                <Text style={[styles.email, { color: colors.muted }]} numberOfLines={1}>
+                  {user.email}
+                </Text>
+                <Text style={[styles.roleText, { color: colors.amber }]}>
+                  {user.clientType === "PUBLIC"
+                    ? `Government · ${user.govtValidationStatus || "PENDING"}`
+                    : user.roles?.includes("admin")
+                      ? "Administrator"
+                      : "Private Client"}
+                </Text>
+              </View>
+            </View>
+          </FadeSlideIn>
+
+          <FadeSlideIn delay={70} offsetY={12}>
+            <View
+              style={[
+                styles.menuCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              {[
+                ...(user.clientType === "PRIVATE"
+                  ? [
+                      { label: "My Orders", icon: Package, route: "/orders" },
+                      { label: "Saved Addresses", icon: MapPin, route: "/addresses" },
+                      { label: "Wishlist", icon: Heart, route: "/wishlist" },
+                    ]
+                  : []),
+                { label: "Quotes & Enquiries", icon: FileText, route: "/quotes" },
+              ].map((item, idx) => {
+                const Icon = item.icon;
+                return (
+                  <Pressable
+                    key={item.route}
+                    onPress={() => router.push(item.route)}
+                    style={({ pressed }) => [
+                      styles.menuRow,
+                      idx > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+                      pressed && { backgroundColor: colors.surfaceElevated },
+                    ]}
+                  >
+                    <View
+                      style={[
+                        styles.rowIconWrap,
+                        { backgroundColor: colors.accentSoft },
+                      ]}
+                    >
+                      <Icon size={17} color={colors.accent} />
+                    </View>
+                    <Text style={[styles.menuLabel, { color: colors.text }]}>
+                      {item.label}
+                    </Text>
+                    <ChevronRight size={17} color={colors.muted} />
+                  </Pressable>
+                );
+              })}
+            </View>
+          </FadeSlideIn>
+
+          <FadeSlideIn delay={130} offsetY={12}>
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <Text style={[styles.cardLabel, { color: colors.muted }]}>Appearance</Text>
+              <View
+                style={[
+                  styles.themeSwitch,
+                  { backgroundColor: colors.surfaceElevated },
+                ]}
+              >
+                {themeOptions.map((opt) => {
+                  const Icon = opt.icon;
+                  const active = themeMode === opt.key;
+                  return (
+                    <Pressable
+                      key={opt.key}
+                      onPress={() => void setThemeMode(opt.key)}
+                      style={[
+                        styles.themeOption,
+                        active && { backgroundColor: colors.surface },
+                      ]}
+                    >
+                      <Icon size={15} color={active ? colors.accent : colors.muted} />
+                      <Text
+                        style={{
+                          fontSize: 13,
+                          fontWeight: "600",
+                          color: active ? colors.text : colors.muted,
+                        }}
+                      >
+                        {opt.label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            </View>
+          </FadeSlideIn>
+
+          <FadeSlideIn delay={190} offsetY={12} style={{ gap: 10 }}>
+            <ScalePressable
+              onPress={() => {
+                resetLocalCart();
+                void logout();
+              }}
+              style={[
+                styles.actionRowBtn,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <LogOut size={17} color={colors.text} />
+              <Text style={[styles.actionRowText, { color: colors.text }]}>Sign out</Text>
+            </ScalePressable>
+
+            <ScalePressable
+              onPress={() => setDeleteSheetOpen(true)}
+              style={[
+                styles.actionRowBtn,
+                { backgroundColor: colors.dangerSoft, borderColor: "transparent" },
+              ]}
+            >
+              <Trash2 size={17} color={colors.danger} />
+              <Text style={[styles.actionRowText, { color: colors.danger }]}>
+                Delete my account
+              </Text>
+            </ScalePressable>
+          </FadeSlideIn>
+        </ScrollView>
+      )}
+
+      <BottomSheet
+        visible={deleteSheetOpen}
+        onClose={() => {
+          setDeleteSheetOpen(false);
+          setDeletePassword("");
+        }}
+        title="Delete Account"
+        subtitle="Personal data, addresses, and wishlist will be permanently removed."
+        footer={
+          <ScalePressable
+            disabled={busy}
+            onPress={() => void handleDelete()}
+            style={[styles.dangerSubmitBtn, { backgroundColor: colors.danger }]}
+          >
+            {busy ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <Text style={{ color: "#FFFFFF", fontSize: 15, fontWeight: "700" }}>
+                Confirm deletion
+              </Text>
+            )}
+          </ScalePressable>
+        }
+      >
+        <Text style={{ color: colors.muted, fontSize: 13.5, lineHeight: 20 }}>
+          Tax invoices are preserved as required by law. Enter your password below to confirm.
+        </Text>
+        <TextInput
+          value={deletePassword}
+          onChangeText={setDeletePassword}
+          secureTextEntry
+          placeholder="Enter your password"
+          placeholderTextColor={colors.muted}
+          style={[
+            styles.input,
+            {
+              backgroundColor: colors.surfaceElevated,
+              borderColor: colors.border,
+              color: colors.text,
+            },
+          ]}
+        />
+      </BottomSheet>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  emptyWrap: { flex: 1, padding: 24, justifyContent: "center", gap: 14 },
-  container: { padding: 16, gap: 16 },
-  title: { fontSize: 24, fontWeight: "700" },
-  subtitle: { fontSize: 13, lineHeight: 19 },
-  card: { padding: 16, borderRadius: 12, borderWidth: 1, gap: 8 },
+  root: { flex: 1 },
+  guestWrap: { padding: 16, paddingBottom: 32 },
+  container: { padding: 16, gap: 16, paddingBottom: 32 },
+  profileCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    padding: 18,
+    borderRadius: 20,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  avatar: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  avatarText: {
+    fontSize: 20,
+    fontWeight: "800",
+  },
   name: { fontSize: 18, fontWeight: "700" },
-  badge: { fontSize: 12, fontWeight: "700", marginTop: 4 },
-  primaryBtn: { paddingVertical: 14, borderRadius: 10, alignItems: "center" },
-  primaryBtnText: { fontSize: 15, fontWeight: "700" },
-  secondaryBtn: {
-    paddingVertical: 14,
-    borderRadius: 10,
-    borderWidth: 1,
+  email: { fontSize: 13 },
+  roleText: { fontSize: 12, fontWeight: "700", marginTop: 2 },
+  card: {
+    padding: 16,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 10,
+  },
+  cardLabel: { fontSize: 12, fontWeight: "600" },
+  themeSwitch: {
+    flexDirection: "row",
+    padding: 4,
+    borderRadius: 14,
+    gap: 4,
+  },
+  themeOption: {
+    flex: 1,
+    flexDirection: "row",
     alignItems: "center",
-  },
-  secondaryBtnText: { fontSize: 15, fontWeight: "600" },
-  dangerTitle: { fontSize: 15, fontWeight: "700" },
-  dangerBtn: {
-    paddingVertical: 12,
+    justifyContent: "center",
+    gap: 6,
+    paddingVertical: 10,
     borderRadius: 10,
-    borderWidth: 1,
-    alignItems: "center",
-    marginTop: 4,
   },
-  dangerBtnText: { fontSize: 14, fontWeight: "700" },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    fontSize: 14,
+  menuCard: {
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    overflow: "hidden",
   },
-  menuCard: { borderRadius: 12, borderWidth: 1, overflow: "hidden" },
   menuRow: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+    minHeight: 58,
+  },
+  rowIconWrap: {
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    alignItems: "center",
+    justifyContent: "center",
   },
   menuLabel: { flex: 1, fontSize: 15, fontWeight: "600" },
+  secondaryBtn: {
+    marginHorizontal: 16,
+    paddingVertical: 14,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    alignItems: "center",
+    minHeight: 48,
+    justifyContent: "center",
+  },
+  secondaryBtnText: { fontSize: 15, fontWeight: "600" },
+  actionRowBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    paddingVertical: 14,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    minHeight: 50,
+  },
+  actionRowText: { fontSize: 15, fontWeight: "700" },
+  dangerSubmitBtn: {
+    paddingVertical: 14,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 48,
+  },
+  input: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+    fontSize: 15,
+  },
 });

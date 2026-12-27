@@ -8,19 +8,20 @@ import {
   StyleSheet,
   Text,
   View,
-  useColorScheme,
 } from "react-native";
-import { Stack, useFocusEffect } from "expo-router";
-import { FileDown } from "lucide-react-native";
+import { useFocusEffect } from "expo-router";
+import { FileDown, FileText } from "lucide-react-native";
 import { formatINR } from "@shared/pricing";
+import { AppHeader } from "@/components/AppHeader";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
 import { downloadAndSharePdf } from "@/lib/pdf";
 import { useAuthStore } from "@/store/authStore";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 export default function QuotesScreen() {
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
   const user = useAuthStore((s) => s.user);
   const isGovtVerified =
     user?.clientType === "PUBLIC" && user?.govtValidationStatus === "VERIFIED";
@@ -117,35 +118,40 @@ export default function QuotesScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
-      <Stack.Screen options={{ title: "Quotes & Enquiries" }} />
+      <AppHeader title="Quotes & Enquiries" showBack />
 
-      <View style={styles.tabRow}>
-        {tabs.map((tab) => {
-          const active = tab.key === activeTab;
-          return (
-            <Pressable
-              key={tab.key}
-              onPress={() => setActiveTab(tab.key)}
-              style={[
-                styles.tabBtn,
-                {
-                  backgroundColor: active ? colors.accent : colors.surface,
-                  borderColor: active ? colors.accent : colors.border,
-                },
-              ]}
-            >
-              <Text
-                style={{
-                  fontSize: 12,
-                  fontWeight: "700",
-                  color: active ? colors.accentText : colors.muted,
-                }}
+      <View style={styles.segmentWrap}>
+        <View
+          style={[
+            styles.segmentBar,
+            { backgroundColor: colors.surfaceElevated },
+          ]}
+        >
+          {tabs.map((tab) => {
+            const active = tab.key === activeTab;
+            return (
+              <Pressable
+                key={tab.key}
+                onPress={() => setActiveTab(tab.key)}
+                style={[
+                  styles.tabBtn,
+                  active && { backgroundColor: colors.surface },
+                ]}
               >
-                {tab.label}
-              </Text>
-            </Pressable>
-          );
-        })}
+                <Text
+                  style={{
+                    fontSize: 12.5,
+                    fontWeight: "700",
+                    color: active ? colors.text : colors.muted,
+                  }}
+                  numberOfLines={1}
+                >
+                  {tab.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
 
       {loading ? (
@@ -157,6 +163,7 @@ export default function QuotesScreen() {
           data={activeData}
           keyExtractor={(item) => item._id}
           contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -168,31 +175,39 @@ export default function QuotesScreen() {
             />
           }
           ListEmptyComponent={
-            <View style={styles.center}>
-              <Text style={{ color: colors.muted }}>Nothing here yet.</Text>
-            </View>
+            <EmptyState
+              icon={FileText}
+              title="Nothing here yet"
+              description="Submitted enquiries and formal quotations will appear here."
+              colors={colors}
+            />
           }
-          renderItem={({ item }) => {
+          renderItem={({ item, index }) => {
             const busy = busyId === item._id;
 
             if (activeTab === "serviceEnquiries") {
               return (
-                <View
-                  style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
-                >
-                  <View style={styles.row}>
-                    <Text style={[styles.title, { color: colors.text }]}>
-                      {item.service?.name || item.serviceNameSnapshot || "Service Enquiry"}
+                <FadeSlideIn delay={Math.min(index * 40, 200)} offsetY={12}>
+                  <View
+                    style={[
+                      styles.card,
+                      { backgroundColor: colors.surface, borderColor: colors.border },
+                    ]}
+                  >
+                    <View style={styles.row}>
+                      <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+                        {item.service?.name || item.serviceNameSnapshot || "Service Enquiry"}
+                      </Text>
+                      <Text style={[styles.status, { color: colors.amber }]}>{item.status}</Text>
+                    </View>
+                    <Text style={{ color: colors.textSecondary, fontSize: 13.5, lineHeight: 19 }} numberOfLines={3}>
+                      {item.requirementDetails}
                     </Text>
-                    <Text style={[styles.status, { color: colors.amber }]}>{item.status}</Text>
+                    <Text style={{ color: colors.muted, fontSize: 12 }}>
+                      {new Date(item.createdAt).toLocaleDateString("en-IN")}
+                    </Text>
                   </View>
-                  <Text style={{ color: colors.muted, fontSize: 13 }} numberOfLines={3}>
-                    {item.requirementDetails}
-                  </Text>
-                  <Text style={{ color: colors.muted, fontSize: 11 }}>
-                    {new Date(item.createdAt).toLocaleDateString("en-IN")}
-                  </Text>
-                </View>
+                </FadeSlideIn>
               );
             }
 
@@ -206,83 +221,81 @@ export default function QuotesScreen() {
               : `/services/quote/${item._id}/pdf`;
             const pdfName = `${isGovt ? "Quote" : "ServiceQuote"}-${item._id.slice(-8)}.pdf`;
 
+            const statusColor =
+              item.status === "ACCEPTED" || item.status === "APPROVED"
+                ? colors.success
+                : item.status === "REJECTED"
+                  ? colors.danger
+                  : colors.amber;
+
             return (
-              <View
-                style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
-              >
-                <View style={styles.row}>
-                  <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
-                    {title}
-                  </Text>
-                  <Text
-                    style={[
-                      styles.status,
-                      {
-                        color:
-                          item.status === "ACCEPTED" || item.status === "APPROVED"
-                            ? colors.success
-                            : item.status === "REJECTED"
-                              ? colors.danger
-                              : colors.amber,
-                      },
-                    ]}
-                  >
-                    {item.status}
-                  </Text>
-                </View>
-                <Text style={[styles.amount, { color: colors.text }]}>
-                  {formatINR(amount || 0)}
-                </Text>
-                {item.validityDate ? (
-                  <Text style={{ color: colors.muted, fontSize: 12 }}>
-                    Valid until {new Date(item.validityDate).toLocaleDateString("en-IN")}
-                  </Text>
-                ) : null}
-
-                <View style={styles.actions}>
-                  <Pressable
-                    disabled={busy}
-                    onPress={() => void handleDownloadPdf(pdfPath, pdfName, item._id)}
-                    style={[styles.outlineBtn, { borderColor: colors.accent }]}
-                  >
-                    <FileDown size={15} color={colors.accent} />
-                    <Text style={{ color: colors.accent, fontSize: 12, fontWeight: "700" }}>
-                      PDF
+              <FadeSlideIn delay={Math.min(index * 40, 200)} offsetY={12}>
+                <View
+                  style={[
+                    styles.card,
+                    { backgroundColor: colors.surface, borderColor: colors.border },
+                  ]}
+                >
+                  <View style={styles.row}>
+                    <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+                      {title}
                     </Text>
-                  </Pressable>
-
-                  {item.status === "SENT" ? (
-                    <>
-                      <Pressable
-                        disabled={busy}
-                        onPress={() =>
-                          isGovt
-                            ? void handleGovtDecision(item.enquiry?._id, "ACCEPTED", item._id)
-                            : void handleServiceDecision(item._id, "APPROVED")
-                        }
-                        style={[styles.actionBtn, { backgroundColor: colors.success }]}
-                      >
-                        <Text style={{ color: "#fff", fontSize: 12, fontWeight: "700" }}>
-                          {isGovt ? "Accept" : "Approve"}
-                        </Text>
-                      </Pressable>
-                      <Pressable
-                        disabled={busy}
-                        onPress={() =>
-                          isGovt
-                            ? void handleGovtDecision(item.enquiry?._id, "REJECTED", item._id)
-                            : void handleServiceDecision(item._id, "REJECTED")
-                        }
-                        style={[styles.actionBtn, { backgroundColor: colors.danger }]}
-                      >
-                        <Text style={{ color: "#fff", fontSize: 12, fontWeight: "700" }}>
-                          Reject
-                        </Text>
-                      </Pressable>
-                    </>
+                    <Text style={[styles.status, { color: statusColor }]}>{item.status}</Text>
+                  </View>
+                  <Text style={[styles.amount, { color: colors.text }]}>
+                    {formatINR(amount || 0)}
+                  </Text>
+                  {item.validityDate ? (
+                    <Text style={{ color: colors.muted, fontSize: 12 }}>
+                      Valid until {new Date(item.validityDate).toLocaleDateString("en-IN")}
+                    </Text>
                   ) : null}
+
+                  <View style={styles.actions}>
+                    <ScalePressable
+                      disabled={busy}
+                      onPress={() => void handleDownloadPdf(pdfPath, pdfName, item._id)}
+                      style={[styles.pdfBtn, { backgroundColor: colors.accentSoft }]}
+                    >
+                      <FileDown size={15} color={colors.accent} />
+                      <Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>
+                        PDF
+                      </Text>
+                    </ScalePressable>
+
+                    {item.status === "SENT" ? (
+                      <>
+                        <ScalePressable
+                          disabled={busy}
+                          onPress={() =>
+                            isGovt
+                              ? void handleGovtDecision(item.enquiry?._id, "ACCEPTED", item._id)
+                              : void handleServiceDecision(item._id, "APPROVED")
+                          }
+                          style={[styles.actionBtn, { backgroundColor: colors.success }]}
+                        >
+                          <Text style={{ color: "#FFFFFF", fontSize: 13, fontWeight: "700" }}>
+                            {isGovt ? "Accept" : "Approve"}
+                          </Text>
+                        </ScalePressable>
+                        <ScalePressable
+                          disabled={busy}
+                          onPress={() =>
+                            isGovt
+                              ? void handleGovtDecision(item.enquiry?._id, "REJECTED", item._id)
+                              : void handleServiceDecision(item._id, "REJECTED")
+                          }
+                          style={[styles.actionBtn, { backgroundColor: colors.dangerSoft }]}
+                        >
+                          <Text style={{ color: colors.danger, fontSize: 13, fontWeight: "700" }}>
+                            Reject
+                          </Text>
+                        </ScalePressable>
+                      </>
+                    ) : null}
+                  </View>
                 </View>
-              </View>
+              </FadeSlideIn>
             );
           }}
         />
@@ -293,35 +306,53 @@ export default function QuotesScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  tabRow: { flexDirection: "row", gap: 8, padding: 16, paddingBottom: 8 },
+  segmentWrap: {
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    paddingBottom: 6,
+  },
+  segmentBar: {
+    flexDirection: "row",
+    padding: 4,
+    borderRadius: 14,
+    gap: 4,
+  },
   tabBtn: {
     flex: 1,
     paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
+    borderRadius: 10,
     alignItems: "center",
+    minHeight: 40,
+    justifyContent: "center",
   },
-  list: { padding: 16, paddingTop: 8, gap: 12 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
-  card: { padding: 14, borderRadius: 12, borderWidth: 1, gap: 6 },
+  list: { padding: 16, paddingTop: 10, gap: 12 },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  card: {
+    padding: 16,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 8,
+  },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", gap: 8 },
   title: { fontSize: 15, fontWeight: "700", flex: 1 },
-  status: { fontSize: 11, fontWeight: "700", letterSpacing: 0.5 },
-  amount: { fontSize: 18, fontWeight: "700" },
-  actions: { flexDirection: "row", gap: 8, marginTop: 6 },
-  outlineBtn: {
+  status: { fontSize: 12, fontWeight: "700" },
+  amount: { fontSize: 20, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  actions: { flexDirection: "row", gap: 8, marginTop: 4 },
+  pdfBtn: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 8,
-    borderWidth: 1,
+    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 12,
+    minHeight: 40,
   },
   actionBtn: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    borderRadius: 12,
     alignItems: "center",
+    justifyContent: "center",
+    minHeight: 40,
   },
 });

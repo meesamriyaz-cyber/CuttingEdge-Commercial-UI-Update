@@ -2,28 +2,33 @@ import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
-  useColorScheme,
 } from "react-native";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { FileText, Wrench } from "lucide-react-native";
+import { AppHeader } from "@/components/AppHeader";
+import { BottomSheet } from "@/components/BottomSheet";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable, ShimmerBlock } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 export default function ServiceDetailScreen() {
   const { slug } = useLocalSearchParams();
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
 
   const [service, setService] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [requirementDetails, setRequirementDetails] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -46,6 +51,7 @@ export default function ServiceDetailScreen() {
   const handleSubmit = async () => {
     if (!service) return;
     if (!user) {
+      setSheetOpen(false);
       router.push("/login");
       return;
     }
@@ -64,6 +70,7 @@ export default function ServiceDetailScreen() {
         },
       });
       setRequirementDetails("");
+      setSheetOpen(false);
       Alert.alert("Enquiry submitted", "Track status and download your quote in Quotes & Enquiries.", [
         { text: "OK", style: "cancel" },
         { text: "View Quotes", onPress: () => router.push("/quotes") },
@@ -77,50 +84,124 @@ export default function ServiceDetailScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.center, { backgroundColor: colors.bg }]}>
-        <Stack.Screen options={{ title: "Service" }} />
-        <ActivityIndicator color={colors.accent} />
+      <View style={[styles.root, { backgroundColor: colors.bg }]}>
+        <AppHeader title="Service" showBack />
+        <View style={{ padding: 16, gap: 12 }}>
+          <ShimmerBlock width="35%" height={12} colors={colors} />
+          <ShimmerBlock width="78%" height={26} colors={colors} />
+          <ShimmerBlock width="100%" height={120} borderRadius={18} colors={colors} />
+        </View>
       </View>
     );
   }
 
   if (!service) {
     return (
-      <View style={[styles.center, { backgroundColor: colors.bg }]}>
-        <Stack.Screen options={{ title: "Service" }} />
-        <Text style={{ color: colors.muted }}>Service not found.</Text>
+      <View style={[styles.root, { backgroundColor: colors.bg }]}>
+        <AppHeader title="Service" showBack />
+        <EmptyState
+          icon={Wrench}
+          title="Service not found"
+          actionLabel="Go back"
+          onAction={() => router.back()}
+          colors={colors}
+        />
       </View>
     );
   }
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.bg }}
-      contentContainerStyle={styles.container}
-    >
-      <Stack.Screen options={{ title: service.name }} />
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <AppHeader title={service.category || "Service"} showBack />
 
-      {service.category ? (
-        <Text style={[styles.category, { color: colors.amber }]}>{service.category}</Text>
-      ) : null}
-      <Text style={[styles.title, { color: colors.text }]}>{service.name}</Text>
-      {service.rateLabel ? (
-        <Text style={[styles.rate, { color: colors.accent }]}>{service.rateLabel}</Text>
-      ) : null}
-      {service.description ? (
-        <Text style={[styles.desc, { color: colors.muted }]}>{service.description}</Text>
-      ) : null}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.container}
+      >
+        <FadeSlideIn delay={0} offsetY={12} style={{ gap: 8 }}>
+          {service.category ? (
+            <Text style={[styles.category, { color: colors.amber }]}>{service.category}</Text>
+          ) : null}
+          <Text style={[styles.title, { color: colors.text }]}>{service.name}</Text>
+          {service.rateLabel ? (
+            <Text style={[styles.rate, { color: colors.accent }]}>{service.rateLabel}</Text>
+          ) : null}
+        </FadeSlideIn>
+
+        {service.description ? (
+          <FadeSlideIn delay={70} offsetY={12}>
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <Text style={[styles.heading, { color: colors.text }]}>Scope & Details</Text>
+              <Text style={[styles.desc, { color: colors.textSecondary }]}>
+                {service.description}
+              </Text>
+            </View>
+          </FadeSlideIn>
+        ) : null}
+      </ScrollView>
 
       <View
-        style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        style={[
+          styles.stickyBar,
+          {
+            backgroundColor: colors.surfaceGlass,
+            borderTopColor: colors.border,
+            paddingBottom: Math.max(insets.bottom, 14),
+          },
+        ]}
       >
-        <Text style={[styles.heading, { color: colors.text }]}>Request a Quote</Text>
+        <ScalePressable
+          onPress={() => {
+            if (!user) {
+              router.push("/login");
+              return;
+            }
+            setSheetOpen(true);
+          }}
+          style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
+        >
+          <FileText size={18} color={colors.accentText} />
+          <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
+            {user ? "Request a Quote" : "Sign in to Request Quote"}
+          </Text>
+        </ScalePressable>
+      </View>
+
+      <BottomSheet
+        visible={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Request a Quote"
+        subtitle={service.name}
+        footer={
+          <ScalePressable
+            disabled={busy}
+            onPress={() => void handleSubmit()}
+            style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
+          >
+            {busy ? (
+              <ActivityIndicator color={colors.accentText} />
+            ) : (
+              <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
+                Submit Enquiry
+              </Text>
+            )}
+          </ScalePressable>
+        }
+      >
+        <Text style={{ color: colors.muted, fontSize: 13 }}>
+          Tell us about your project, scope, timeline, or site details.
+        </Text>
         <TextInput
           value={requirementDetails}
           onChangeText={setRequirementDetails}
           multiline
           numberOfLines={5}
-          placeholder="Tell us about your project, scope, timeline, or site details..."
+          placeholder="Describe your requirements..."
           placeholderTextColor={colors.muted}
           style={[
             styles.textarea,
@@ -131,41 +212,50 @@ export default function ServiceDetailScreen() {
             },
           ]}
         />
-        <Pressable
-          disabled={busy}
-          onPress={() => void handleSubmit()}
-          style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
-        >
-          {busy ? (
-            <ActivityIndicator color={colors.accentText} />
-          ) : (
-            <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
-              {user ? "Submit Enquiry" : "Sign in to Request Quote"}
-            </Text>
-          )}
-        </Pressable>
-      </View>
-    </ScrollView>
+      </BottomSheet>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  container: { padding: 16, gap: 12, paddingBottom: 32 },
-  category: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.7 },
-  title: { fontSize: 24, fontWeight: "700" },
-  rate: { fontSize: 14, fontWeight: "600" },
-  desc: { fontSize: 14, lineHeight: 21 },
-  card: { padding: 16, borderRadius: 12, borderWidth: 1, gap: 12, marginTop: 8 },
-  heading: { fontSize: 16, fontWeight: "700" },
+  root: { flex: 1 },
+  container: { padding: 16, gap: 16, paddingBottom: 110 },
+  category: { fontSize: 12, fontWeight: "700" },
+  title: { fontSize: 28, fontWeight: "800", letterSpacing: -0.5 },
+  rate: { fontSize: 15, fontWeight: "700" },
+  card: {
+    padding: 18,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 8,
+  },
+  heading: { fontSize: 15, fontWeight: "700" },
+  desc: { fontSize: 14, lineHeight: 22 },
+  stickyBar: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
   textarea: {
-    borderWidth: 1,
-    borderRadius: 10,
-    padding: 12,
-    minHeight: 110,
-    fontSize: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    padding: 14,
+    minHeight: 120,
+    fontSize: 15,
     textAlignVertical: "top",
   },
-  primaryBtn: { paddingVertical: 14, borderRadius: 10, alignItems: "center" },
+  primaryBtn: {
+    flexDirection: "row",
+    gap: 8,
+    paddingVertical: 15,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 50,
+  },
   primaryBtnText: { fontSize: 15, fontWeight: "700" },
 });

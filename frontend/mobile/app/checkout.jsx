@@ -7,19 +7,22 @@ import {
   StyleSheet,
   Text,
   View,
-  useColorScheme,
 } from "react-native";
-import { Stack, useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { CreditCard, FileText, MapPin } from "lucide-react-native";
 import { formatINR } from "@shared/pricing";
+import { AppHeader } from "@/components/AppHeader";
+import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
 import { checkoutWithRazorpay, isNativeRazorpayAvailable } from "@/lib/razorpay";
 import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 export default function CheckoutScreen() {
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const { items, pricing, fetchCart, resetLocal } = useCartStore();
@@ -136,164 +139,243 @@ export default function CheckoutScreen() {
     }
   };
 
-  if (loading) {
-    return (
-      <View style={[styles.center, { backgroundColor: colors.bg }]}>
-        <Stack.Screen options={{ title: "Checkout" }} />
-        <ActivityIndicator color={colors.accent} />
-      </View>
-    );
-  }
+  const canPay = !paying && Boolean(delivery?.serviceable) && items.length > 0;
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.bg }}
-      contentContainerStyle={styles.container}
-    >
-      <Stack.Screen options={{ title: "Checkout" }} />
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <AppHeader title="Checkout" showBack />
 
-      <View
-        style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
-      >
-        <View style={styles.row}>
-          <Text style={[styles.heading, { color: colors.text }]}>Delivery Address</Text>
-          <Pressable onPress={() => router.push("/addresses")}>
-            <Text style={{ color: colors.accent, fontSize: 13, fontWeight: "600" }}>Manage</Text>
-          </Pressable>
+      {loading ? (
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.accent} />
         </View>
-
-        {addresses.length === 0 ? (
-          <Pressable
-            onPress={() => router.push("/addresses")}
-            style={[styles.secondaryBtn, { borderColor: colors.accent }]}
+      ) : (
+        <>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.container}
           >
-            <Text style={{ color: colors.accent, fontWeight: "600" }}>Add delivery address</Text>
-          </Pressable>
-        ) : (
-          addresses.map((addr) => {
-            const active = addr._id === selectedId;
-            return (
-              <Pressable
-                key={addr._id}
-                onPress={() => setSelectedId(addr._id)}
-                style={[
-                  styles.addrOption,
-                  {
-                    borderColor: active ? colors.accent : colors.border,
-                    backgroundColor: active ? colors.surfaceElevated : "transparent",
-                  },
-                ]}
+            <FadeSlideIn delay={0} offsetY={12}>
+              <View
+                style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
               >
-                <Text style={{ color: colors.text, fontWeight: "700", fontSize: 14 }}>
-                  {addr.label}
+                <View style={styles.row}>
+                  <View style={styles.headingRow}>
+                    <MapPin size={16} color={colors.accent} />
+                    <Text style={[styles.heading, { color: colors.text }]}>Delivery Address</Text>
+                  </View>
+                  <Pressable onPress={() => router.push("/addresses")} hitSlop={8}>
+                    <Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>
+                      Manage
+                    </Text>
+                  </Pressable>
+                </View>
+
+                {addresses.length === 0 ? (
+                  <ScalePressable
+                    onPress={() => router.push("/addresses")}
+                    style={[styles.secondaryBtn, { borderColor: colors.accent }]}
+                  >
+                    <Text style={{ color: colors.accent, fontWeight: "700" }}>
+                      Add delivery address
+                    </Text>
+                  </ScalePressable>
+                ) : (
+                  addresses.map((addr) => {
+                    const active = addr._id === selectedId;
+                    return (
+                      <Pressable
+                        key={addr._id}
+                        onPress={() => setSelectedId(addr._id)}
+                        style={[
+                          styles.addrOption,
+                          {
+                            borderColor: active ? colors.accent : colors.border,
+                            borderWidth: active ? 1.5 : StyleSheet.hairlineWidth,
+                            backgroundColor: active ? colors.accentSoft : "transparent",
+                          },
+                        ]}
+                      >
+                        <Text style={{ color: colors.text, fontWeight: "700", fontSize: 14 }}>
+                          {addr.label}
+                        </Text>
+                        <Text style={{ color: colors.textSecondary, fontSize: 12.5 }}>
+                          {addr.street}, {addr.city} — {addr.pincode}
+                        </Text>
+                        <Text style={{ color: colors.muted, fontSize: 12, fontVariant: ["tabular-nums"] }}>
+                          {addr.phone}
+                        </Text>
+                      </Pressable>
+                    );
+                  })
+                )}
+
+                {checkingDelivery ? (
+                  <Text style={{ color: colors.muted, fontSize: 12 }}>
+                    Checking pincode serviceability...
+                  </Text>
+                ) : delivery ? (
+                  <Text
+                    style={{
+                      fontSize: 12.5,
+                      fontWeight: "600",
+                      color: delivery.serviceable ? colors.success : colors.danger,
+                    }}
+                  >
+                    {delivery.message}
+                  </Text>
+                ) : null}
+              </View>
+            </FadeSlideIn>
+
+            <FadeSlideIn delay={80} offsetY={12}>
+              <View
+                style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
+              >
+                <Text style={[styles.heading, { color: colors.text }]}>
+                  Order Summary ({items.length} item{items.length === 1 ? "" : "s"})
                 </Text>
-                <Text style={{ color: colors.muted, fontSize: 12 }}>
-                  {addr.street}, {addr.city} — {addr.pincode}
-                </Text>
-                <Text style={{ color: colors.muted, fontSize: 12 }}>{addr.phone}</Text>
-              </Pressable>
-            );
-          })
-        )}
+                <View style={styles.row}>
+                  <Text style={[styles.summaryLabel, { color: colors.muted }]}>
+                    Taxable subtotal
+                  </Text>
+                  <Text style={[styles.summaryVal, { color: colors.textSecondary }]}>
+                    {formatINR(pricing.taxableAmount, { maximumFractionDigits: 2 })}
+                  </Text>
+                </View>
+                <View style={styles.row}>
+                  <Text style={[styles.summaryLabel, { color: colors.muted }]}>
+                    GST (CGST 9% + SGST 9%)
+                  </Text>
+                  <Text style={[styles.summaryVal, { color: colors.textSecondary }]}>
+                    {formatINR(pricing.totalTax, { maximumFractionDigits: 2 })}
+                  </Text>
+                </View>
+                <View style={styles.row}>
+                  <Text style={[styles.summaryLabel, { color: colors.muted }]}>Delivery</Text>
+                  <Text style={[styles.summaryVal, { color: colors.textSecondary }]}>
+                    {deliveryFee === 0 ? "Free" : formatINR(deliveryFee)}
+                  </Text>
+                </View>
+                <View style={[styles.divider, { backgroundColor: colors.border }]} />
+                <View style={styles.row}>
+                  <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>
+                    Payable Total
+                  </Text>
+                  <Text
+                    style={{
+                      color: colors.text,
+                      fontSize: 20,
+                      fontWeight: "800",
+                      fontVariant: ["tabular-nums"],
+                    }}
+                  >
+                    {formatINR(payableTotal, { maximumFractionDigits: 2 })}
+                  </Text>
+                </View>
+              </View>
+            </FadeSlideIn>
+          </ScrollView>
 
-        {checkingDelivery ? (
-          <Text style={{ color: colors.muted, fontSize: 12 }}>Checking pincode serviceability...</Text>
-        ) : delivery ? (
-          <Text
-            style={{
-              fontSize: 12,
-              fontWeight: "600",
-              color: delivery.serviceable ? colors.success : colors.danger,
-            }}
-          >
-            {delivery.message}
-          </Text>
-        ) : null}
-      </View>
-
-      <View
-        style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}
-      >
-        <Text style={[styles.heading, { color: colors.text }]}>
-          Order Summary ({items.length} item{items.length === 1 ? "" : "s"})
-        </Text>
-        <View style={styles.row}>
-          <Text style={{ color: colors.muted, fontSize: 13 }}>Taxable subtotal</Text>
-          <Text style={{ color: colors.text, fontSize: 13 }}>
-            {formatINR(pricing.taxableAmount, { maximumFractionDigits: 2 })}
-          </Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={{ color: colors.muted, fontSize: 13 }}>GST (CGST 9% + SGST 9%)</Text>
-          <Text style={{ color: colors.text, fontSize: 13 }}>
-            {formatINR(pricing.totalTax, { maximumFractionDigits: 2 })}
-          </Text>
-        </View>
-        <View style={styles.row}>
-          <Text style={{ color: colors.muted, fontSize: 13 }}>Delivery</Text>
-          <Text style={{ color: colors.text, fontSize: 13 }}>
-            {deliveryFee === 0 ? "Free" : formatINR(deliveryFee)}
-          </Text>
-        </View>
-        <View style={[styles.row, { marginTop: 6 }]}>
-          <Text style={{ color: colors.text, fontSize: 16, fontWeight: "700" }}>Payable Total</Text>
-          <Text style={{ color: colors.text, fontSize: 18, fontWeight: "700" }}>
-            {formatINR(payableTotal, { maximumFractionDigits: 2 })}
-          </Text>
-        </View>
-      </View>
-
-      <Pressable
-        disabled={paying || !delivery?.serviceable || items.length === 0}
-        onPress={() => void handlePayRazorpay()}
-        style={[
-          styles.primaryBtn,
-          {
-            backgroundColor:
-              !delivery?.serviceable || items.length === 0 ? colors.surfaceElevated : colors.accent,
-          },
-        ]}
-      >
-        {paying ? (
-          <ActivityIndicator color={colors.accentText} />
-        ) : (
-          <Text
+          <View
             style={[
-              styles.primaryBtnText,
+              styles.stickyBar,
               {
-                color:
-                  !delivery?.serviceable || items.length === 0
-                    ? colors.muted
-                    : colors.accentText,
+                backgroundColor: colors.surfaceGlass,
+                borderTopColor: colors.border,
+                paddingBottom: Math.max(insets.bottom, 14),
               },
             ]}
           >
-            {razorpayReady ? "Pay with Razorpay (UPI / Card)" : "Pay with Razorpay (Dev Build)"}
-          </Text>
-        )}
-      </Pressable>
+            <ScalePressable
+              disabled={!canPay}
+              onPress={() => void handlePayRazorpay()}
+              style={[
+                styles.primaryBtn,
+                {
+                  backgroundColor: !canPay ? colors.surfaceElevated : colors.accent,
+                },
+              ]}
+            >
+              {paying ? (
+                <ActivityIndicator color={colors.accentText} />
+              ) : (
+                <>
+                  <CreditCard size={18} color={!canPay ? colors.muted : colors.accentText} />
+                  <Text
+                    style={[
+                      styles.primaryBtnText,
+                      { color: !canPay ? colors.muted : colors.accentText },
+                    ]}
+                  >
+                    {razorpayReady ? "Pay with Razorpay (UPI / Card)" : "Pay with Razorpay"}
+                  </Text>
+                </>
+              )}
+            </ScalePressable>
 
-      <Pressable
-        disabled={paying || !delivery?.serviceable || items.length === 0}
-        onPress={() => void handlePlaceOrderDirect()}
-        style={[styles.secondaryBtn, { borderColor: colors.border }]}
-      >
-        <Text style={{ color: colors.text, fontWeight: "600" }}>
-          Place Order (Invoice / Pay Later)
-        </Text>
-      </Pressable>
-    </ScrollView>
+            <ScalePressable
+              disabled={!canPay}
+              onPress={() => void handlePlaceOrderDirect()}
+              style={[styles.secondaryBtn, { borderColor: colors.border }]}
+            >
+              <FileText size={16} color={colors.text} />
+              <Text style={{ color: colors.text, fontWeight: "600", fontSize: 14 }}>
+                Place Order (Invoice / Pay Later)
+              </Text>
+            </ScalePressable>
+          </View>
+        </>
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  root: { flex: 1 },
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  container: { padding: 16, gap: 14, paddingBottom: 32 },
-  card: { padding: 16, borderRadius: 12, borderWidth: 1, gap: 10 },
+  container: { padding: 16, gap: 14, paddingBottom: 160 },
+  card: {
+    padding: 18,
+    borderRadius: 20,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 10,
+  },
+  headingRow: { flexDirection: "row", alignItems: "center", gap: 6 },
   heading: { fontSize: 15, fontWeight: "700" },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  addrOption: { borderWidth: 1, borderRadius: 10, padding: 12, gap: 2 },
-  primaryBtn: { paddingVertical: 14, borderRadius: 10, alignItems: "center" },
+  summaryLabel: { fontSize: 13 },
+  summaryVal: { fontSize: 13, fontWeight: "600", fontVariant: ["tabular-nums"] },
+  divider: { height: StyleSheet.hairlineWidth, marginVertical: 4 },
+  addrOption: { borderRadius: 14, padding: 13, gap: 3 },
+  stickyBar: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    gap: 8,
+  },
+  primaryBtn: {
+    flexDirection: "row",
+    gap: 8,
+    paddingVertical: 15,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 50,
+  },
   primaryBtnText: { fontSize: 15, fontWeight: "700" },
-  secondaryBtn: { paddingVertical: 13, borderRadius: 10, borderWidth: 1, alignItems: "center" },
+  secondaryBtn: {
+    flexDirection: "row",
+    gap: 8,
+    paddingVertical: 13,
+    borderRadius: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 46,
+  },
 });
