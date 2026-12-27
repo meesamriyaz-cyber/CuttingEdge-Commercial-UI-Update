@@ -1,22 +1,20 @@
-import Svg, { Path, Rect } from "react-native-svg";
+import { Image } from "react-native";
 
-export function BrandLogo({ size = 34, color = "#38BDF8", bg = "rgba(56, 189, 248, 0.14)" }) {
+const LOGO_SOURCE = require("../../assets/logo.png");
+
+export function BrandLogo({ size = 34 }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 40 40" fill="none">
-      <Rect width="40" height="40" rx="12" fill={bg} />
-      <Path
-        d="M27.5 13.5H16.5L11.5 20L16.5 26.5H27.5"
-        stroke={color}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <Path
-        d="M19 20H28.5"
-        stroke={color}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-      />
-    </Svg>
+    <Image
+      source={LOGO_SOURCE}
+      fadeDuration={0}
+      resizeMode="contain"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+      }}
+      accessibilityLabel="Cutting Edge Enterprises logo"
+    />
   );
 }
+

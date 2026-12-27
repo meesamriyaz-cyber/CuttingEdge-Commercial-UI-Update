@@ -106,8 +106,13 @@ export default function App() {
             <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
               <div className="grid gap-10 md:grid-cols-12">
                 <div className="md:col-span-5">
-                  <div className="font-display text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
-                    Cutting Edge Enterprises
+                  <div className="inline-flex items-center gap-3 font-display text-2xl font-semibold tracking-tight text-slate-950 dark:text-white">
+                    <img
+                      src="/assets/brand/cutting-edge-logo.png"
+                      alt="Cutting Edge Enterprises logo"
+                      className="h-9 w-9 shrink-0 rounded-full object-contain"
+                    />
+                    <span>Cutting Edge Enterprises</span>
                   </div>
                   <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     Genuine products, GeM-authorized public procurement, structured networking, SLA-backed AMC support, and custom web development across Kashmir Division.
