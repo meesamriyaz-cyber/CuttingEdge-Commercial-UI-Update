@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Terminal } from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import AndroidAppSection from "../components/AndroidAppSection";
 
 export default function AndroidDownload() {
@@ -29,30 +29,32 @@ export default function AndroidDownload() {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="rounded-3xl border border-slate-900/10 bg-white p-7 dark:border-white/10 dark:bg-[#0c1d2c] sm:p-9">
           <div className="flex items-center gap-2.5 text-slate-950 dark:text-white">
-            <Terminal className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+            <ShieldCheck className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />
             <h2 className="font-display text-lg font-semibold">
-              Publishing a new APK release
+              Need help installing on Android?
             </h2>
           </div>
           <p className="mt-2 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
-            Generate a signed installable APK with Expo Application Services (EAS) and drop it into the server downloads folder or configure a hosted release link.
+            Because the Cutting Edge Enterprises app is installed directly without the Play Store, Android may ask for one-time permission before installing the APK.
           </p>
-          <pre className="mt-4 overflow-x-auto rounded-2xl bg-slate-950 p-4 font-mono text-xs leading-relaxed text-slate-200">
-{`cd frontend/mobile
-npx eas-cli login
-npm run build:android:apk`}
-          </pre>
-          <p className="mt-3 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-            Once built, place the file at{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800 dark:bg-white/10 dark:text-slate-200">
-              frontend/web/public/downloads/cutting-edge-enterprises.apk
-            </code>{" "}
-            or set the{" "}
-            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-slate-800 dark:bg-white/10 dark:text-slate-200">
-              ANDROID_APK_URL
-            </code>{" "}
-            environment variable. This page and the homepage QR code update automatically.
-          </p>
+          <ul className="mt-5 grid gap-3 text-sm text-slate-700 dark:text-slate-300 sm:grid-cols-2">
+            <li className="rounded-2xl border border-slate-900/8 bg-[#f4f6f8] p-4 dark:border-white/10 dark:bg-white/[0.04]">
+              <span className="font-semibold text-slate-950 dark:text-white">
+                Allow unknown apps
+              </span>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                When prompted by your browser, tap Settings and enable “Allow from this source” to complete the installation.
+              </p>
+            </li>
+            <li className="rounded-2xl border border-slate-900/8 bg-[#f4f6f8] p-4 dark:border-white/10 dark:bg-white/[0.04]">
+              <span className="font-semibold text-slate-950 dark:text-white">
+                Play Protect notice
+              </span>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                If Google Play Protect displays a warning for a newly distributed APK, tap “More details” and choose “Install anyway”.
+              </p>
+            </li>
+          </ul>
         </div>
       </div>
     </div>

@@ -579,6 +579,8 @@ app.use("/delivery", deliveryRoutes);
 app.use("/admin/users", userRoutes);
 
 // Android APK download metadata & file delivery
+const DEFAULT_ANDROID_APP_URL =
+  "https://expo.dev/accounts/meesamriyaz/projects/cutting-edge-mobile/builds/3844a4ff-2a10-48cd-a9f5-979d96dfbe93";
 const apkFileCandidates = [
   path.resolve(__dirname, "../../frontend/web/public/downloads/cutting-edge-enterprises.apk"),
   path.resolve(__dirname, "../downloads/cutting-edge-enterprises.apk"),
@@ -634,8 +636,8 @@ app.get("/api/app/android", (req, res) => {
   }
 
   return res.json({
-    available: false,
-    url: null,
+    available: true,
+    url: DEFAULT_ANDROID_APP_URL,
     filename: "cutting-edge-enterprises.apk",
     version,
     sizeBytes: null,
@@ -657,14 +659,7 @@ app.get("/downloads/cutting-edge-enterprises.apk", (req, res) => {
     return res.sendFile(localApk.path);
   }
 
-  if (configuredUrl) {
-    return res.redirect(302, configuredUrl);
-  }
-
-  return res.status(404).json({
-    message:
-      "Android APK has not been uploaded yet. Build it with EAS and upload it or set ANDROID_APK_URL.",
-  });
+  return res.redirect(302, configuredUrl || DEFAULT_ANDROID_APP_URL);
 });
 
 // Health check endpoint (non-HTML requests to "/")

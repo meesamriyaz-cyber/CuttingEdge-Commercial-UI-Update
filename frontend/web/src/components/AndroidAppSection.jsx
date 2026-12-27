@@ -5,6 +5,7 @@ import {
   ArrowRight,
   CheckCircle2,
   Download,
+  ExternalLink,
   QrCode,
   ShieldCheck,
   Smartphone,
@@ -12,6 +13,8 @@ import {
 import { API_URL } from "../config/apiBase";
 
 const ENV_APK_URL = (import.meta.env.VITE_ANDROID_APK_URL || "").trim();
+const DEFAULT_ANDROID_APP_URL =
+  "https://expo.dev/accounts/meesamriyaz/projects/cutting-edge-mobile/builds/3844a4ff-2a10-48cd-a9f5-979d96dfbe93";
 
 function formatBytes(bytes) {
   if (!bytes || typeof bytes !== "number") return null;
@@ -20,23 +23,14 @@ function formatBytes(bytes) {
 }
 
 export default function AndroidAppSection({ compact = false }) {
-  const [info, setInfo] = useState(() =>
-    ENV_APK_URL
-      ? {
-          available: true,
-          url: ENV_APK_URL,
-          version: "1.0.0",
-          sizeBytes: null,
-          updatedAt: null,
-        }
-      : {
-          available: false,
-          url: null,
-          version: "1.0.0",
-          sizeBytes: null,
-          updatedAt: null,
-        },
-  );
+  const initialUrl = ENV_APK_URL || DEFAULT_ANDROID_APP_URL;
+  const [info, setInfo] = useState(() => ({
+    available: Boolean(initialUrl),
+    url: initialUrl,
+    version: "1.0.0",
+    sizeBytes: null,
+    updatedAt: null,
+  }));
   const [loaded, setLoaded] = useState(Boolean(ENV_APK_URL));
 
   useEffect(() => {
@@ -47,12 +41,12 @@ export default function AndroidAppSection({ compact = false }) {
     })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!cancelled && data) {
+        if (!cancelled && data && data.available && data.url) {
           setInfo(data);
         }
       })
       .catch(() => {
-        // Keep unavailable fallback cleanly
+        // Keep default live EAS build URL
       })
       .finally(() => {
         if (!cancelled) setLoaded(true);
@@ -64,6 +58,8 @@ export default function AndroidAppSection({ compact = false }) {
 
   const sizeLabel = formatBytes(info.sizeBytes);
   const isAvailable = Boolean(info.available && info.url);
+  const isDirectApk = /\.apk(\?|$)/i.test(info.url || "");
+  const isExpoBuildPage = /expo\.dev\/.*\/builds\//i.test(info.url || "");
 
   const steps = [
     {
@@ -74,7 +70,9 @@ export default function AndroidAppSection({ compact = false }) {
     {
       num: "02",
       title: "Download the APK",
-      text: "Tap the link to download cutting-edge-enterprises.apk directly.",
+      text: isDirectApk
+        ? "Tap the link to download cutting-edge-enterprises.apk directly."
+        : "Open the build link and tap Install to download the Android APK.",
     },
     {
       num: "03",
@@ -85,6 +83,7 @@ export default function AndroidAppSection({ compact = false }) {
 
   return (
     <section
+      id="android-app"
       className={
         compact
           ? "border-t border-slate-900/8 bg-[#f4f6f8] py-16 dark:border-white/10 dark:bg-[#08131d]"
@@ -111,14 +110,27 @@ export default function AndroidAppSection({ compact = false }) {
 
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 {isAvailable ? (
-                  <a
-                    href={info.url}
-                    download="cutting-edge-enterprises.apk"
-                    className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400"
-                  >
-                    <Download className="h-4 w-4" />
-                    Download APK{sizeLabel ? ` (${sizeLabel})` : ""}
-                  </a>
+                  isDirectApk ? (
+                    <a
+                      href={info.url}
+                      download="cutting-edge-enterprises.apk"
+                      className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download APK{sizeLabel ? ` (${sizeLabel})` : ""}
+                    </a>
+                  ) : (
+                    <a
+                      href={info.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-amber-400"
+                    >
+                      <Download className="h-4 w-4" />
+                      Download Android App
+                      <ExternalLink className="h-3.5 w-3.5 opacity-80" />
+                    </a>
+                  )
                 ) : (
                   <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-5 py-3 text-sm font-semibold text-slate-700 dark:bg-white/10 dark:text-slate-200">
                     <QrCode className="h-4 w-4" />
@@ -169,10 +181,10 @@ export default function AndroidAppSection({ compact = false }) {
                       />
                     </div>
                     <p className="mt-4 text-sm font-semibold text-slate-950 dark:text-white">
-                      Scan to download APK
+                      {isDirectApk ? "Scan to download APK" : "Scan to install Android app"}
                     </p>
                     <p className="mt-1 truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                      {info.url}
+                      {isExpoBuildPage ? "expo.dev · Cutting Edge Enterprises" : info.url}
                     </p>
                   </>
                 ) : (
