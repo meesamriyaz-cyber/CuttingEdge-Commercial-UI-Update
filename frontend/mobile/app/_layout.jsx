@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { AnimatedSplash } from "@/components/AnimatedSplash";
 import { AppDrawer } from "@/components/AppDrawer";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { useAuthStore } from "@/store/authStore";
@@ -21,6 +22,7 @@ export default function RootLayout() {
   const fetchCart = useCartStore((s) => s.fetchCart);
   const resetLocalCart = useCartStore((s) => s.resetLocal);
   const hydrateTheme = useUIStore((s) => s.hydrateTheme);
+  const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
     void hydrateTheme();
@@ -29,7 +31,6 @@ export default function RootLayout() {
 
   useEffect(() => {
     if (!isHydrated) return;
-    void SplashScreen.hideAsync().catch(() => {});
     if (user?.clientType === "PRIVATE") {
       void fetchCart();
     } else {
@@ -37,11 +38,19 @@ export default function RootLayout() {
     }
   }, [isHydrated, user?._id, user?.clientType, fetchCart, resetLocalCart]);
 
+  const handleSplashLayout = useCallback(() => {
+    void SplashScreen.hideAsync().catch(() => {});
+  }, []);
+
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ErrorBoundary>
         <SafeAreaProvider>
-          <StatusBar style={isDark ? "light" : "dark"} />
+          <StatusBar style={showSplash || isDark ? "light" : "dark"} />
           <Stack
             screenOptions={{
               headerShown: false,
@@ -69,6 +78,13 @@ export default function RootLayout() {
             <Stack.Screen name="quotes/index" />
           </Stack>
           <AppDrawer />
+          {showSplash ? (
+            <AnimatedSplash
+              ready={isHydrated}
+              onLayoutReady={handleSplashLayout}
+              onFinish={handleSplashFinish}
+            />
+          ) : null}
         </SafeAreaProvider>
       </ErrorBoundary>
     </GestureHandlerRootView>
