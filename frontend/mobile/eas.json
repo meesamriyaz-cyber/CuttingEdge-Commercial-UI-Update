@@ -14,7 +14,7 @@
     "preview": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://commerce.cuttingedge-enterprises.in"
+        "EXPO_PUBLIC_API_URL": "https://cuttingedge-commercial-backend-1.onrender.com"
       },
       "android": {
         "buildType": "apk"
@@ -23,7 +23,7 @@
     "apk": {
       "distribution": "internal",
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://commerce.cuttingedge-enterprises.in"
+        "EXPO_PUBLIC_API_URL": "https://cuttingedge-commercial-backend-1.onrender.com"
       },
       "android": {
         "buildType": "apk"
@@ -32,7 +32,7 @@
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "https://commerce.cuttingedge-enterprises.in"
+        "EXPO_PUBLIC_API_URL": "https://cuttingedge-commercial-backend-1.onrender.com"
       }
     }
   },
