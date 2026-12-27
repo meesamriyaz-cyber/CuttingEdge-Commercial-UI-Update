@@ -13,6 +13,7 @@ config.resolver.nodeModulesPaths = [
   path.resolve(projectRoot, "node_modules"),
 ];
 config.resolver.extraNodeModules = {
+  "@": path.resolve(projectRoot, "src"),
   "@shared": path.resolve(sharedDir, "src"),
 };
 

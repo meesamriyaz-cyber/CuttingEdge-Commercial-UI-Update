@@ -7,7 +7,7 @@ import { useAuthStore } from "@/store/authStore";
  * Downloads an authenticated PDF (govt quote or service quote) with Bearer auth
  * and opens the native iOS/Android share sheet.
  */
-export async function downloadAndSharePdf(apiPath: string, filename: string): Promise<void> {
+export async function downloadAndSharePdf(apiPath, filename) {
   const token = useAuthStore.getState().accessToken;
   if (!token) {
     throw new Error("Please sign in to download this PDF.");

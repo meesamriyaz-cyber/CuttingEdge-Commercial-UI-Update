@@ -19,36 +19,23 @@ import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
 import { usePalette } from "@/theme/colors";
 
-interface ProductDetail {
-  _id: string;
-  name: string;
-  description?: string;
-  sku?: string;
-  hsn?: string;
-  category?: string;
-  segment?: "CONSUMER" | "COMMERCIAL";
-  price?: number;
-  stock?: number;
-  images?: Array<string | { url?: string; secure_url?: string }>;
-}
-
-function getImageUrl(img: string | { url?: string; secure_url?: string } | undefined): string | null {
+function getImageUrl(img) {
   if (!img) return null;
   if (typeof img === "string") return img;
   return img.secure_url || img.url || null;
 }
 
 export default function ProductDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams();
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const addToCart = useCartStore((s) => s.addToCart);
 
-  const [product, setProduct] = useState<ProductDetail | null>(null);
+  const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
   const [inWishlist, setInWishlist] = useState(false);
 
@@ -67,7 +54,7 @@ export default function ProductDetailScreen() {
     setError(null);
     try {
       const endpoint = user ? `/products/${id}` : `/public/products/${id}`;
-      const data = (await apiRequest(endpoint, { skipAuth: !user })) as ProductDetail;
+      const data = await apiRequest(endpoint, { skipAuth: !user });
       setProduct(data);
 
       if (user) {
@@ -78,10 +65,10 @@ export default function ProductDetailScreen() {
           // Optional check
         }
       }
-    } catch (err: any) {
+    } catch (err) {
       // Fallback to public endpoint if segment restriction hides product from authenticated route
       try {
-        const pub = (await apiRequest(`/public/products/${id}`, { skipAuth: true })) as ProductDetail;
+        const pub = await apiRequest(`/public/products/${id}`, { skipAuth: true });
         setProduct(pub);
       } catch {
         setError(err?.message || "Could not load product");
@@ -104,7 +91,7 @@ export default function ProductDetailScreen() {
         { text: "Keep browsing", style: "cancel" },
         { text: "View cart", onPress: () => router.push("/(tabs)/cart") },
       ]);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Could not add to cart", err?.message || "Please try again.");
     } finally {
       setBusy(false);
@@ -127,7 +114,7 @@ export default function ProductDetailScreen() {
         });
         setInWishlist(true);
       }
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Wishlist", err?.message || "Could not update wishlist.");
     }
   };
@@ -153,7 +140,7 @@ export default function ProductDetailScreen() {
       setShowEnquiry(false);
       setRequirements("");
       Alert.alert("Enquiry submitted", "Our team will issue a formal quotation shortly.");
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Enquiry failed", err?.message || "Could not submit enquiry.");
     } finally {
       setBusy(false);

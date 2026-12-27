@@ -40,7 +40,7 @@ export default function AccountScreen() {
       setDeletePassword("");
       setShowDeleteConfirm(false);
       Alert.alert("Account deleted", "Your account and personal data have been removed.");
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Could not delete account", err?.message || "Please try again.");
     } finally {
       setBusy(false);
@@ -106,12 +106,12 @@ export default function AccountScreen() {
         {[
           ...(user.clientType === "PRIVATE"
             ? [
-                { label: "My Orders", icon: Package, route: "/orders" as const },
-                { label: "Saved Addresses", icon: MapPin, route: "/addresses" as const },
-                { label: "Wishlist", icon: Heart, route: "/wishlist" as const },
+                { label: "My Orders", icon: Package, route: "/orders" },
+                { label: "Saved Addresses", icon: MapPin, route: "/addresses" },
+                { label: "Wishlist", icon: Heart, route: "/wishlist" },
               ]
             : []),
-          { label: "Quotes & Enquiries", icon: FileText, route: "/quotes" as const },
+          { label: "Quotes & Enquiries", icon: FileText, route: "/quotes" },
         ].map((item, idx) => {
           const Icon = item.icon;
           return (

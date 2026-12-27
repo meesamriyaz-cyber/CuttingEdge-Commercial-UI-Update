@@ -1,6 +1,6 @@
 # Cutting Edge Mobile (Expo SDK 57)
 
-iOS and Android foundation app targeting **Expo SDK 57 / React Native 0.86 / React 19.2**.
+Pure **JavaScript / JSX** (no TypeScript) iOS and Android app targeting **Expo SDK 57 / React Native 0.86 / React 19.2**.
 Kept isolated from root web Vite dependencies so `npm run build` for web stays clean; shared domain logic lives in `../../packages/shared` and is resolved via `metro.config.js`.
 
 ## Getting Started
@@ -9,15 +9,19 @@ Kept isolated from root web Vite dependencies so `npm run build` for web stays c
 cd frontend/mobile
 npm install
 npx expo install --fix
-cp .env.example .env
-npx expo start
+# Create or edit frontend/mobile/.env with your API URL, then start with cache cleared:
+npx expo start -c
 ```
 
-### API Base URL
+### API Base URL (`frontend/mobile/.env`)
+Expo only reads `.env` from `frontend/mobile/` (not the repo root) and caches `EXPO_PUBLIC_*` values at bundle time, so always run **`npx expo start -c`** after changing `.env`.
+
+- **Physical Device (current `.env`):** `EXPO_PUBLIC_API_URL=http://192.168.29.162:5000`
 - **Android Emulator:** `EXPO_PUBLIC_API_URL=http://10.0.2.2:5000`
 - **iOS Simulator:** `EXPO_PUBLIC_API_URL=http://localhost:5000`
-- **Physical Device:** `EXPO_PUBLIC_API_URL=http://<YOUR_LAN_IP>:5000`
 - **Production:** `EXPO_PUBLIC_API_URL=https://commerce.cuttingedge-enterprises.in`
+
+If `EXPO_PUBLIC_API_URL` is unset, `src/config/env.js` automatically tries to infer your machine's LAN IP from Expo's `hostUri` on port `5000` before falling back to the emulator/simulator localhost address.
 
 ## Implemented (Phases 1–3)
 - Secure auth (`expo-secure-store`), 401 auto-refresh, Login/Register, and Delete Account (`DELETE /auth/me`)
@@ -31,5 +35,5 @@ npx expo start
 ## Next Phase (Phase 4 — Polish & Store Readiness)
 - **Review photos:** `expo-image-picker` + `expo-image-manipulator` (resize/compress before upload)
 - **Push notifications:** `expo-notifications` posting tokens to `POST /auth/push-token`
-- **Deep link screen:** `app/reset-password.tsx` matching Universal Links / App Links in `app.json`
+- **Deep link screen:** `app/reset-password.jsx` matching Universal Links / App Links in `app.json`
 - **EAS Build & Store prep:** `eas build --profile development` (test Razorpay/UPI on real device), app icon/splash assets, and store screenshots

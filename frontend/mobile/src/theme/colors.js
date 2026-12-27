@@ -27,6 +27,6 @@ export const palette = {
   },
 };
 
-export function usePalette(scheme: "light" | "dark" | null | undefined) {
+export function usePalette(scheme) {
   return scheme === "light" ? palette.light : palette.dark;
 }

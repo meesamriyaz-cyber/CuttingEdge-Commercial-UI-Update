@@ -15,52 +15,21 @@ import { apiRequest } from "@/lib/api";
 import { pollPaymentStatus } from "@/lib/razorpay";
 import { usePalette } from "@/theme/colors";
 
-interface OrderDetail {
-  _id: string;
-  status: string;
-  paymentStatus: string;
-  deliveryCharge?: number;
-  pincode?: string;
-  createdAt: string;
-  razorpayPaymentId?: string;
-  shippingAddress?: {
-    label?: string;
-    street?: string;
-    city?: string;
-    state?: string;
-    pincode?: string;
-    phone?: string;
-  };
-  pricing?: {
-    taxableAmount?: number;
-    cgst?: number;
-    sgst?: number;
-    totalTax?: number;
-    grandTotal?: number;
-  };
-  totalAmount?: number;
-  items?: Array<{
-    quantity: number;
-    priceAtOrder: number;
-    product?: { name?: string };
-  }>;
-}
-
 export default function OrderDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id } = useLocalSearchParams();
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
 
-  const [order, setOrder] = useState<OrderDetail | null>(null);
+  const [order, setOrder] = useState(null);
   const [loading, setLoading] = useState(true);
   const [checking, setChecking] = useState(false);
 
   const loadOrder = useCallback(async () => {
     if (!id) return;
     try {
-      const data = (await apiRequest(`/orders/${id}`)) as OrderDetail;
+      const data = await apiRequest(`/orders/${id}`);
       setOrder(data);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Order", err?.message || "Could not load order.");
     } finally {
       setLoading(false);
@@ -78,7 +47,7 @@ export default function OrderDetailScreen() {
       const res = await pollPaymentStatus(id, 1, 1000);
       await loadOrder();
       Alert.alert("Payment Status", `Current status: ${res.paymentStatus}`);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Status Check", err?.message || "Could not check payment status.");
     } finally {
       setChecking(false);

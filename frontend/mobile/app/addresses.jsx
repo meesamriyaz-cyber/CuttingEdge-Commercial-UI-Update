@@ -16,22 +16,11 @@ import { Check, Trash2 } from "lucide-react-native";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
 
-interface Address {
-  _id: string;
-  label: string;
-  street: string;
-  city: string;
-  state: string;
-  pincode: string;
-  phone: string;
-  isDefault: boolean;
-}
-
 export default function AddressesScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
 
-  const [addresses, setAddresses] = useState<Address[]>([]);
+  const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -47,7 +36,7 @@ export default function AddressesScreen() {
     try {
       const data = await apiRequest("/addresses");
       setAddresses(Array.isArray(data?.addresses) ? data.addresses : []);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Addresses", err?.message || "Could not load addresses.");
     } finally {
       setLoading(false);
@@ -85,27 +74,27 @@ export default function AddressesScreen() {
       setPhone("");
       setShowForm(false);
       await loadAddresses();
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Address", err?.message || "Could not save address.");
     } finally {
       setBusy(false);
     }
   };
 
-  const handleSetDefault = async (id: string) => {
+  const handleSetDefault = async (id) => {
     try {
       await apiRequest(`/addresses/${id}/default`, { method: "PATCH" });
       await loadAddresses();
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Address", err?.message || "Could not update default address.");
     }
   };
 
-  const handleDelete = async (id: string) => {
+  const handleDelete = async (id) => {
     try {
       const data = await apiRequest(`/addresses/${id}`, { method: "DELETE" });
       setAddresses(Array.isArray(data?.addresses) ? data.addresses : []);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Address", err?.message || "Could not delete address.");
     }
   };
@@ -122,8 +111,8 @@ export default function AddressesScreen() {
             { placeholder: "Street / Building", value: street, set: setStreet },
             { placeholder: "City", value: city, set: setCity },
             { placeholder: "State", value: stateName, set: setStateName },
-            { placeholder: "Pincode (e.g. 190001)", value: pincode, set: setPincode, keyboard: "number-pad" as const },
-            { placeholder: "Phone number", value: phone, set: setPhone, keyboard: "phone-pad" as const },
+            { placeholder: "Pincode (e.g. 190001)", value: pincode, set: setPincode, keyboard: "number-pad" },
+            { placeholder: "Phone number", value: phone, set: setPhone, keyboard: "phone-pad" },
           ].map((field) => (
             <TextInput
               key={field.placeholder}

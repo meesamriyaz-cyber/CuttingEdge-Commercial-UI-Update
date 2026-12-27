@@ -14,22 +14,12 @@ import { formatINR } from "@shared/pricing";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
 
-interface OrderSummary {
-  _id: string;
-  status: string;
-  paymentStatus: string;
-  totalAmount?: number;
-  pricing?: { grandTotal?: number };
-  items?: Array<{ quantity: number }>;
-  createdAt: string;
-}
-
 export default function OrdersScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
   const router = useRouter();
 
-  const [orders, setOrders] = useState<OrderSummary[]>([]);
+  const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 

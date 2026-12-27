@@ -1,46 +1,8 @@
 import { apiRequest } from "@/lib/api";
 
-export interface ShippingAddressInput {
-  label?: string;
-  street: string;
-  city: string;
-  state: string;
-  pincode: string;
-  phone: string;
-}
-
-export interface RazorpayOrderResponse {
-  key: string;
-  razorpayOrderId: string;
-  orderId: string;
-  amount: number;
-  deliveryCharge: number;
-  distanceKm: number;
-  grandTotal: number;
-}
-
-export interface PaymentStatusResponse {
-  orderId: string;
-  status: string;
-  paymentStatus: "PENDING" | "PAID" | "FAILED";
-  razorpayOrderId?: string;
-  razorpayPaymentId?: string;
-  grandTotal?: number;
-  updatedAt?: string;
-}
-
-interface RazorpayNativeModule {
-  open: (options: Record<string, any>) => Promise<{
-    razorpay_order_id: string;
-    razorpay_payment_id: string;
-    razorpay_signature: string;
-  }>;
-}
-
-function getNativeRazorpay(): RazorpayNativeModule | null {
+function getNativeRazorpay() {
   try {
     // Loaded lazily so Expo Go doesn't crash at boot; linked natively in EAS Development Builds.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const mod = require("react-native-razorpay");
     return mod?.default || mod || null;
   } catch {
@@ -48,7 +10,7 @@ function getNativeRazorpay(): RazorpayNativeModule | null {
   }
 }
 
-export function isNativeRazorpayAvailable(): boolean {
+export function isNativeRazorpayAvailable() {
   return Boolean(getNativeRazorpay()?.open);
 }
 
@@ -56,22 +18,18 @@ export function isNativeRazorpayAvailable(): boolean {
  * Polls the authoritative backend order payment status.
  * Critical on mobile when users switch out to UPI/GPay/PhonePe and the OS suspends the app.
  */
-export async function pollPaymentStatus(
-  orderId: string,
-  attempts = 4,
-  delayMs = 2000,
-): Promise<PaymentStatusResponse> {
-  let last: PaymentStatusResponse | null = null;
+export async function pollPaymentStatus(orderId, attempts = 4, delayMs = 2000) {
+  let last = null;
   for (let i = 0; i < attempts; i += 1) {
-    last = (await apiRequest(`/payments/razorpay/status/${orderId}`)) as PaymentStatusResponse;
-    if (last.paymentStatus === "PAID" || last.paymentStatus === "FAILED") {
+    last = await apiRequest(`/payments/razorpay/status/${orderId}`);
+    if (last?.paymentStatus === "PAID" || last?.paymentStatus === "FAILED") {
       return last;
     }
     if (i < attempts - 1) {
       await new Promise((resolve) => setTimeout(resolve, delayMs));
     }
   }
-  return last as PaymentStatusResponse;
+  return last;
 }
 
 /**
@@ -85,12 +43,7 @@ export async function checkoutWithRazorpay({
   shippingAddress,
   userName,
   userEmail,
-}: {
-  pincode: string;
-  shippingAddress: ShippingAddressInput;
-  userName?: string;
-  userEmail?: string;
-}): Promise<{ orderId: string; status: "PAID" | "PENDING" }> {
+}) {
   const sdk = getNativeRazorpay();
   if (!sdk?.open) {
     throw new Error(
@@ -98,10 +51,10 @@ export async function checkoutWithRazorpay({
     );
   }
 
-  const orderPayload = (await apiRequest("/payments/razorpay/create-order", {
+  const orderPayload = await apiRequest("/payments/razorpay/create-order", {
     method: "POST",
     body: { pincode },
-  })) as RazorpayOrderResponse;
+  });
 
   if (!orderPayload?.key || !orderPayload?.razorpayOrderId) {
     throw new Error("Could not initialize Razorpay checkout.");
@@ -134,7 +87,7 @@ export async function checkoutWithRazorpay({
     });
 
     return { orderId: orderPayload.orderId, status: "PAID" };
-  } catch (err: any) {
+  } catch (err) {
     // Before marking FAILED, reconcile against webhook/server state (handles UPI app-switch interruptions).
     try {
       const reconciled = await pollPaymentStatus(orderPayload.orderId, 2, 1500);

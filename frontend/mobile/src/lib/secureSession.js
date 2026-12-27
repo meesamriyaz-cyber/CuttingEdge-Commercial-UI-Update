@@ -5,14 +5,8 @@ const ACCESS_TOKEN_KEY = "ce_access_token";
 const REFRESH_TOKEN_KEY = "ce_refresh_token";
 const USER_CACHE_KEY = "ce_user_profile";
 
-export interface StoredSession {
-  accessToken: string | null;
-  refreshToken: string | null;
-  user: Record<string, any> | null;
-}
-
-export async function saveSecureSession(session: Partial<StoredSession>): Promise<void> {
-  const ops: Promise<void>[] = [];
+export async function saveSecureSession(session) {
+  const ops = [];
 
   if (session.accessToken !== undefined) {
     ops.push(
@@ -41,14 +35,14 @@ export async function saveSecureSession(session: Partial<StoredSession>): Promis
   await Promise.all(ops);
 }
 
-export async function loadSecureSession(): Promise<StoredSession> {
+export async function loadSecureSession() {
   const [accessToken, refreshToken, rawUser] = await Promise.all([
     SecureStore.getItemAsync(ACCESS_TOKEN_KEY),
     SecureStore.getItemAsync(REFRESH_TOKEN_KEY),
     AsyncStorage.getItem(USER_CACHE_KEY),
   ]);
 
-  let user: Record<string, any> | null = null;
+  let user = null;
   if (rawUser) {
     try {
       user = JSON.parse(rawUser);
@@ -60,7 +54,7 @@ export async function loadSecureSession(): Promise<StoredSession> {
   return { accessToken, refreshToken, user };
 }
 
-export async function clearSecureSession(): Promise<void> {
+export async function clearSecureSession() {
   await Promise.all([
     SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY),
     SecureStore.deleteItemAsync(REFRESH_TOKEN_KEY),

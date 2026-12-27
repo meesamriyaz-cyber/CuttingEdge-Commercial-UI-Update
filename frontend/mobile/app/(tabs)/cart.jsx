@@ -18,7 +18,7 @@ import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
 import { usePalette } from "@/theme/colors";
 
-function getThumb(images?: Array<string | { url?: string; secure_url?: string }>): string | null {
+function getThumb(images) {
   const first = images?.[0];
   if (!first) return null;
   if (typeof first === "string") return first;
@@ -32,7 +32,7 @@ export default function CartScreen() {
   const user = useAuthStore((s) => s.user);
   const { items, pricing, loading, fetchCart, updateQuantity, removeItem } = useCartStore();
   const [refreshing, setRefreshing] = useState(false);
-  const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [updatingId, setUpdatingId] = useState(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -47,23 +47,23 @@ export default function CartScreen() {
     void fetchCart();
   }, [user, fetchCart]);
 
-  const handleQty = async (productId: string, nextQty: number) => {
+  const handleQty = async (productId, nextQty) => {
     if (nextQty < 1) return;
     setUpdatingId(productId);
     try {
       await updateQuantity(productId, nextQty);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Quantity", err?.message || "Could not update quantity.");
     } finally {
       setUpdatingId(null);
     }
   };
 
-  const handleRemove = async (productId: string) => {
+  const handleRemove = async (productId) => {
     setUpdatingId(productId);
     try {
       await removeItem(productId);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Cart", err?.message || "Could not remove item.");
     } finally {
       setUpdatingId(null);
