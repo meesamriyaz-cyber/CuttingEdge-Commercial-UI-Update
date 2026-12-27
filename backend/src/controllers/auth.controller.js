@@ -156,10 +156,10 @@ const sendGovtVerificationEmail = async (user) => {
     const result = await sendMail({
       to: user.officialEmail,
       subject: "Government Account Verification",
-      text: `Your Cutting Edge government account verification code is ${user.verificationCode}. This code will expire in ${VERIFICATION_CODE_TTL_MINUTES} minutes.`,
+      text: `Your Cutting Edge Enterprises government account verification code is ${user.verificationCode}. This code will expire in ${VERIFICATION_CODE_TTL_MINUTES} minutes.`,
       html: `
         <p>Dear ${user.name},</p>
-        <p>Your Cutting Edge government account verification code is:</p>
+        <p>Your Cutting Edge Enterprises government account verification code is:</p>
         <p style="font-size:24px;font-weight:700;letter-spacing:4px">${user.verificationCode}</p>
         <p>This code will expire in ${VERIFICATION_CODE_TTL_MINUTES} minutes.</p>
         <p>If you did not request this account, please ignore this email.</p>
@@ -405,10 +405,10 @@ export const verifyGovtCode = async (req, res) => {
       await sendMail({
         to: user.officialEmail || user.email,
         subject: "Government Account Verified",
-        text: `Dear ${user.name}, your Cutting Edge government account has been successfully verified. You can now access all government client features.`,
+        text: `Dear ${user.name}, your Cutting Edge Enterprises government account has been successfully verified. You can now access all government client features.`,
         html: `
           <p>Dear ${user.name},</p>
-          <p>Your Cutting Edge government account has been <strong>successfully verified</strong>.</p>
+          <p>Your Cutting Edge Enterprises government account has been <strong>successfully verified</strong>.</p>
           <p>You can now log in and access all government client features.</p>
           <p>Regards,<br/>Cutting Edge Enterprises</p>
         `,

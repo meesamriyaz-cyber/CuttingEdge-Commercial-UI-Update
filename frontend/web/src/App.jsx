@@ -53,6 +53,7 @@ export default function App() {
       "/reset-password",
       "/products-guest",
       "/services",
+      "/android",
     ];
     const currentPath = window.location.pathname;
 
@@ -125,6 +126,11 @@ export default function App() {
                       <li>
                         <a href="/services" className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
                           Services &amp; Web
+                        </a>
+                      </li>
+                      <li>
+                        <a href="/android" className="transition-colors hover:text-amber-700 dark:hover:text-amber-400">
+                          Android App (APK)
                         </a>
                       </li>
                     </ul>

@@ -89,13 +89,13 @@ export default function Navbar() {
           {/* Zone 1: Single-line Brand Wordmark */}
           <Link
             to="/"
-            className={`whitespace-nowrap shrink-0 font-display text-[17px] font-semibold tracking-[-0.03em] transition-colors ${
+            className={`whitespace-nowrap shrink-0 font-display text-[15.5px] sm:text-[17px] font-semibold tracking-[-0.03em] transition-colors ${
               isHeroOverlay
                 ? "text-white"
                 : "text-[#0b1824] dark:text-white"
             }`}
           >
-            Cutting Edge
+            Cutting Edge Enterprises
           </Link>
 
           {/* Zone 2: Concise single-line navigation */}

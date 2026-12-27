@@ -91,7 +91,7 @@ const sendViaResend = async ({ to, subject, text, html, attachments }) => {
   const body = {
     from: resendFrom,
     to: recipients,
-    subject: subject || "Greeting from CuttingEdge",
+    subject: subject || "Greeting from Cutting Edge Enterprises",
     text: text || undefined,
     html: html || undefined,
   };
@@ -166,7 +166,7 @@ const sendViaSmtp = async ({ to, subject, text, html, attachments }) => {
     const mailOptions = {
       ...getSenderFields(),
       to,
-      subject: subject || "Greeting from CuttingEdge",
+      subject: subject || "Greeting from Cutting Edge Enterprises",
       text: text || "Thank you — we will connect soon.",
     };
 

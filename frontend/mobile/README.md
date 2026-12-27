@@ -1,4 +1,4 @@
-# Cutting Edge Mobile (Expo SDK 57)
+# Cutting Edge Enterprises Mobile (Expo SDK 57)
 
 Pure **JavaScript / JSX** (no TypeScript) iOS and Android app targeting **Expo SDK 57 / React Native 0.86 / React 19.2**.
 Kept isolated from root web Vite dependencies so `npm run build` for web stays clean; shared domain logic lives in `../../packages/shared` and is resolved via `metro.config.js`.
@@ -32,8 +32,16 @@ If `EXPO_PUBLIC_API_URL` is unset, `src/config/env.js` automatically tries to in
 - Order History & Order Details with payment verification button
 - Service Detail & Enquiry submission, plus unified **Quotes & Enquiries** hub with PDF download/share and Accept/Approve/Reject actions
 
-## Next Phase (Phase 4 — Polish & Store Readiness)
-- **Review photos:** `expo-image-picker` + `expo-image-manipulator` (resize/compress before upload)
-- **Push notifications:** `expo-notifications` posting tokens to `POST /auth/push-token`
-- **Deep link screen:** `app/reset-password.jsx` matching Universal Links / App Links in `app.json`
-- **EAS Build & Store prep:** `eas build --profile development` (test Razorpay/UPI on real device), app icon/splash assets, and store screenshots
+## Build Android APK & Publish QR to Website
+
+1. Sign in to Expo Application Services and build the APK:
+   ```bash
+   cd frontend/mobile
+   npx eas-cli login
+   npm run build:android:apk
+   ```
+2. Download the generated `.apk` from the EAS build page and either:
+   - **Host it directly:** save it as `frontend/web/public/downloads/cutting-edge-enterprises.apk` (or `backend/downloads/cutting-edge-enterprises.apk`), **OR**
+   - **Host it externally (GitHub Releases / S3 / EAS artifact link):** set `ANDROID_APK_URL=https://...` on the server (or `VITE_ANDROID_APK_URL=https://...` in `frontend/web/.env`).
+3. The website (`/android` and the Home page download section) automatically detects the APK and renders a live scannable QR code plus direct download button.
+
