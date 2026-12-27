@@ -22,19 +22,19 @@ const SHOWCASE_CARDS = [
     title: "Computing & Workstations",
     meta: "HP · Dell · Lenovo · ASUS",
     image: WORKSTATION_IMG,
-    route: "/(tabs)/products",
+    route: "/(tabs)/products?search=laptop",
   },
   {
     title: "Printing & Displays",
     meta: "Canon · Printronix · BenQ",
     image: PRINTER_IMG,
-    route: "/(tabs)/products",
+    route: "/(tabs)/products?search=printer",
   },
   {
     title: "Power & Protection",
     meta: "Microtek Online UPS",
     image: UPS_IMG,
-    route: "/(tabs)/products",
+    route: "/(tabs)/products?search=ups",
   },
   {
     title: "Web & Digital Systems",

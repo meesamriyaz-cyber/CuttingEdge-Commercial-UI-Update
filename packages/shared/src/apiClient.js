@@ -10,6 +10,7 @@ export function createApiClient({
   onTokensRefreshed,
   onSessionExpired,
   useCredentials = false,
+  defaultTimeoutMs = 15000,
   skipRefreshPaths = [
     "/auth/login",
     "/auth/register/private",
@@ -21,6 +22,44 @@ export function createApiClient({
   ],
 }) {
   let inflightRefresh = null;
+
+  async function fetchWithTimeout(url, init, timeoutMs, externalSignal) {
+    const controller = new AbortController();
+    let timedOut = false;
+    const onExternalAbort = () => controller.abort();
+
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        controller.abort();
+      } else {
+        externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+      }
+    }
+
+    const timer =
+      timeoutMs > 0
+        ? setTimeout(() => {
+            timedOut = true;
+            controller.abort();
+          }, timeoutMs)
+        : null;
+
+    try {
+      return await fetch(url, { ...init, signal: controller.signal });
+    } catch (err) {
+      if (timedOut) {
+        const timeoutErr = new Error("Request timed out. Check your connection and try again.");
+        timeoutErr.code = "ETIMEDOUT";
+        throw timeoutErr;
+      }
+      throw err;
+    } finally {
+      if (timer) clearTimeout(timer);
+      if (externalSignal) {
+        externalSignal.removeEventListener("abort", onExternalAbort);
+      }
+    }
+  }
 
   async function parseResponseBody(res) {
     const contentType = res.headers.get("content-type") || "";
@@ -51,16 +90,20 @@ export function createApiClient({
         throw new Error("Refresh token missing");
       }
 
-      const res = await fetch(`${baseUrl}/auth/refresh`, {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-          ...(refreshToken ? { "X-Refresh-Token": refreshToken } : {}),
+      const res = await fetchWithTimeout(
+        `${baseUrl}/auth/refresh`,
+        {
+          method: "POST",
+          headers: {
+            Accept: "application/json",
+            "Content-Type": "application/json",
+            ...(refreshToken ? { "X-Refresh-Token": refreshToken } : {}),
+          },
+          body: JSON.stringify(refreshToken ? { refreshToken } : {}),
+          ...(useCredentials ? { credentials: "include" } : {}),
         },
-        body: JSON.stringify(refreshToken ? { refreshToken } : {}),
-        ...(useCredentials ? { credentials: "include" } : {}),
-      });
+        defaultTimeoutMs,
+      );
 
       const payload = await parseResponseBody(res);
       if (!res.ok || !payload?.accessToken) {
@@ -93,6 +136,7 @@ export function createApiClient({
       body = null,
       skipAuth = false,
       skipRefresh = false,
+      timeoutMs = defaultTimeoutMs,
       signal,
     } = options;
 
@@ -117,13 +161,17 @@ export function createApiClient({
           ? body
           : JSON.stringify(body);
 
-    const res = await fetch(url, {
-      method,
-      headers: finalHeaders,
-      body: formattedBody,
+    const res = await fetchWithTimeout(
+      url,
+      {
+        method,
+        headers: finalHeaders,
+        body: formattedBody,
+        ...(useCredentials ? { credentials: "include" } : {}),
+      },
+      timeoutMs,
       signal,
-      ...(useCredentials ? { credentials: "include" } : {}),
-    });
+    );
 
     if (res.status === 401 && !_retried && !skipAuth && !skipRefresh) {
       const shouldSkip = skipRefreshPaths.some((p) => path.startsWith(p));

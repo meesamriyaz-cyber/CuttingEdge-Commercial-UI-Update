@@ -31,7 +31,15 @@ export default function CartScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
-  const { items, pricing, loading, fetchCart, updateQuantity, removeItem } = useCartStore();
+  const {
+    items,
+    pricing,
+    loading,
+    fetchCart,
+    updateQuantity,
+    removeItem,
+    clearCart,
+  } = useCartStore();
   const [refreshing, setRefreshing] = useState(false);
   const [updatingId, setUpdatingId] = useState(null);
 
@@ -71,9 +79,48 @@ export default function CartScreen() {
     }
   };
 
+  const confirmRemove = (product) => {
+    Alert.alert("Remove item", `Remove "${product?.name || "this item"}" from your cart?`, [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Remove",
+        style: "destructive",
+        onPress: () => void handleRemove(product._id),
+      },
+    ]);
+  };
+
+  const confirmClearCart = () => {
+    Alert.alert("Clear cart", "Remove all items from your cart?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Clear all",
+        style: "destructive",
+        onPress: async () => {
+          try {
+            await clearCart();
+          } catch (err) {
+            Alert.alert("Cart", err?.message || "Could not clear cart.");
+          }
+        },
+      },
+    ]);
+  };
+
   return (
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
-      <AppHeader title="Cart" />
+      <AppHeader
+        title="Cart"
+        rightAction={
+          user?.clientType === "PRIVATE" && items.length > 0 ? (
+            <Pressable onPress={confirmClearCart} hitSlop={8} accessibilityLabel="Clear cart">
+              <Text style={{ color: colors.danger, fontSize: 13, fontWeight: "700" }}>
+                Clear
+              </Text>
+            </Pressable>
+          ) : null
+        }
+      />
 
       {!user ? (
         <EmptyState
@@ -128,6 +175,7 @@ export default function CartScreen() {
             renderItem={({ item, index }) => {
               const thumb = getThumb(item.product?.images);
               const busy = updatingId === item.product?._id;
+              const stock = typeof item.product?.stock === "number" ? item.product.stock : null;
               return (
                 <FadeSlideIn delay={Math.min(index * 40, 200)} offsetY={12}>
                   <View
@@ -136,20 +184,38 @@ export default function CartScreen() {
                       { backgroundColor: colors.surface, borderColor: colors.border },
                     ]}
                   >
-                    {thumb ? (
-                      <Image source={{ uri: thumb }} style={styles.thumb} contentFit="cover" />
-                    ) : (
-                      <View
-                        style={[styles.thumb, { backgroundColor: colors.surfaceElevated }]}
-                      />
-                    )}
+                    <Pressable
+                      onPress={() => router.push(`/product/${item.product._id}`)}
+                      accessibilityLabel={`View ${item.product?.name}`}
+                    >
+                      {thumb ? (
+                        <Image source={{ uri: thumb }} style={styles.thumb} contentFit="cover" />
+                      ) : (
+                        <View
+                          style={[styles.thumb, { backgroundColor: colors.surfaceElevated }]}
+                        />
+                      )}
+                    </Pressable>
                     <View style={styles.meta}>
-                      <Text style={[styles.name, { color: colors.text }]} numberOfLines={2}>
-                        {item.product?.name}
-                      </Text>
+                      <Pressable onPress={() => router.push(`/product/${item.product._id}`)}>
+                        <Text style={[styles.name, { color: colors.text }]} numberOfLines={2}>
+                          {item.product?.name}
+                        </Text>
+                      </Pressable>
                       <Text style={[styles.price, { color: colors.accent }]}>
                         {formatINR((item.product?.price || 0) * item.quantity)}
                       </Text>
+                      {stock !== null && stock <= 3 ? (
+                        <Text
+                          style={{
+                            fontSize: 11.5,
+                            fontWeight: "600",
+                            color: stock <= 0 ? colors.danger : colors.amber,
+                          }}
+                        >
+                          {stock <= 0 ? "Out of stock" : `Only ${stock} left in stock`}
+                        </Text>
+                      ) : null}
                       <View style={styles.controls}>
                         <View
                           style={[
@@ -162,6 +228,7 @@ export default function CartScreen() {
                             onPress={() => void handleQty(item.product._id, item.quantity - 1)}
                             style={styles.stepBtn}
                             hitSlop={6}
+                            accessibilityLabel="Decrease quantity"
                           >
                             <Minus
                               size={14}
@@ -172,20 +239,29 @@ export default function CartScreen() {
                             {item.quantity}
                           </Text>
                           <Pressable
-                            disabled={busy}
+                            disabled={busy || (stock !== null && item.quantity >= stock)}
                             onPress={() => void handleQty(item.product._id, item.quantity + 1)}
                             style={styles.stepBtn}
                             hitSlop={6}
+                            accessibilityLabel="Increase quantity"
                           >
-                            <Plus size={14} color={colors.text} />
+                            <Plus
+                              size={14}
+                              color={
+                                stock !== null && item.quantity >= stock
+                                  ? colors.muted
+                                  : colors.text
+                              }
+                            />
                           </Pressable>
                         </View>
                         <View style={{ flex: 1 }} />
                         <Pressable
                           disabled={busy}
-                          onPress={() => void handleRemove(item.product._id)}
+                          onPress={() => confirmRemove(item.product)}
                           style={[styles.trashBtn, { backgroundColor: colors.dangerSoft }]}
                           hitSlop={6}
+                          accessibilityLabel="Remove item"
                         >
                           <Trash2 size={16} color={colors.danger} />
                         </Pressable>

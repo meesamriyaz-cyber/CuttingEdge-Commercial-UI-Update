@@ -10,9 +10,16 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Image } from "expo-image";
-import { ChevronRight, Package, Search, SlidersHorizontal, X } from "lucide-react-native";
+import {
+  ChevronRight,
+  Package,
+  Search,
+  SlidersHorizontal,
+  Star,
+  X,
+} from "lucide-react-native";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomSheet } from "@/components/BottomSheet";
 import { EmptyState } from "@/components/EmptyState";
@@ -31,94 +38,157 @@ const SORT_OPTIONS = [
   { key: "default", label: "Featured" },
   { key: "name_asc", label: "Name A–Z" },
   { key: "name_desc", label: "Name Z–A" },
+  { key: "rating_desc", label: "Top Rated" },
 ];
 
 export default function ProductsScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const params = useLocalSearchParams();
+  const paramSearch = Array.isArray(params.search) ? params.search[0] : params.search;
+  const paramCategory = Array.isArray(params.category) ? params.category[0] : params.category;
 
   const [items, setItems] = useState([]);
-  const [search, setSearch] = useState("");
+  const [serverCategories, setServerCategories] = useState([]);
+  const [search, setSearch] = useState(paramSearch || "");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
+  const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
 
   const [filterOpen, setFilterOpen] = useState(false);
-  const [category, setCategory] = useState("All");
+  const [category, setCategory] = useState(paramCategory || "All");
   const [sortBy, setSortBy] = useState("default");
 
-  const fetchProducts = useCallback(async (targetPage, queryText, append) => {
+  useEffect(() => {
+    if (typeof paramSearch === "string") {
+      setSearch(paramSearch);
+    }
+  }, [paramSearch]);
+
+  useEffect(() => {
+    if (typeof paramCategory === "string" && paramCategory) {
+      setCategory(paramCategory);
+    }
+  }, [paramCategory]);
+
+  const fetchCategories = useCallback(async () => {
     try {
-      setError(null);
-      const params = new URLSearchParams({
-        page: String(targetPage),
-        limit: "20",
-      });
-      if (queryText.trim()) params.set("search", queryText.trim());
-
-      const payload = await apiRequest(`/public/products?${params.toString()}`, {
-        skipAuth: true,
-      });
-
-      if (Array.isArray(payload)) {
-        setItems((prev) => (append ? [...prev, ...payload] : payload));
-        setTotalPages(1);
-      } else {
-        setItems((prev) =>
-          append ? [...prev, ...(payload?.items || [])] : payload?.items || [],
-        );
-        setTotalPages(payload?.pagination?.pages || 1);
+      const data = await apiRequest("/public/categories", { skipAuth: true });
+      if (Array.isArray(data)) {
+        setServerCategories(data);
       }
-      setPage(targetPage);
-    } catch (err) {
-      setError(err?.message || "Could not load products");
-    } finally {
-      setLoading(false);
-      setRefreshing(false);
-      setLoadingMore(false);
+    } catch {
+      // Fall back to categories extracted from loaded products
     }
   }, []);
+
+  const fetchProducts = useCallback(
+    async (targetPage, queryText, selectedCategory, append) => {
+      try {
+        setError(null);
+        const params = new URLSearchParams({
+          page: String(targetPage),
+          limit: "20",
+        });
+        if (queryText.trim()) params.set("search", queryText.trim());
+        if (selectedCategory && selectedCategory !== "All") {
+          params.set("category", selectedCategory);
+        }
+
+        const payload = await apiRequest(`/public/products?${params.toString()}`, {
+          skipAuth: true,
+        });
+
+        if (Array.isArray(payload)) {
+          setItems((prev) => (append ? [...prev, ...payload] : payload));
+          setTotalPages(1);
+          setTotalCount(payload.length);
+        } else {
+          const next = payload?.items || [];
+          setItems((prev) => (append ? [...prev, ...next] : next));
+          setTotalPages(payload?.pagination?.pages || 1);
+          setTotalCount(payload?.pagination?.total ?? next.length);
+        }
+        setPage(targetPage);
+      } catch (err) {
+        setError(err?.message || "Could not load products");
+      } finally {
+        setLoading(false);
+        setRefreshing(false);
+        setLoadingMore(false);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    void fetchCategories();
+  }, [fetchCategories]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(true);
-      void fetchProducts(1, search, false);
-    }, 240);
+      void fetchProducts(1, search, category, false);
+    }, 220);
     return () => clearTimeout(timer);
-  }, [search, fetchProducts]);
+  }, [search, category, fetchProducts]);
 
   const categories = useMemo(() => {
+    if (serverCategories.length > 0) {
+      return [
+        { name: "All", count: null },
+        ...serverCategories.map((c) => ({ name: c.name, count: c.count })),
+      ];
+    }
     const found = new Set();
     items.forEach((item) => {
       if (item.category) found.add(item.category);
     });
-    return ["All", ...Array.from(found).sort()];
-  }, [items]);
+    return [
+      { name: "All", count: null },
+      ...Array.from(found)
+        .sort()
+        .map((name) => ({ name, count: null })),
+    ];
+  }, [serverCategories, items]);
 
   const visibleItems = useMemo(() => {
-    let list = category === "All" ? items : items.filter((i) => i.category === category);
     if (sortBy === "name_asc") {
-      list = [...list].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
-    } else if (sortBy === "name_desc") {
-      list = [...list].sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+      return [...items].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
     }
-    return list;
-  }, [items, category, sortBy]);
+    if (sortBy === "name_desc") {
+      return [...items].sort((a, b) => (b.name || "").localeCompare(a.name || ""));
+    }
+    if (sortBy === "rating_desc") {
+      return [...items].sort(
+        (a, b) => Number(b.rating?.average || 0) - Number(a.rating?.average || 0),
+      );
+    }
+    return items;
+  }, [items, sortBy]);
 
   const hasActiveFilter = category !== "All" || sortBy !== "default";
 
   const onRefresh = () => {
     setRefreshing(true);
-    void fetchProducts(1, search, false);
+    void fetchCategories();
+    void fetchProducts(1, search, category, false);
   };
 
   const onEndReached = () => {
     if (loading || loadingMore || page >= totalPages) return;
     setLoadingMore(true);
-    void fetchProducts(page + 1, search, true);
+    void fetchProducts(page + 1, search, category, true);
+  };
+
+  const resetFilters = () => {
+    setCategory("All");
+    setSortBy("default");
+    setSearch("");
   };
 
   return (
@@ -161,6 +231,7 @@ export default function ProductsScreen() {
             placeholder="Search products, SKU, category..."
             placeholderTextColor={colors.muted}
             style={[styles.input, { color: colors.text }]}
+            returnKeyType="search"
           />
           {search.length > 0 ? (
             <Pressable onPress={() => setSearch("")} hitSlop={8}>
@@ -178,11 +249,11 @@ export default function ProductsScreen() {
             contentContainerStyle={styles.catStrip}
           >
             {categories.map((cat) => {
-              const active = cat === category;
+              const active = cat.name === category;
               return (
                 <Pressable
-                  key={cat}
-                  onPress={() => setCategory(cat)}
+                  key={cat.name}
+                  onPress={() => setCategory(cat.name)}
                   style={[
                     styles.catTab,
                     {
@@ -198,7 +269,7 @@ export default function ProductsScreen() {
                       { color: active ? colors.accentText : colors.textSecondary },
                     ]}
                   >
-                    {cat}
+                    {cat.count ? `${cat.name} (${cat.count})` : cat.name}
                   </Text>
                 </Pressable>
               );
@@ -250,16 +321,30 @@ export default function ProductsScreen() {
           }
           onEndReached={onEndReached}
           onEndReachedThreshold={0.4}
+          ListHeaderComponent={
+            totalCount > 0 ? (
+              <View style={styles.resultRow}>
+                <Text style={[styles.resultCount, { color: colors.muted }]}>
+                  {totalCount} product{totalCount === 1 ? "" : "s"}
+                  {category !== "All" ? ` in ${category}` : ""}
+                </Text>
+                {hasActiveFilter ? (
+                  <Pressable onPress={resetFilters} hitSlop={6}>
+                    <Text style={{ color: colors.accent, fontSize: 12.5, fontWeight: "700" }}>
+                      Clear
+                    </Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            ) : null
+          }
           ListEmptyComponent={
             <EmptyState
               icon={Package}
               title="No matching products"
               description="Try adjusting your search query or clearing active filters."
-              actionLabel={hasActiveFilter ? "Reset filters" : null}
-              onAction={() => {
-                setCategory("All");
-                setSortBy("default");
-              }}
+              actionLabel={hasActiveFilter || search ? "Reset filters" : null}
+              onAction={resetFilters}
               colors={colors}
             />
           }
@@ -270,9 +355,13 @@ export default function ProductsScreen() {
           }
           renderItem={({ item, index }) => {
             const thumb = getThumbUrl(item);
-            const metaParts = [item.category, item.sku ? `SKU ${item.sku}` : null].filter(Boolean);
+            const metaParts = [item.category, item.sku ? `SKU ${item.sku}` : null].filter(
+              Boolean,
+            );
+            const avgRating = Number(item.rating?.average || 0);
+            const reviewCount = Number(item.rating?.count || 0);
             return (
-              <FadeSlideIn delay={Math.min(index * 35, 220)} offsetY={12}>
+              <FadeSlideIn delay={Math.min(index * 30, 180)} offsetY={12}>
                 <ScalePressable
                   onPress={() => router.push(`/product/${item._id}`)}
                   style={[
@@ -302,6 +391,15 @@ export default function ProductsScreen() {
                         {metaParts.join(" · ")}
                       </Text>
                     ) : null}
+                    {avgRating > 0 ? (
+                      <View style={styles.ratingRow}>
+                        <Star size={12} color={colors.amber} fill={colors.amber} />
+                        <Text style={[styles.ratingText, { color: colors.textSecondary }]}>
+                          {avgRating.toFixed(1)}
+                          {reviewCount > 0 ? ` (${reviewCount})` : ""}
+                        </Text>
+                      </View>
+                    ) : null}
                   </View>
                   <ChevronRight size={17} color={colors.muted} />
                 </ScalePressable>
@@ -315,14 +413,11 @@ export default function ProductsScreen() {
         visible={filterOpen}
         onClose={() => setFilterOpen(false)}
         title="Filter & Sort"
-        subtitle="Narrow down the visible catalogue"
+        subtitle="Browse across all catalogue categories"
         footer={
           <View style={styles.sheetFooter}>
             <Pressable
-              onPress={() => {
-                setCategory("All");
-                setSortBy("default");
-              }}
+              onPress={resetFilters}
               style={[styles.resetBtn, { backgroundColor: colors.surfaceElevated }]}
             >
               <Text style={[styles.resetText, { color: colors.text }]}>Reset</Text>
@@ -332,7 +427,7 @@ export default function ProductsScreen() {
               style={[styles.applyBtn, { backgroundColor: colors.accent }]}
             >
               <Text style={[styles.applyText, { color: colors.accentText }]}>
-                Show {visibleItems.length} items
+                Show {totalCount || visibleItems.length} items
               </Text>
             </Pressable>
           </View>
@@ -376,11 +471,11 @@ export default function ProductsScreen() {
           <Text style={[styles.sheetLabel, { color: colors.muted }]}>Category</Text>
           <View style={styles.optionGrid}>
             {categories.map((cat) => {
-              const active = category === cat;
+              const active = category === cat.name;
               return (
                 <Pressable
-                  key={cat}
-                  onPress={() => setCategory(cat)}
+                  key={cat.name}
+                  onPress={() => setCategory(cat.name)}
                   style={[
                     styles.optionBtn,
                     {
@@ -398,7 +493,7 @@ export default function ProductsScreen() {
                       color: active ? colors.accent : colors.textSecondary,
                     }}
                   >
-                    {cat}
+                    {cat.count ? `${cat.name} (${cat.count})` : cat.name}
                   </Text>
                 </Pressable>
               );
@@ -455,14 +550,27 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: "600",
   },
+  resultRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 2,
+    paddingBottom: 4,
+  },
+  resultCount: {
+    fontSize: 12.5,
+    fontWeight: "500",
+    fontVariant: ["tabular-nums"],
+  },
   skeletonList: {
     padding: 16,
     gap: 12,
   },
   list: {
     padding: 16,
-    paddingTop: 10,
+    paddingTop: 8,
     gap: 12,
+    paddingBottom: 28,
   },
   card: {
     flexDirection: "row",
@@ -483,7 +591,7 @@ const styles = StyleSheet.create({
   },
   meta: {
     flex: 1,
-    gap: 5,
+    gap: 4,
   },
   name: {
     fontSize: 15,
@@ -492,6 +600,17 @@ const styles = StyleSheet.create({
   },
   metaLine: {
     fontSize: 12,
+  },
+  ratingRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 4,
+    marginTop: 2,
+  },
+  ratingText: {
+    fontSize: 12,
+    fontWeight: "600",
+    fontVariant: ["tabular-nums"],
   },
   sheetLabel: {
     fontSize: 12,

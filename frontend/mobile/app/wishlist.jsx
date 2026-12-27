@@ -11,12 +11,14 @@ import {
 } from "react-native";
 import { Image } from "expo-image";
 import { useFocusEffect, useRouter } from "expo-router";
-import { Heart, Trash2 } from "lucide-react-native";
+import { Heart, ShoppingCart, Trash2 } from "lucide-react-native";
 import { formatINR } from "@shared/pricing";
 import { AppHeader } from "@/components/AppHeader";
 import { EmptyState } from "@/components/EmptyState";
 import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
+import { useAuthStore } from "@/store/authStore";
+import { useCartStore } from "@/store/cartStore";
 import { useAppTheme } from "@/theme/colors";
 
 function getThumb(images) {
@@ -29,10 +31,13 @@ function getThumb(images) {
 export default function WishlistScreen() {
   const { colors } = useAppTheme();
   const router = useRouter();
+  const user = useAuthStore((s) => s.user);
+  const addToCart = useCartStore((s) => s.addToCart);
 
   const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [movingId, setMovingId] = useState(null);
 
   const loadWishlist = useCallback(async () => {
     try {
@@ -61,6 +66,26 @@ export default function WishlistScreen() {
       setEntries((prev) => prev.filter((item) => item.product?._id !== productId));
     } catch (err) {
       Alert.alert("Wishlist", err?.message || "Could not remove item.");
+    }
+  };
+
+  const handleMoveToCart = async (product) => {
+    setMovingId(product._id);
+    try {
+      await addToCart(product._id, 1);
+      await apiRequest("/wishlist/remove", {
+        method: "POST",
+        body: { productId: product._id },
+      });
+      setEntries((prev) => prev.filter((item) => item.product?._id !== product._id));
+      Alert.alert("Moved to cart", `${product.name} is now in your cart.`, [
+        { text: "Keep browsing", style: "cancel" },
+        { text: "View cart", onPress: () => router.push("/(tabs)/cart") },
+      ]);
+    } catch (err) {
+      Alert.alert("Cart", err?.message || "Could not move item to cart.");
+    } finally {
+      setMovingId(null);
     }
   };
 
@@ -99,6 +124,9 @@ export default function WishlistScreen() {
           }
           renderItem={({ item, index }) => {
             const thumb = getThumb(item.product.images);
+            const busy = movingId === item.product._id;
+            const canAdd =
+              user?.clientType === "PRIVATE" && item.product.segment === "CONSUMER";
             return (
               <FadeSlideIn delay={Math.min(index * 40, 200)} offsetY={12}>
                 <ScalePressable
@@ -125,13 +153,32 @@ export default function WishlistScreen() {
                       </Text>
                     ) : null}
                   </View>
-                  <Pressable
-                    onPress={() => void handleRemove(item.product._id)}
-                    style={[styles.trashBtn, { backgroundColor: colors.dangerSoft }]}
-                    hitSlop={6}
-                  >
-                    <Trash2 size={16} color={colors.danger} />
-                  </Pressable>
+                  <View style={styles.actions}>
+                    {canAdd ? (
+                      <Pressable
+                        disabled={busy}
+                        onPress={() => void handleMoveToCart(item.product)}
+                        style={[styles.cartBtn, { backgroundColor: colors.accentSoft }]}
+                        hitSlop={6}
+                        accessibilityLabel="Move to cart"
+                      >
+                        {busy ? (
+                          <ActivityIndicator size="small" color={colors.accent} />
+                        ) : (
+                          <ShoppingCart size={15} color={colors.accent} />
+                        )}
+                      </Pressable>
+                    ) : null}
+                    <Pressable
+                      disabled={busy}
+                      onPress={() => void handleRemove(item.product._id)}
+                      style={[styles.trashBtn, { backgroundColor: colors.dangerSoft }]}
+                      hitSlop={6}
+                      accessibilityLabel="Remove from wishlist"
+                    >
+                      <Trash2 size={15} color={colors.danger} />
+                    </Pressable>
+                  </View>
                 </ScalePressable>
               </FadeSlideIn>
             );
@@ -158,6 +205,18 @@ const styles = StyleSheet.create({
   meta: { flex: 1, gap: 4 },
   name: { fontSize: 14, fontWeight: "700" },
   price: { fontSize: 14.5, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  actions: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  cartBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+  },
   trashBtn: {
     width: 34,
     height: 34,

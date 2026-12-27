@@ -10,7 +10,7 @@ import {
   View,
 } from "react-native";
 import { useFocusEffect } from "expo-router";
-import { Check, MapPin, Plus, Trash2 } from "lucide-react-native";
+import { Check, MapPin, Pencil, Plus, Trash2 } from "lucide-react-native";
 import { AppHeader } from "@/components/AppHeader";
 import { BottomSheet } from "@/components/BottomSheet";
 import { EmptyState } from "@/components/EmptyState";
@@ -24,6 +24,7 @@ export default function AddressesScreen() {
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [editingId, setEditingId] = useState(null);
   const [busy, setBusy] = useState(false);
 
   const [label, setLabel] = useState("Office");
@@ -50,30 +51,69 @@ export default function AddressesScreen() {
     }, [loadAddresses]),
   );
 
-  const handleAdd = async () => {
-    if (!label.trim() || !street.trim() || !city.trim() || !stateName.trim() || !pincode.trim() || !phone.trim()) {
+  const openAddSheet = () => {
+    setEditingId(null);
+    setLabel("Office");
+    setStreet("");
+    setCity("Srinagar");
+    setStateName("Jammu & Kashmir");
+    setPincode("");
+    setPhone("");
+    setSheetOpen(true);
+  };
+
+  const openEditSheet = (addr) => {
+    setEditingId(addr._id);
+    setLabel(addr.label || "Office");
+    setStreet(addr.street || "");
+    setCity(addr.city || "");
+    setStateName(addr.state || "");
+    setPincode(String(addr.pincode || ""));
+    setPhone(String(addr.phone || ""));
+    setSheetOpen(true);
+  };
+
+  const handleSave = async () => {
+    if (
+      !label.trim() ||
+      !street.trim() ||
+      !city.trim() ||
+      !stateName.trim() ||
+      !pincode.trim() ||
+      !phone.trim()
+    ) {
       Alert.alert("Missing details", "Fill in all address fields.");
       return;
     }
 
     setBusy(true);
     try {
-      await apiRequest("/addresses", {
-        method: "POST",
-        body: {
-          label: label.trim(),
-          street: street.trim(),
-          city: city.trim(),
-          state: stateName.trim(),
-          pincode: pincode.trim(),
-          phone: phone.trim(),
-          isDefault: addresses.length === 0,
-        },
-      });
-      setStreet("");
-      setPincode("");
-      setPhone("");
+      const payload = {
+        label: label.trim(),
+        street: street.trim(),
+        city: city.trim(),
+        state: stateName.trim(),
+        pincode: pincode.trim(),
+        phone: phone.trim(),
+      };
+
+      if (editingId) {
+        await apiRequest(`/addresses/${editingId}`, {
+          method: "PUT",
+          body: payload,
+        });
+      } else {
+        await apiRequest("/addresses", {
+          method: "POST",
+          body: {
+            ...payload,
+            isDefault: addresses.length === 0,
+          },
+        });
+      }
+
       setSheetOpen(false);
+      setEditingId(null);
       await loadAddresses();
     } catch (err) {
       Alert.alert("Address", err?.message || "Could not save address.");
@@ -89,6 +129,21 @@ export default function AddressesScreen() {
     } catch (err) {
       Alert.alert("Address", err?.message || "Could not update default address.");
     }
+  };
+
+  const confirmDelete = (addr) => {
+    Alert.alert(
+      "Delete address",
+      `Remove "${addr.label}" from your saved addresses?`,
+      [
+        { text: "Cancel", style: "cancel" },
+        {
+          text: "Delete",
+          style: "destructive",
+          onPress: () => void handleDelete(addr._id),
+        },
+      ],
+    );
   };
 
   const handleDelete = async (id) => {
@@ -107,9 +162,10 @@ export default function AddressesScreen() {
         showBack
         rightAction={
           <Pressable
-            onPress={() => setSheetOpen(true)}
+            onPress={openAddSheet}
             style={[styles.iconBtn, { backgroundColor: colors.accentSoft }]}
             hitSlop={8}
+            accessibilityLabel="Add address"
           >
             <Plus size={19} color={colors.accent} />
           </Pressable>
@@ -132,7 +188,7 @@ export default function AddressesScreen() {
               title="No saved addresses"
               description="Add a delivery address for faster checkout."
               actionLabel="Add address"
-              onAction={() => setSheetOpen(true)}
+              onAction={openAddSheet}
               colors={colors}
             />
           }
@@ -175,13 +231,24 @@ export default function AddressesScreen() {
                   ) : (
                     <View />
                   )}
-                  <Pressable
-                    onPress={() => void handleDelete(item._id)}
-                    style={[styles.trashBtn, { backgroundColor: colors.dangerSoft }]}
-                    hitSlop={6}
-                  >
-                    <Trash2 size={16} color={colors.danger} />
-                  </Pressable>
+                  <View style={styles.rightBtns}>
+                    <Pressable
+                      onPress={() => openEditSheet(item)}
+                      style={[styles.actionBtn, { backgroundColor: colors.surfaceElevated }]}
+                      hitSlop={6}
+                      accessibilityLabel="Edit address"
+                    >
+                      <Pencil size={15} color={colors.text} />
+                    </Pressable>
+                    <Pressable
+                      onPress={() => confirmDelete(item)}
+                      style={[styles.actionBtn, { backgroundColor: colors.dangerSoft }]}
+                      hitSlop={6}
+                      accessibilityLabel="Delete address"
+                    >
+                      <Trash2 size={15} color={colors.danger} />
+                    </Pressable>
+                  </View>
                 </View>
               </View>
             </FadeSlideIn>
@@ -191,19 +258,22 @@ export default function AddressesScreen() {
 
       <BottomSheet
         visible={sheetOpen}
-        onClose={() => setSheetOpen(false)}
-        title="Add Delivery Address"
+        onClose={() => {
+          setSheetOpen(false);
+          setEditingId(null);
+        }}
+        title={editingId ? "Edit Address" : "Add Delivery Address"}
         footer={
           <ScalePressable
             disabled={busy}
-            onPress={() => void handleAdd()}
+            onPress={() => void handleSave()}
             style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
           >
             {busy ? (
               <ActivityIndicator color={colors.accentText} />
             ) : (
               <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
-                Save Address
+                {editingId ? "Update Address" : "Save Address"}
               </Text>
             )}
           </ScalePressable>
@@ -214,8 +284,18 @@ export default function AddressesScreen() {
           { placeholder: "Street / Building", value: street, set: setStreet },
           { placeholder: "City", value: city, set: setCity },
           { placeholder: "State", value: stateName, set: setStateName },
-          { placeholder: "Pincode (e.g. 190001)", value: pincode, set: setPincode, keyboard: "number-pad" },
-          { placeholder: "Phone number", value: phone, set: setPhone, keyboard: "phone-pad" },
+          {
+            placeholder: "Pincode (e.g. 190001)",
+            value: pincode,
+            set: setPincode,
+            keyboard: "number-pad",
+          },
+          {
+            placeholder: "Phone number",
+            value: phone,
+            set: setPhone,
+            keyboard: "phone-pad",
+          },
         ].map((field) => (
           <TextInput
             key={field.placeholder}
@@ -226,7 +306,11 @@ export default function AddressesScreen() {
             placeholderTextColor={colors.muted}
             style={[
               styles.input,
-              { backgroundColor: colors.surfaceElevated, borderColor: colors.border, color: colors.text },
+              {
+                backgroundColor: colors.surfaceElevated,
+                borderColor: colors.border,
+                color: colors.text,
+              },
             ]}
           />
         ))}
@@ -261,9 +345,15 @@ const styles = StyleSheet.create({
   cardHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   label: { fontSize: 16, fontWeight: "700" },
   defaultTag: { fontSize: 12, fontWeight: "700" },
-  cardActions: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 8 },
+  cardActions: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 8,
+  },
   inlineBtn: { flexDirection: "row", alignItems: "center", gap: 6 },
-  trashBtn: {
+  rightBtns: { flexDirection: "row", alignItems: "center", gap: 8 },
+  actionBtn: {
     width: 34,
     height: 34,
     borderRadius: 11,

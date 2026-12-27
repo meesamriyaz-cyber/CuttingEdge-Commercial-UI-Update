@@ -19,6 +19,7 @@ import {
   Monitor,
   Moon,
   Package,
+  ShieldCheck,
   Sun,
   Trash2,
   User,
@@ -27,6 +28,7 @@ import { AppHeader } from "@/components/AppHeader";
 import { BottomSheet } from "@/components/BottomSheet";
 import { EmptyState } from "@/components/EmptyState";
 import { FadeSlideIn, ScalePressable } from "@/components/Motion";
+import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
 import { useUIStore } from "@/store/uiStore";
@@ -35,13 +37,55 @@ import { useAppTheme } from "@/theme/colors";
 export default function AccountScreen() {
   const { colors, themeMode } = useAppTheme();
   const router = useRouter();
-  const { user, logout, deleteAccount } = useAuthStore();
+  const { user, logout, deleteAccount, setSession } = useAuthStore();
   const resetLocalCart = useCartStore((s) => s.resetLocal);
   const setThemeMode = useUIStore((s) => s.setThemeMode);
 
   const [deleteSheetOpen, setDeleteSheetOpen] = useState(false);
   const [deletePassword, setDeletePassword] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const [verifySheetOpen, setVerifySheetOpen] = useState(false);
+  const [verifyCode, setVerifyCode] = useState("");
+  const [verifyBusy, setVerifyBusy] = useState(false);
+  const [resendBusy, setResendBusy] = useState(false);
+
+  const handleVerifyGovt = async () => {
+    const trimmed = verifyCode.trim();
+    if (!trimmed) {
+      Alert.alert("Code required", "Enter the 6-digit code sent to your official email.");
+      return;
+    }
+    setVerifyBusy(true);
+    try {
+      const data = await apiRequest("/auth/verify", {
+        method: "POST",
+        body: { code: trimmed },
+      });
+      if (data?.user) {
+        await setSession({ user: data.user });
+      }
+      setVerifyCode("");
+      setVerifySheetOpen(false);
+      Alert.alert("Verified", "Your government account is now verified.");
+    } catch (err) {
+      Alert.alert("Verification failed", err?.message || "Invalid or expired code.");
+    } finally {
+      setVerifyBusy(false);
+    }
+  };
+
+  const handleResendCode = async () => {
+    setResendBusy(true);
+    try {
+      const data = await apiRequest("/auth/verify/resend", { method: "POST" });
+      Alert.alert("Code sent", data?.message || "Verification code resent to your email.");
+    } catch (err) {
+      Alert.alert("Resend failed", err?.message || "Could not resend verification code.");
+    } finally {
+      setResendBusy(false);
+    }
+  };
 
   const handleDelete = async () => {
     if (!deletePassword) {
@@ -177,6 +221,31 @@ export default function AccountScreen() {
               </View>
             </View>
           </FadeSlideIn>
+
+          {user.clientType === "PUBLIC" && user.govtValidationStatus === "PENDING" ? (
+            <FadeSlideIn delay={40} offsetY={12}>
+              <Pressable
+                onPress={() => setVerifySheetOpen(true)}
+                style={[
+                  styles.verifyCard,
+                  { backgroundColor: colors.amberSoft, borderColor: colors.amber },
+                ]}
+              >
+                <View style={[styles.rowIconWrap, { backgroundColor: colors.surface }]}>
+                  <ShieldCheck size={18} color={colors.amber} />
+                </View>
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={{ color: colors.text, fontSize: 14.5, fontWeight: "700" }}>
+                    Verify official email
+                  </Text>
+                  <Text style={{ color: colors.textSecondary, fontSize: 12.5 }}>
+                    Enter your 6-digit code to unlock procurement enquiries.
+                  </Text>
+                </View>
+                <ChevronRight size={17} color={colors.amber} />
+              </Pressable>
+            </FadeSlideIn>
+          ) : null}
 
           <FadeSlideIn delay={70} offsetY={12}>
             <View
@@ -341,6 +410,62 @@ export default function AccountScreen() {
           ]}
         />
       </BottomSheet>
+
+      <BottomSheet
+        visible={verifySheetOpen}
+        onClose={() => setVerifySheetOpen(false)}
+        title="Verify Government Email"
+        subtitle={
+          user?.officialEmail
+            ? `Code sent to ${user.officialEmail}`
+            : "Enter the 6-digit code from your official email."
+        }
+        footer={
+          <ScalePressable
+            disabled={verifyBusy}
+            onPress={() => void handleVerifyGovt()}
+            style={[styles.dangerSubmitBtn, { backgroundColor: colors.accent }]}
+          >
+            {verifyBusy ? (
+              <ActivityIndicator color={colors.accentText} />
+            ) : (
+              <Text style={{ color: colors.accentText, fontSize: 15, fontWeight: "700" }}>
+                Verify Account
+              </Text>
+            )}
+          </ScalePressable>
+        }
+      >
+        <TextInput
+          value={verifyCode}
+          onChangeText={setVerifyCode}
+          keyboardType="number-pad"
+          maxLength={6}
+          placeholder="6-digit verification code"
+          placeholderTextColor={colors.muted}
+          style={[
+            styles.input,
+            {
+              backgroundColor: colors.surfaceElevated,
+              borderColor: colors.border,
+              color: colors.text,
+              letterSpacing: 4,
+              fontSize: 18,
+              fontWeight: "700",
+              textAlign: "center",
+            },
+          ]}
+        />
+        <Pressable
+          disabled={resendBusy}
+          onPress={() => void handleResendCode()}
+          style={{ alignItems: "center", paddingVertical: 8 }}
+        >
+          <Text style={{ color: colors.accent, fontSize: 13.5, fontWeight: "700" }}>
+            {resendBusy ? "Sending..." : "Resend verification code"}
+          </Text>
+        </Pressable>
+      </BottomSheet>
     </View>
   );
 }
@@ -441,6 +566,14 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     minHeight: 48,
+  },
+  verifyCard: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    padding: 14,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
   },
   input: {
     borderWidth: StyleSheet.hairlineWidth,
