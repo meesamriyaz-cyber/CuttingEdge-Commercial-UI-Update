@@ -17,17 +17,7 @@ import { formatINR } from "@shared/pricing";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
 
-interface WishlistEntry {
-  product: {
-    _id: string;
-    name: string;
-    price?: number;
-    category?: string;
-    images?: Array<string | { url?: string; secure_url?: string }>;
-  };
-}
-
-function getThumb(images?: Array<string | { url?: string; secure_url?: string }>): string | null {
+function getThumb(images) {
   const first = images?.[0];
   if (!first) return null;
   if (typeof first === "string") return first;
@@ -39,15 +29,15 @@ export default function WishlistScreen() {
   const colors = usePalette(scheme);
   const router = useRouter();
 
-  const [entries, setEntries] = useState<WishlistEntry[]>([]);
+  const [entries, setEntries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const loadWishlist = useCallback(async () => {
     try {
       const data = await apiRequest("/wishlist");
-      setEntries(Array.isArray(data?.wishlist) ? data.wishlist.filter((w: any) => w?.product) : []);
-    } catch (err: any) {
+      setEntries(Array.isArray(data?.wishlist) ? data.wishlist.filter((w) => w?.product) : []);
+    } catch (err) {
       Alert.alert("Wishlist", err?.message || "Could not load wishlist.");
     } finally {
       setLoading(false);
@@ -61,14 +51,14 @@ export default function WishlistScreen() {
     }, [loadWishlist]),
   );
 
-  const handleRemove = async (productId: string) => {
+  const handleRemove = async (productId) => {
     try {
       await apiRequest("/wishlist/remove", {
         method: "POST",
         body: { productId },
       });
       setEntries((prev) => prev.filter((item) => item.product?._id !== productId));
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Wishlist", err?.message || "Could not remove item.");
     }
   };

@@ -18,8 +18,6 @@ import { downloadAndSharePdf } from "@/lib/pdf";
 import { useAuthStore } from "@/store/authStore";
 import { usePalette } from "@/theme/colors";
 
-type TabKey = "serviceQuotes" | "serviceEnquiries" | "govtQuotes";
-
 export default function QuotesScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
@@ -27,19 +25,19 @@ export default function QuotesScreen() {
   const isGovtVerified =
     user?.clientType === "PUBLIC" && user?.govtValidationStatus === "VERIFIED";
 
-  const [activeTab, setActiveTab] = useState<TabKey>(
+  const [activeTab, setActiveTab] = useState(
     isGovtVerified ? "govtQuotes" : "serviceQuotes",
   );
-  const [serviceQuotes, setServiceQuotes] = useState<any[]>([]);
-  const [serviceEnquiries, setServiceEnquiries] = useState<any[]>([]);
-  const [govtQuotes, setGovtQuotes] = useState<any[]>([]);
+  const [serviceQuotes, setServiceQuotes] = useState([]);
+  const [serviceEnquiries, setServiceEnquiries] = useState([]);
+  const [govtQuotes, setGovtQuotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [busyId, setBusyId] = useState<string | null>(null);
+  const [busyId, setBusyId] = useState(null);
 
   const loadAll = useCallback(async () => {
     try {
-      const tasks: Promise<any>[] = [
+      const tasks = [
         apiRequest("/services/quote/my").catch(() => []),
         apiRequest("/services/enquiry/my").catch(() => []),
       ];
@@ -63,18 +61,18 @@ export default function QuotesScreen() {
     }, [loadAll]),
   );
 
-  const handleDownloadPdf = async (path: string, filename: string, id: string) => {
+  const handleDownloadPdf = async (path, filename, id) => {
     setBusyId(id);
     try {
       await downloadAndSharePdf(path, filename);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("PDF Download", err?.message || "Could not download PDF.");
     } finally {
       setBusyId(null);
     }
   };
 
-  const handleServiceDecision = async (id: string, decision: "APPROVED" | "REJECTED") => {
+  const handleServiceDecision = async (id, decision) => {
     setBusyId(id);
     try {
       await apiRequest(`/services/quote/${id}/decision`, {
@@ -82,14 +80,14 @@ export default function QuotesScreen() {
         body: { decision },
       });
       await loadAll();
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Quote", err?.message || "Could not update quote.");
     } finally {
       setBusyId(null);
     }
   };
 
-  const handleGovtDecision = async (enquiryId: string, decision: "ACCEPTED" | "REJECTED", id: string) => {
+  const handleGovtDecision = async (enquiryId, decision, id) => {
     setBusyId(id);
     try {
       await apiRequest(`/govt/quotes/by-enquiry/${enquiryId}/decision`, {
@@ -97,15 +95,15 @@ export default function QuotesScreen() {
         body: { decision },
       });
       await loadAll();
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Quote", err?.message || "Could not update quote.");
     } finally {
       setBusyId(null);
     }
   };
 
-  const tabs: Array<{ key: TabKey; label: string }> = [
-    ...(isGovtVerified ? [{ key: "govtQuotes" as TabKey, label: "Govt Quotes" }] : []),
+  const tabs = [
+    ...(isGovtVerified ? [{ key: "govtQuotes", label: "Govt Quotes" }] : []),
     { key: "serviceQuotes", label: "Service Quotes" },
     { key: "serviceEnquiries", label: "Enquiries" },
   ];

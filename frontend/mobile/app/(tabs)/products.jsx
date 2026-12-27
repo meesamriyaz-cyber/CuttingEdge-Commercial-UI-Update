@@ -15,26 +15,7 @@ import { Image } from "expo-image";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
 
-interface ProductItem {
-  _id: string;
-  name: string;
-  description?: string;
-  category?: string;
-  sku?: string;
-  images?: Array<string | { url?: string; secure_url?: string }>;
-}
-
-interface PaginatedProducts {
-  items: ProductItem[];
-  pagination: {
-    page: number;
-    limit: number;
-    total: number;
-    pages: number;
-  };
-}
-
-function getThumbUrl(item: ProductItem): string | null {
+function getThumbUrl(item) {
   const first = item.images?.[0];
   if (!first) return null;
   if (typeof first === "string") return first;
@@ -46,50 +27,46 @@ export default function ProductsScreen() {
   const colors = usePalette(scheme);
   const router = useRouter();
 
-  const [items, setItems] = useState<ProductItem[]>([]);
+  const [items, setItems] = useState([]);
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
 
-  const fetchProducts = useCallback(
-    async (targetPage: number, queryText: string, append: boolean) => {
-      try {
-        setError(null);
-        const params = new URLSearchParams({
-          page: String(targetPage),
-          limit: "20",
-        });
-        if (queryText.trim()) params.set("search", queryText.trim());
+  const fetchProducts = useCallback(async (targetPage, queryText, append) => {
+    try {
+      setError(null);
+      const params = new URLSearchParams({
+        page: String(targetPage),
+        limit: "20",
+      });
+      if (queryText.trim()) params.set("search", queryText.trim());
 
-        const data = await apiRequest(`/public/products?${params.toString()}`, {
-          skipAuth: true,
-        });
+      const payload = await apiRequest(`/public/products?${params.toString()}`, {
+        skipAuth: true,
+      });
 
-        const payload = data as PaginatedProducts | ProductItem[];
-        if (Array.isArray(payload)) {
-          setItems(append ? (prev) => [...prev, ...payload] : payload);
-          setTotalPages(1);
-        } else {
-          setItems((prev) =>
-            append ? [...prev, ...(payload.items || [])] : payload.items || [],
-          );
-          setTotalPages(payload.pagination?.pages || 1);
-        }
-        setPage(targetPage);
-      } catch (err: any) {
-        setError(err?.message || "Could not load products");
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-        setLoadingMore(false);
+      if (Array.isArray(payload)) {
+        setItems((prev) => (append ? [...prev, ...payload] : payload));
+        setTotalPages(1);
+      } else {
+        setItems((prev) =>
+          append ? [...prev, ...(payload?.items || [])] : payload?.items || [],
+        );
+        setTotalPages(payload?.pagination?.pages || 1);
       }
-    },
-    [],
-  );
+      setPage(targetPage);
+    } catch (err) {
+      setError(err?.message || "Could not load products");
+    } finally {
+      setLoading(false);
+      setRefreshing(false);
+      setLoadingMore(false);
+    }
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {

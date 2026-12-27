@@ -36,7 +36,7 @@ export default function RegisterScreen() {
     try {
       await registerPrivate(name, email, password);
       router.back();
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Registration failed", err?.message || "Please try again");
     } finally {
       setBusy(false);

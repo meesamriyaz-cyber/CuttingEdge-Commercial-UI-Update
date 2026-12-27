@@ -15,23 +15,14 @@ import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import { usePalette } from "@/theme/colors";
 
-interface ServiceDetail {
-  _id: string;
-  name: string;
-  slug: string;
-  description?: string;
-  category?: string;
-  rateLabel?: string;
-}
-
 export default function ServiceDetailScreen() {
-  const { slug } = useLocalSearchParams<{ slug: string }>();
+  const { slug } = useLocalSearchParams();
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
 
-  const [service, setService] = useState<ServiceDetail | null>(null);
+  const [service, setService] = useState(null);
   const [loading, setLoading] = useState(true);
   const [requirementDetails, setRequirementDetails] = useState("");
   const [busy, setBusy] = useState(false);
@@ -39,9 +30,9 @@ export default function ServiceDetailScreen() {
   const loadService = useCallback(async () => {
     if (!slug) return;
     try {
-      const data = (await apiRequest(`/services/${slug}`, { skipAuth: true })) as ServiceDetail;
+      const data = await apiRequest(`/services/${slug}`, { skipAuth: true });
       setService(data);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Service", err?.message || "Could not load service.");
     } finally {
       setLoading(false);
@@ -77,7 +68,7 @@ export default function ServiceDetailScreen() {
         { text: "OK", style: "cancel" },
         { text: "View Quotes", onPress: () => router.push("/quotes") },
       ]);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Enquiry failed", err?.message || "Could not submit enquiry.");
     } finally {
       setBusy(false);

@@ -13,6 +13,7 @@ frontend/web/public/assets/images copy
 frontend/web/.env.development
 frontend/web/.env.production
 frontend/web/.gitignore
+frontend/mobile/.env
 
 # Build outputs
 dist/

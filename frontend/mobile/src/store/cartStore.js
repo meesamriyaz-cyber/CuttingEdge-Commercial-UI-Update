@@ -3,31 +3,7 @@ import { calculateCartPricing } from "@shared/pricing";
 import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 
-export interface CartProduct {
-  _id: string;
-  name: string;
-  price: number;
-  sku?: string;
-  stock?: number;
-  images?: Array<string | { url?: string; secure_url?: string }>;
-}
-
-export interface CartItem {
-  product: CartProduct;
-  quantity: number;
-}
-
-export interface CartPricing {
-  baseAmount: number;
-  discountAmount: number;
-  taxableAmount: number;
-  cgst: number;
-  sgst: number;
-  totalTax: number;
-  grandTotal: number;
-}
-
-const EMPTY_PRICING: CartPricing = {
+const EMPTY_PRICING = {
   baseAmount: 0,
   discountAmount: 0,
   taxableAmount: 0,
@@ -37,29 +13,14 @@ const EMPTY_PRICING: CartPricing = {
   grandTotal: 0,
 };
 
-interface CartState {
-  items: CartItem[];
-  pricing: CartPricing;
-  loading: boolean;
-  error: string | null;
-
-  getItemCount: () => number;
-  resetLocal: () => void;
-  fetchCart: () => Promise<void>;
-  addToCart: (productId: string, quantityDelta?: number) => Promise<void>;
-  updateQuantity: (productId: string, quantity: number) => Promise<void>;
-  removeItem: (productId: string) => Promise<void>;
-  clearCart: () => Promise<void>;
-}
-
-function applyCart(items: CartItem[] = []) {
+function applyCart(items = []) {
   return {
     items,
-    pricing: calculateCartPricing(items) as CartPricing,
+    pricing: calculateCartPricing(items),
   };
 }
 
-export const useCartStore = create<CartState>((set, get) => ({
+export const useCartStore = create((set, get) => ({
   items: [],
   pricing: EMPTY_PRICING,
   loading: false,
@@ -82,7 +43,7 @@ export const useCartStore = create<CartState>((set, get) => ({
       const data = await apiRequest("/cart");
       const nextItems = Array.isArray(data?.cart?.items) ? data.cart.items : [];
       set(applyCart(nextItems));
-    } catch (err: any) {
+    } catch (err) {
       set({ error: err?.message || "Failed to load cart" });
     } finally {
       set({ loading: false });

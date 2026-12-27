@@ -17,24 +17,6 @@ import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
 import { usePalette } from "@/theme/colors";
 
-interface Address {
-  _id: string;
-  label: string;
-  street: string;
-  city: string;
-  state: string;
-  pincode: string;
-  phone: string;
-  isDefault: boolean;
-}
-
-interface DeliveryQuote {
-  serviceable: boolean;
-  distanceKm?: number;
-  deliveryCharge?: number;
-  message?: string;
-}
-
 export default function CheckoutScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
@@ -42,9 +24,9 @@ export default function CheckoutScreen() {
   const user = useAuthStore((s) => s.user);
   const { items, pricing, fetchCart, resetLocal } = useCartStore();
 
-  const [addresses, setAddresses] = useState<Address[]>([]);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [delivery, setDelivery] = useState<DeliveryQuote | null>(null);
+  const [addresses, setAddresses] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [delivery, setDelivery] = useState(null);
   const [loading, setLoading] = useState(true);
   const [checkingDelivery, setCheckingDelivery] = useState(false);
   const [paying, setPaying] = useState(false);
@@ -55,11 +37,11 @@ export default function CheckoutScreen() {
   const loadData = useCallback(async () => {
     try {
       const [addrData] = await Promise.all([apiRequest("/addresses"), fetchCart()]);
-      const list: Address[] = Array.isArray(addrData?.addresses) ? addrData.addresses : [];
+      const list = Array.isArray(addrData?.addresses) ? addrData.addresses : [];
       setAddresses(list);
       const preferred = list.find((a) => a.isDefault) || list[0];
       setSelectedId((prev) => prev || preferred?._id || null);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Checkout", err?.message || "Could not load checkout details.");
     } finally {
       setLoading(false);
@@ -85,7 +67,7 @@ export default function CheckoutScreen() {
       skipAuth: true,
     })
       .then((res) => {
-        if (!cancelled) setDelivery(res as DeliveryQuote);
+        if (!cancelled) setDelivery(res);
       })
       .catch(() => {
         if (!cancelled) setDelivery(null);
@@ -120,7 +102,7 @@ export default function CheckoutScreen() {
       });
       resetLocal();
       router.replace(`/orders/${result.orderId}`);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Payment", err?.message || "Could not complete payment.");
     } finally {
       setPaying(false);
@@ -147,7 +129,7 @@ export default function CheckoutScreen() {
       });
       resetLocal();
       router.replace(`/orders/${data.orderId}`);
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Order failed", err?.message || "Could not place order.");
     } finally {
       setPaying(false);

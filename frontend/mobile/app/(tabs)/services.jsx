@@ -13,31 +13,22 @@ import { useRouter } from "expo-router";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
 
-interface ServiceItem {
-  _id: string;
-  name: string;
-  slug: string;
-  description?: string;
-  category?: string;
-  rateLabel?: string;
-}
-
 export default function ServicesScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
   const router = useRouter();
 
-  const [services, setServices] = useState<ServiceItem[]>([]);
+  const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(null);
 
   const loadServices = useCallback(async () => {
     try {
       setError(null);
       const data = await apiRequest("/services", { skipAuth: true });
       setServices(Array.isArray(data) ? data : []);
-    } catch (err: any) {
+    } catch (err) {
       setError(err?.message || "Could not load services");
     } finally {
       setLoading(false);

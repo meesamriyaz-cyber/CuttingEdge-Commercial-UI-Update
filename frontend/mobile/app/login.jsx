@@ -35,7 +35,7 @@ export default function LoginScreen() {
     try {
       await login(email, password);
       router.back();
-    } catch (err: any) {
+    } catch (err) {
       Alert.alert("Sign in failed", err?.message || "Invalid credentials");
     } finally {
       setBusy(false);

@@ -7,38 +7,7 @@ import {
 } from "@/lib/secureSession";
 import { API_URL } from "@/config/env";
 
-export interface AuthUser {
-  _id: string;
-  name: string;
-  email: string;
-  clientType?: "PRIVATE" | "PUBLIC";
-  govtValidationStatus?: "PENDING" | "VERIFIED" | "REJECTED";
-  roles?: string[];
-  departmentName?: string;
-  officialEmail?: string;
-}
-
-interface AuthState {
-  user: AuthUser | null;
-  accessToken: string | null;
-  refreshToken: string | null;
-  isHydrated: boolean;
-  sessionExpired: boolean;
-
-  hydrate: () => Promise<void>;
-  setSession: (payload: {
-    user?: AuthUser | null;
-    accessToken?: string | null;
-    refreshToken?: string | null;
-  }) => Promise<void>;
-  expireSession: () => Promise<void>;
-  login: (email: string, password: string) => Promise<AuthUser>;
-  registerPrivate: (name: string, email: string, password: string) => Promise<AuthUser>;
-  logout: () => Promise<void>;
-  deleteAccount: (password: string) => Promise<void>;
-}
-
-export const useAuthStore = create<AuthState>((set, get) => ({
+export const useAuthStore = create((set, get) => ({
   user: null,
   accessToken: null,
   refreshToken: null,
@@ -53,9 +22,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         return;
       }
 
-      if (stored.accessToken && !isTokenExpired(stored.accessToken, 30_000)) {
+      if (stored.accessToken && !isTokenExpired(stored.accessToken, 30000)) {
         set({
-          user: stored.user as AuthUser | null,
+          user: stored.user,
           accessToken: stored.accessToken,
           refreshToken: stored.refreshToken,
           isHydrated: true,
@@ -157,7 +126,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       refreshToken: data.refreshToken,
     });
 
-    return data.user as AuthUser;
+    return data.user;
   },
 
   registerPrivate: async (name, email, password) => {
@@ -181,7 +150,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       refreshToken: data.refreshToken,
     });
 
-    return data.user as AuthUser;
+    return data.user;
   },
 
   logout: async () => {
