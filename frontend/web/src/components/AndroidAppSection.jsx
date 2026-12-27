@@ -14,7 +14,7 @@ import { API_URL } from "../config/apiBase";
 
 const ENV_APK_URL = (import.meta.env.VITE_ANDROID_APK_URL || "").trim();
 const DEFAULT_ANDROID_APP_URL =
-  "https://expo.dev/accounts/meesamriyaz/projects/cutting-edge-mobile/builds/3ddf480c-508d-420c-9082-8dbe6cab7b10";
+  "https://expo.dev/accounts/meesamriyaz/projects/cutting-edge-mobile/builds/6313e249-3459-4aaa-92a1-d5a9e29c75d7";
 
 function formatBytes(bytes) {
   if (!bytes || typeof bytes !== "number") return null;
