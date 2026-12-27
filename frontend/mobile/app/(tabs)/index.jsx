@@ -74,8 +74,15 @@ export default function HomeScreen() {
         </Pressable>
 
         <View style={styles.brandCenter}>
-          <BrandLogo size={28} color={colors.accent} bg={colors.accentSoft} />
-          <Text style={[styles.brandName, { color: colors.text }]}>Cutting Edge</Text>
+          <BrandLogo size={26} color={colors.accent} bg={colors.accentSoft} />
+          <Text
+            style={[styles.brandName, { color: colors.text }]}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+            minimumFontScale={0.78}
+          >
+            Cutting Edge Enterprises
+          </Text>
         </View>
 
         <Pressable
@@ -244,14 +251,18 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   brandCenter: {
+    flex: 1,
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
     gap: 8,
+    paddingHorizontal: 8,
   },
   brandName: {
-    fontSize: 17,
+    fontSize: 15,
     fontWeight: "700",
     letterSpacing: -0.3,
+    flexShrink: 1,
   },
   dotBadge: {
     position: "absolute",

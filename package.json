@@ -15,6 +15,7 @@
     "lint": "npm run lint --workspace=frontend/web"
   },
   "dependencies": {
+    "qrcode.react": "^4.2.0",
     "three": "^0.188.0"
   }
 }

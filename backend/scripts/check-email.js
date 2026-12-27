@@ -14,9 +14,9 @@ console.log("Sending diagnostic email to:", recipient);
 try {
   const result = await sendMail({
     to: recipient,
-    subject: "Cutting Edge email delivery test",
-    text: "This is a diagnostic email from the Cutting Edge backend.",
-    html: "<p>This is a diagnostic email from the Cutting Edge backend.</p>",
+    subject: "Cutting Edge Enterprises email delivery test",
+    text: "This is a diagnostic email from the Cutting Edge Enterprises backend.",
+    html: "<p>This is a diagnostic email from the Cutting Edge Enterprises backend.</p>",
   });
 
   console.log("Email sent:", {

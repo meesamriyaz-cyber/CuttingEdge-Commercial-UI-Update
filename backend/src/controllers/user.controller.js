@@ -174,7 +174,7 @@ export const requestPasswordReset = async (req, res) => {
         text: `You requested a password reset. Click the following link to reset your password: ${resetUrl}\n\nIf you did not request this, please ignore this email.`,
         html: `
           <p>Dear ${user.name},</p>
-          <p>You requested a password reset for your Cutting Edge account.</p>
+          <p>You requested a password reset for your Cutting Edge Enterprises account.</p>
           <p>Click the button below to reset your password:</p>
           <p><a href="${resetUrl}" style="display:inline-block;padding:10px 20px;background:#0f4c61;color:#ffffff;text-decoration:none;border-radius:6px;font-weight:600;">Reset Password</a></p>
           <p>Or copy this link: ${resetUrl}</p>

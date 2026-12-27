@@ -271,8 +271,13 @@ export function AppDrawer() {
         <View style={[styles.brandRow, { borderBottomColor: colors.border }]}>
           <BrandLogo size={36} color={colors.accent} bg={colors.accentSoft} />
           <View style={{ flex: 1 }}>
-            <Text style={[styles.brandTitle, { color: colors.text }]} numberOfLines={1}>
-              Cutting Edge
+            <Text
+              style={[styles.brandTitle, { color: colors.text }]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
+              Cutting Edge Enterprises
             </Text>
             <Text style={[styles.brandSub, { color: colors.muted }]} numberOfLines={1}>
               Srinagar · Enterprise Commerce
@@ -441,7 +446,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
   },
   brandTitle: {
-    fontSize: 17,
+    fontSize: 14.5,
     fontWeight: "700",
     letterSpacing: -0.3,
   },
