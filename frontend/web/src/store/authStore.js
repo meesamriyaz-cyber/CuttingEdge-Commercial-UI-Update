@@ -1,37 +1,14 @@
 import { create } from "zustand";
+import { getTokenExpiryMs, isTokenExpired } from "@shared/jwt";
 import { API_URL } from "../config/apiBase";
 
 let expiryTimer = null;
 
 const clearExpiryTimer = () => {
   if (expiryTimer) {
-    window.clearTimeout(expiryTimer);
+    globalThis.clearTimeout(expiryTimer);
     expiryTimer = null;
   }
-};
-
-const getTokenExpiryMs = (token) => {
-  if (!token) return null;
-
-  try {
-    const [, payload] = token.split(".");
-    if (!payload) return null;
-
-    const normalizedPayload = payload.replace(/-/g, "+").replace(/_/g, "/");
-    const paddedPayload = normalizedPayload.padEnd(
-      normalizedPayload.length + ((4 - (normalizedPayload.length % 4)) % 4),
-      "=",
-    );
-    const decoded = JSON.parse(window.atob(paddedPayload));
-    return typeof decoded.exp === "number" ? decoded.exp * 1000 : null;
-  } catch {
-    return null;
-  }
-};
-
-const isTokenExpired = (token) => {
-  const expiresAt = getTokenExpiryMs(token);
-  return Boolean(expiresAt && expiresAt <= Date.now());
 };
 
 const scheduleTokenExpiry = (token, expireSession) => {
@@ -46,7 +23,7 @@ const scheduleTokenExpiry = (token, expireSession) => {
     return;
   }
 
-  expiryTimer = window.setTimeout(expireSession, msUntilExpiry);
+  expiryTimer = globalThis.setTimeout(expireSession, msUntilExpiry);
 };
 
 const emptySession = (sessionExpired = false) => ({

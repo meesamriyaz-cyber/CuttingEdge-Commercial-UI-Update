@@ -1,90 +1,61 @@
+import { createApiClient } from "@shared/apiClient";
+import { AUTH_PUBLIC_PATHS } from "@shared/constants";
 import { useAuthStore } from "../store/authStore";
 import { API_URL } from "../config/apiBase";
 
 export { API_URL };
 
-export async function apiRequest(path, options = {}) {
-  const url = `${API_URL}${path}`;
-
-  // Get token from auth store first (reactive state)
-  let accessToken = null;
+const readStoredSession = () => {
   try {
-    const authState = useAuthStore.getState();
-    accessToken = authState?.accessToken;
-  } catch (e) {
-    // Could not get token from auth store
-  }
-
-  // Fallback to localStorage if auth store doesn't have it yet
-  if (!accessToken) {
-    try {
-      const session = JSON.parse(localStorage.getItem("session") || "null");
-      accessToken = session?.accessToken;
-    } catch {
-      accessToken = null;
-    }
-  }
-
-  // Debug logging for refresh issues
-  if (!accessToken) {
-    // No access token found - will proceed without auth
-  }
-
-  // Destructure options
-  const { headers = {}, method = "GET", body = null } = options;
-
-  const defaultHeaders = {
-    "Content-Type": "application/json",
-    ...headers,
-  };
-
-  if (accessToken) {
-    defaultHeaders["Authorization"] = `Bearer ${accessToken}`;
-  }
-
-  const res = await fetch(url, {
-    method,
-    headers: defaultHeaders,
-    body: body ? body : undefined,
-    credentials: "include", // Important: send cookies with cross-origin requests
-  });
-
-  let payload;
-  try {
-    payload = await res.json();
+    return JSON.parse(localStorage.getItem("session") || "null");
   } catch {
-    payload = null;
+    return null;
   }
+};
 
-  if (!res.ok) {
-    // Handle 401 - Unauthorized (expired or invalid token)
-    if (res.status === 401) {
-      const publicPaths = ["/login", "/register", "/forgot-password", "/reset-password"];
-      const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
-
-      // Only redirect if user is not already on a public auth page
-      if (!publicPaths.some((path) => currentPath === path || currentPath.startsWith(path))) {
-        try {
-          useAuthStore.getState().expireSession();
-        } catch (e) {
-          localStorage.removeItem("session");
-        }
-
-        if (typeof window !== "undefined") {
-          window.location.href = "/login?expired=true";
-        }
+const webClient = createApiClient({
+  getBaseUrl: () => API_URL,
+  useCredentials: true,
+  getAccessToken: () => {
+    try {
+      const storeToken = useAuthStore.getState()?.accessToken;
+      if (storeToken) return storeToken;
+    } catch {
+      // Fallback to stored session
+    }
+    return readStoredSession()?.accessToken || null;
+  },
+  getRefreshToken: () => {
+    try {
+      const storeRefresh = useAuthStore.getState()?.refreshToken;
+      if (storeRefresh) return storeRefresh;
+    } catch {
+      // Fallback to stored session
+    }
+    return readStoredSession()?.refreshToken || null;
+  },
+  onTokensRefreshed: ({ accessToken, user }) => {
+    useAuthStore.getState().setSession({ accessToken, user });
+  },
+  onSessionExpired: () => {
+    const currentPath =
+      typeof window !== "undefined" ? window.location.pathname : "";
+    const isAuthPage = AUTH_PUBLIC_PATHS.some(
+      (p) => currentPath === p || currentPath.startsWith(p),
+    );
+    if (!isAuthPage) {
+      try {
+        useAuthStore.getState().expireSession();
+      } catch {
+        localStorage.removeItem("session");
+      }
+      if (typeof window !== "undefined") {
+        window.location.href = "/login?expired=true";
       }
     }
+  },
+});
 
-    const message =
-      (payload && (payload.message || payload.error)) ||
-      res.statusText ||
-      "Request failed";
-    const error = new Error(message);
-    error.status = res.status;
-    error.payload = payload;
-    throw error;
-  }
-
-  return payload;
+export async function apiRequest(path, options = {}) {
+  return webClient.request(path, options);
 }

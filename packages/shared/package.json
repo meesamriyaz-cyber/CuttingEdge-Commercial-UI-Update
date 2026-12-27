@@ -1,0 +1,14 @@
+{
+  "name": "@cuttingedge/shared",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./constants": "./src/constants.js",
+    "./pricing": "./src/pricing.js",
+    "./jwt": "./src/jwt.js",
+    "./apiClient": "./src/apiClient.js"
+  }
+}

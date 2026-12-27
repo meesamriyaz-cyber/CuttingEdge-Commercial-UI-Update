@@ -96,7 +96,11 @@ export default function App() {
 
         {/* Hide footer on invoice page */}
         {!isInvoicePage && (
-          <footer className="mt-20 bg-white text-slate-600 transition-colors duration-300 dark:bg-gradient-to-b dark:from-[#0c1d2c] dark:to-[#08141f] dark:text-slate-300">
+          <footer
+            className={`${
+              location.pathname === "/" ? "mt-0" : "mt-12"
+            } bg-white text-slate-600 transition-colors duration-300 dark:bg-gradient-to-b dark:from-[#0c1d2c] dark:to-[#08141f] dark:text-slate-300`}
+          >
             <div aria-hidden="true" className="khatamband-divider opacity-90" />
             <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
               <div className="grid gap-10 md:grid-cols-12">

@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Cutting Edge",
+    "slug": "cutting-edge-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "cuttingedge",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "in.cuttingedgeenterprises.commerce",
+      "associatedDomains": [
+        "applinks:commerce.cuttingedge-enterprises.in"
+      ]
+    },
+    "android": {
+      "package": "in.cuttingedgeenterprises.commerce",
+      "edgeToEdgeEnabled": true,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "commerce.cuttingedge-enterprises.in",
+              "pathPrefix": "/reset-password"
+            }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

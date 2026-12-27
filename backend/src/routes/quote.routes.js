@@ -15,6 +15,7 @@ import {
   requireGovtClient,
   requireGovtVerified,
   requireAdmin,
+  requireAdminOrGovtVerified,
 } from "../middleware/auth.middleware.js";
 
 import { generateQuotePDF } from "../controllers/quote.pdf.controller.js";
@@ -22,7 +23,7 @@ import { generateQuotePDF } from "../controllers/quote.pdf.controller.js";
 const router = Router();
 
 /* =========================================================
-   GOVT USER ROUTES
+   GOVT USER & SHARED ROUTES
    ========================================================= */
 
 // Govt user: list my quotes (optional dashboard)
@@ -34,13 +35,16 @@ router.get(
   getMyQuotes,
 );
 
-// Govt user: view quote by enquiry (PRIMARY FLOW)
+// Admin or verified Govt user: view quote by enquiry ID
+// (Previously duplicated, causing Express to block admin requests with 403)
 router.get(
   "/by-enquiry/:enquiryId",
   requireAuth,
-  requireGovtClient,
-  requireGovtVerified,
-  getQuoteByEnquiry,
+  requireAdminOrGovtVerified,
+  (req, res, next) =>
+    req.user.roles?.includes("admin")
+      ? getQuoteByEnquiryAdmin(req, res, next)
+      : getQuoteByEnquiry(req, res, next),
 );
 
 // Govt user: accept / reject quote (FINAL DECISION)
@@ -70,13 +74,6 @@ router.get("/", requireAuth, requireAdmin, getAllQuotes);
 // Authenticated owner or admin: view single quote (READ-ONLY)
 router.get("/:id", requireAuth, getQuoteById);
 
-// Admin: view quote by enquiry ID
-router.get(
-  "/by-enquiry/:enquiryId",
-  requireAuth,
-  requireAdmin,
-  getQuoteByEnquiryAdmin,
-);
 router.get("/:id/pdf", requireAuth, generateQuotePDF);
 
 export default router;

@@ -1,13 +1,7 @@
 import { create } from "zustand";
+import { calculateCartPricing } from "@shared/pricing";
 import { API_URL } from "../api/client";
 import { useAuthStore } from "./authStore";
-
-const GST_RATE = 0.18;
-const CGST_RATE = 0.09;
-const SGST_RATE = 0.09;
-
-const TAX_MODE = "INCLUSIVE"; // or "INCLUSIVE"
-const COUPON_APPLY_ON = "BEFORE_TAX"; // or "AFTER_TAX"
 
 // Helper to get token reliably (from store or localStorage fallback)
 const getToken = () => {
@@ -46,59 +40,7 @@ export const useCartStore = create((set, get) => ({
   // ---------- Recalculate Pricing ----------
   recalculateTotals: () => {
     const { cart, coupon } = get();
-
-    if (!cart?.items?.length) {
-      set({
-        pricing: {
-          baseAmount: 0,
-          discountAmount: 0,
-          taxableAmount: 0,
-          cgst: 0,
-          sgst: 0,
-          totalTax: 0,
-          grandTotal: 0,
-        },
-      });
-      return;
-    }
-
-    const GST_RATE = 0.18;
-
-    // 1️⃣ Total amount INCLUDING GST (what user actually pays)
-    const inclusiveTotal = cart.items.reduce(
-      (sum, item) => sum + item.quantity * (item.product?.price || 0),
-      0,
-    );
-
-    // 2️⃣ Reverse GST
-    const taxableAmount = inclusiveTotal / (1 + GST_RATE);
-    const totalTax = inclusiveTotal - taxableAmount;
-    const cgst = totalTax / 2;
-    const sgst = totalTax / 2;
-
-    // 3️⃣ Coupons (apply ONLY on taxable amount)
-    let discountAmount = 0;
-    let discountedTaxable = taxableAmount;
-
-    if (coupon?.discountPercent) {
-      discountAmount = (taxableAmount * coupon.discountPercent) / 100;
-      discountedTaxable = taxableAmount - discountAmount;
-    }
-
-    const discountedTax = discountedTaxable * GST_RATE;
-    const grandTotal = discountedTaxable + discountedTax;
-
-    set({
-      pricing: {
-        baseAmount: taxableAmount,
-        discountAmount,
-        taxableAmount: discountedTaxable,
-        cgst: discountedTax / 2,
-        sgst: discountedTax / 2,
-        totalTax: discountedTax,
-        grandTotal,
-      },
-    });
+    set({ pricing: calculateCartPricing(cart?.items || [], coupon) });
   },
 
   // ---------- Fetch Cart ----------

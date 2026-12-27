@@ -23,6 +23,7 @@ import wishlistRoutes from "./routes/wishlist.routes.js";
 import deliveryRoutes from "./routes/delivery.routes.js";
 import userRoutes from "./routes/user.routes.js";
 import passwordResetRoutes from "./routes/passwordReset.routes.js";
+import { createRateLimiter, securityHeaders } from "./middleware/rateLimit.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,6 +31,9 @@ const distPath = path.resolve(__dirname, "../../frontend/web/dist");
 const indexHtmlPath = path.join(distPath, "index.html");
 
 const app = express();
+app.set("trust proxy", 1);
+app.disable("x-powered-by");
+app.use(securityHeaders);
 
 const envOrigins = [
   process.env.FRONTEND_URL,
@@ -84,7 +88,16 @@ app.use(
   }),
 );
 
-app.use(express.json({ limit: "10mb" }));
+app.use(
+  express.json({
+    limit: "10mb",
+    verify: (req, _res, buf) => {
+      if (req.originalUrl?.includes("/payments/razorpay/webhook")) {
+        req.rawBody = buf;
+      }
+    },
+  }),
+);
 app.use(cookieParser());
 
 const designAssetsPath = path.resolve(__dirname, "../../src/assets/images");
@@ -514,11 +527,33 @@ app.get("/api/health", (req, res) => {
   });
 });
 
+const authLimiter = createRateLimiter({
+  name: "auth",
+  windowMs: 15 * 60 * 1000,
+  max: 40,
+  message: "Too many authentication attempts. Please try again shortly.",
+});
+
+const passwordResetLimiter = createRateLimiter({
+  name: "passwordReset",
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  message: "Too many password reset requests. Please try again later.",
+});
+
+const paymentLimiter = createRateLimiter({
+  name: "payments",
+  windowMs: 15 * 60 * 1000,
+  max: 60,
+  message: "Too many payment requests. Please wait a moment and try again.",
+});
+
 // Public Products
 app.use("/public", publicProductRoutes);
 
 // Auth
-app.use("/auth", authRoutes);
+app.use("/auth/password", passwordResetLimiter, passwordResetRoutes);
+app.use("/auth", authLimiter, authRoutes);
 
 // Govt
 app.use("/govt/enquiries", enquiryRoutes);
@@ -539,10 +574,9 @@ app.use("/wishlist", wishlistRoutes);
 
 app.use("/services", serviceRoutes);
 app.use("/api/services", serviceRoutes);
-app.use("/payments", paymentRoutes);
+app.use("/payments", paymentLimiter, paymentRoutes);
 app.use("/delivery", deliveryRoutes);
 app.use("/admin/users", userRoutes);
-app.use("/auth/password", passwordResetRoutes);
 
 // Health check endpoint (non-HTML requests to "/")
 app.get("/", (req, res) => {

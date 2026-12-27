@@ -25,6 +25,13 @@ export const requireAuth = async (req, res, next) => {
 
     if (!req.user) return res.status(401).json({ message: "User not found" });
 
+    if (req.user.isActive === false || req.user.deletedAt) {
+      return res.status(403).json({
+        message: "Account is deactivated",
+        code: "ACCOUNT_DEACTIVATED",
+      });
+    }
+
     next();
   } catch (err) {
     console.error("Auth middleware error:", err.message);
@@ -63,4 +70,21 @@ export const requireAdmin = (req, res, next) => {
   }
 
   next();
+};
+
+export const requireAdminOrGovtVerified = (req, res, next) => {
+  if (req.user.roles?.includes("admin")) {
+    return next();
+  }
+
+  if (
+    req.user.clientType === "PUBLIC" &&
+    req.user.govtValidationStatus === "VERIFIED"
+  ) {
+    return next();
+  }
+
+  return res
+    .status(403)
+    .json({ message: "Admin or verified government client access only" });
 };

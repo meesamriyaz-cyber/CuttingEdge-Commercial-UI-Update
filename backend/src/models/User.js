@@ -85,6 +85,25 @@ const userSchema = new mongoose.Schema(
 
     passwordResetToken: String,
     passwordResetExpires: Date,
+
+    // Expo push notification tokens (multi-device)
+    pushTokens: [
+      {
+        token: { type: String, required: true, trim: true },
+        platform: {
+          type: String,
+          enum: ["ios", "android", "web", "unknown"],
+          default: "unknown",
+        },
+        updatedAt: { type: Date, default: Date.now },
+      },
+    ],
+
+    // Set when a user requests self-service account deletion (PII anonymized, orders preserved for GST/audit)
+    deletedAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true },
 );

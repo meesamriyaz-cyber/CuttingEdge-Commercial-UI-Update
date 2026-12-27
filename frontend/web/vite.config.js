@@ -1,10 +1,20 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import tailwindcss from "@tailwindcss/vite";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const sharedDir = path.resolve(__dirname, "../../packages/shared/src");
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      "@shared": sharedDir,
+    },
+  },
   build: {
     assetsDir: "assets",
   },
@@ -12,6 +22,9 @@ export default defineConfig({
     host: "0.0.0.0",
     port: 3000,
     allowedHosts: true,
+    fs: {
+      allow: ["..", sharedDir],
+    },
     // Handle SPA routing - serve index.html for all non-API routes
     historyApiFallback: true,
     proxy: {

@@ -1,5 +1,6 @@
 import User from "../models/User.js";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 import {
   generateAccessToken,
   generateRefreshToken,
@@ -128,8 +129,23 @@ const getSafeUser = (user) => {
   delete safeUser.password;
   delete safeUser.verificationCode;
   delete safeUser.verificationCodeExpires;
+  delete safeUser.passwordResetToken;
+  delete safeUser.passwordResetExpires;
   return safeUser;
 };
+
+const getAuthCookieOptions = (maxAge) => {
+  const isProduction = process.env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    ...(isProduction ? { partitioned: true } : {}),
+    ...(typeof maxAge === "number" ? { maxAge } : {}),
+  };
+};
+
+const EXPO_PUSH_TOKEN_REGEX = /^(Expo|Exponent)PushToken\[[^\]]+\]$/;
 
 const sendGovtVerificationEmail = async (user) => {
   if (!user.officialEmail) {
@@ -188,10 +204,10 @@ const sendGovtVerificationEmail = async (user) => {
 export const registerPrivateClient = async (req, res) => {
   try {
     const { password } = req.body;
-    const name = req.body.name?.trim();
+    const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
     const email = normalizeEmail(req.body.email);
 
-    if (!name || !email || !password) {
+    if (!name || !email || typeof password !== "string" || !password) {
       return res
         .status(400)
         .json({ message: "Name, email, and password are required" });
@@ -241,12 +257,22 @@ export const registerPrivateClient = async (req, res) => {
 export const registerGovtClient = async (req, res) => {
   try {
     const { password } = req.body;
-    const name = req.body.name?.trim();
-    const departmentName = req.body.departmentName?.trim();
+    const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+    const departmentName =
+      typeof req.body.departmentName === "string"
+        ? req.body.departmentName.trim()
+        : "";
     const email = normalizeEmail(req.body.email);
     const officialEmail = normalizeEmail(req.body.officialEmail);
 
-    if (!name || !email || !officialEmail || !password || !departmentName) {
+    if (
+      !name ||
+      !email ||
+      !officialEmail ||
+      typeof password !== "string" ||
+      !password ||
+      !departmentName
+    ) {
       return res.status(400).json({
         message:
           "Name, email, password, department, and official email are required",
@@ -451,7 +477,12 @@ export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    if (!email || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return res
         .status(400)
         .json({ message: "Email and password are required" });
@@ -513,23 +544,9 @@ export const login = async (req, res) => {
       }
     }
 
-    // Set HTTP-only cookie for access token (secure, works on refresh)
-    // Note: sameSite: 'none' needed for cross-origin in development
-    const isProduction = process.env.NODE_ENV === "production";
-    res.cookie("accessToken", accessToken, {
-      httpOnly: true,
-      secure: isProduction, // false in dev (localhost)
-      sameSite: isProduction ? "none" : "lax", // lax for dev cross-port
-      maxAge: 24 * 60 * 60 * 1000, // 24 hours
-    });
-
-    // Also set refresh token cookie
-    res.cookie("refreshToken", refreshToken, {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: isProduction ? "none" : "lax",
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
-    });
+    // Set HTTP-only cookies for web compatibility alongside Bearer JSON tokens for mobile
+    res.cookie("accessToken", accessToken, getAuthCookieOptions(24 * 60 * 60 * 1000));
+    res.cookie("refreshToken", refreshToken, getAuthCookieOptions(7 * 24 * 60 * 60 * 1000));
     res.status(200).json({
       message: "Login successful",
       accessToken,
@@ -570,6 +587,13 @@ export const refreshToken = async (req, res) => {
       return res.status(404).json({ message: "User not found" });
     }
 
+    if (user.isActive === false || user.deletedAt) {
+      return res.status(403).json({
+        message: "Account is deactivated",
+        code: "ACCOUNT_DEACTIVATED",
+      });
+    }
+
     // Use your token helper to maintain consistent payload & expiry
     const newAccessToken = generateAccessToken(user);
 
@@ -591,20 +615,154 @@ export const refreshToken = async (req, res) => {
 export const logout = async (req, res) => {
   try {
     // Clear the auth cookies
-    res.clearCookie("accessToken", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-    });
-    res.clearCookie("refreshToken", {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
-    });
+    res.clearCookie("accessToken", getAuthCookieOptions());
+    res.clearCookie("refreshToken", getAuthCookieOptions());
 
     res.status(200).json({ message: "Logged out successfully" });
   } catch (err) {
     console.error("Logout error:", err);
     res.status(500).json({ message: "Logout failed" });
+  }
+};
+
+/**
+ * ==========
+ * CURRENT USER (GET /auth/me)
+ * ==========
+ */
+export const getMe = async (req, res) => {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user || user.isActive === false || user.deletedAt) {
+      return res.status(404).json({ message: "User not found" });
+    }
+    return res.status(200).json({ user: getSafeUser(user) });
+  } catch (err) {
+    console.error("getMe error:", err);
+    return res.status(500).json({ message: "Could not fetch profile" });
+  }
+};
+
+/**
+ * ============================================
+ * SELF-SERVICE ACCOUNT DELETION (DELETE /auth/me)
+ * Required for Apple App Store & Google Play compliance.
+ * Anonymizes PII while keeping historical orders/quotes intact for GST/audit.
+ * ============================================
+ */
+export const deleteMyAccount = async (req, res) => {
+  try {
+    const password =
+      typeof req.body?.password === "string" ? req.body.password : "";
+
+    if (!password) {
+      return res
+        .status(400)
+        .json({ message: "Password confirmation is required to delete your account" });
+    }
+
+    const user = await User.findById(req.user._id).select("+password");
+    if (!user || user.deletedAt) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    if (user.roles?.includes("admin")) {
+      return res.status(403).json({
+        message: "Admin accounts cannot be deleted from self-service. Contact another administrator.",
+      });
+    }
+
+    const isMatch = await user.comparePassword(password);
+    if (!isMatch) {
+      return res.status(401).json({ message: "Incorrect password" });
+    }
+
+    const anonymizedSuffix = `${user._id.toString()}-${Date.now()}`;
+    user.name = "Deleted User";
+    user.email = `deleted+${anonymizedSuffix}@deleted.invalid`;
+    user.officialEmail = undefined;
+    user.departmentName = undefined;
+    user.addresses = [];
+    user.wishlist = [];
+    user.pushTokens = [];
+    user.verificationCode = null;
+    user.verificationCodeExpires = null;
+    user.passwordResetToken = null;
+    user.passwordResetExpires = null;
+    user.isActive = false;
+    user.deletedAt = new Date();
+    // Invalidate previous credentials with a cryptographically random unusable password
+    user.password = `deleted_${crypto.randomBytes(32).toString("hex")}`;
+    await user.save();
+
+    res.clearCookie("accessToken", getAuthCookieOptions());
+    res.clearCookie("refreshToken", getAuthCookieOptions());
+
+    return res.status(200).json({
+      message: "Your account has been deleted and personal data removed.",
+    });
+  } catch (err) {
+    console.error("deleteMyAccount error:", err);
+    return res.status(500).json({ message: "Could not delete account" });
+  }
+};
+
+/**
+ * ============================================
+ * EXPO PUSH TOKEN REGISTRATION (POST /auth/push-token)
+ * ============================================
+ */
+export const registerPushToken = async (req, res) => {
+  try {
+    const token =
+      typeof req.body?.token === "string" ? req.body.token.trim() : "";
+    const platformRaw =
+      typeof req.body?.platform === "string"
+        ? req.body.platform.trim().toLowerCase()
+        : "unknown";
+    const platform = ["ios", "android", "web"].includes(platformRaw)
+      ? platformRaw
+      : "unknown";
+
+    if (!token || !EXPO_PUSH_TOKEN_REGEX.test(token)) {
+      return res.status(400).json({ message: "Invalid push notification token" });
+    }
+
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const existing = Array.isArray(user.pushTokens) ? user.pushTokens : [];
+    const filtered = existing.filter((entry) => entry.token !== token);
+    filtered.push({ token, platform, updatedAt: new Date() });
+
+    // Keep at most 10 most recent devices per user
+    user.pushTokens = filtered.slice(-10);
+    await user.save();
+
+    return res.status(200).json({ message: "Push token registered" });
+  } catch (err) {
+    console.error("registerPushToken error:", err);
+    return res.status(500).json({ message: "Could not register push token" });
+  }
+};
+
+export const removePushToken = async (req, res) => {
+  try {
+    const token =
+      typeof req.body?.token === "string" ? req.body.token.trim() : "";
+    if (!token) {
+      return res.status(400).json({ message: "Push token is required" });
+    }
+
+    await User.findByIdAndUpdate(req.user._id, {
+      $pull: { pushTokens: { token } },
+    });
+
+    return res.status(200).json({ message: "Push token removed" });
+  } catch (err) {
+    console.error("removePushToken error:", err);
+    return res.status(500).json({ message: "Could not remove push token" });
   }
 };

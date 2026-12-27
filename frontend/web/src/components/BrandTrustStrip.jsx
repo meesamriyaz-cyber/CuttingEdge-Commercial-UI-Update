@@ -146,9 +146,9 @@ export default function BrandTrustStrip({ clientType }) {
   return (
     <section
       id="brands"
-      className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
+      className="mx-auto max-w-[1440px] px-5 pb-10 pt-14 sm:px-8 sm:pb-12 sm:pt-16 lg:px-12"
     >
-      <div className="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs font-medium text-amber-700 dark:text-amber-400">
             Partners
@@ -163,7 +163,7 @@ export default function BrandTrustStrip({ clientType }) {
       </div>
 
       <Motion.div
-        className="oem-marquee-wrapper relative overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
+        className="oem-marquee-wrapper relative overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}

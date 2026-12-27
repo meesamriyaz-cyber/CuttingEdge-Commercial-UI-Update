@@ -35,18 +35,58 @@ const getProductImageUrl = (product) => {
  * - No segmentation
  * - Only active products
  */
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 export const getPublicProducts = async (req, res) => {
   try {
-    const { category } = req.query;
-    let query = { isActive: true };
-    if (category) {
-      query.category = category;
-    }
-    const products = await Product.find(query)
-      .select("name description sku images createdAt category rating")
-      .sort({ createdAt: -1 });
+    const { category, search, page, limit } = req.query;
+    const query = { isActive: true };
 
-    res.json(products);
+    if (typeof category === "string" && category.trim()) {
+      query.category = category.trim();
+    }
+
+    if (typeof search === "string" && search.trim()) {
+      const safePattern = new RegExp(escapeRegex(search.trim()), "i");
+      query.$or = [
+        { name: safePattern },
+        { description: safePattern },
+        { sku: safePattern },
+        { category: safePattern },
+      ];
+    }
+
+    const wantsPagination = page !== undefined || limit !== undefined;
+
+    if (!wantsPagination) {
+      const products = await Product.find(query)
+        .select("name description sku images createdAt category rating")
+        .sort({ createdAt: -1 });
+      return res.json(products);
+    }
+
+    const pageNum = Math.max(1, parseInt(page, 10) || 1);
+    const limitNum = Math.min(100, Math.max(1, parseInt(limit, 10) || 20));
+    const skip = (pageNum - 1) * limitNum;
+
+    const [items, total] = await Promise.all([
+      Product.find(query)
+        .select("name description sku images createdAt category rating")
+        .sort({ createdAt: -1 })
+        .skip(skip)
+        .limit(limitNum),
+      Product.countDocuments(query),
+    ]);
+
+    return res.json({
+      items,
+      pagination: {
+        page: pageNum,
+        limit: limitNum,
+        total,
+        pages: Math.ceil(total / limitNum),
+      },
+    });
   } catch (err) {
     console.error("Public products error", err);
     res.status(500).json({ message: "Could not fetch products" });

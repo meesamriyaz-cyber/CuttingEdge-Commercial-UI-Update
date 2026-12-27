@@ -1,4 +1,10 @@
-import { instance, getRazorpayKey, verifyPaymentSignature } from "../utils/razorpay.js";
+import {
+  instance,
+  getRazorpayKey,
+  verifyPaymentSignature,
+  isWebhookConfigured,
+  verifyWebhookSignature,
+} from "../utils/razorpay.js";
 import Cart from "../models/Cart.js";
 import Order from "../models/Order.js";
 import Product from "../models/Product.js";
@@ -9,6 +15,88 @@ import {
   getDistanceForPincode,
   calculateDeliveryCharge,
 } from "../utils/delivery.js";
+
+/**
+ * Atomically marks a PENDING order as PAID, decrements stock, clears cart,
+ * and sends confirmation email. Shared by client verify and Razorpay webhook.
+ */
+async function finalizePaidOrder({
+  razorpayOrderId,
+  razorpayPaymentId,
+  shippingAddress,
+  expectedUserId = null,
+}) {
+  const session = await mongoose.startSession();
+  session.startTransaction();
+
+  try {
+    const order = await Order.findOne({ razorpayOrderId }).session(session);
+    if (!order) {
+      throw { status: 404, message: "Order not found" };
+    }
+
+    if (expectedUserId && order.user.toString() !== expectedUserId.toString()) {
+      throw { status: 403, message: "Not authorized to modify this order" };
+    }
+
+    if (order.paymentStatus === "PAID") {
+      await session.abortTransaction();
+      session.endSession();
+      return { alreadyPaid: true, orderId: order._id };
+    }
+
+    order.paymentStatus = "PAID";
+    order.status = "PROCESSING";
+    order.razorpayPaymentId = razorpayPaymentId;
+    if (shippingAddress) {
+      order.shippingAddress = shippingAddress;
+    }
+    await order.save({ session });
+
+    // Reduce stock atomically so concurrent paid orders cannot oversell
+    for (const item of order.items) {
+      const updatedProduct = await Product.findOneAndUpdate(
+        { _id: item.product, stock: { $gte: item.quantity } },
+        { $inc: { stock: -item.quantity } },
+        { session, new: true },
+      );
+
+      if (!updatedProduct) {
+        throw {
+          status: 409,
+          message:
+            "Stock changed before payment could be finalized. Please contact support.",
+        };
+      }
+    }
+
+    await Cart.findOneAndUpdate(
+      { user: order.user },
+      { items: [] },
+      { session },
+    );
+
+    await session.commitTransaction();
+    session.endSession();
+
+    const emailOrder = await Order.findById(order._id)
+      .populate("user", "name email")
+      .populate("items.product", "name price sku");
+
+    try {
+      await sendOrderConfirmationEmail({ order: emailOrder, user: emailOrder?.user });
+    } catch (mailErr) {
+      console.error("Order confirmation email failed:", mailErr.message);
+    }
+
+    return { alreadyPaid: false, orderId: order._id };
+  } catch (err) {
+    await session.abortTransaction();
+    session.endSession();
+    throw err;
+  }
+}
+
 export const createRazorpayOrderFromCart = async (req, res) => {
   try {
     const { pincode } = req.body;
@@ -35,21 +123,20 @@ export const createRazorpayOrderFromCart = async (req, res) => {
 
     const GST_RATE = 18;
 
-    // Snapshot items
     const orderItems = cart.items.map((item) => ({
       product: item.product._id,
       quantity: item.quantity,
       priceAtOrder: item.product.price,
     }));
 
-    // Total (GST-inclusive)
     const inclusiveTotal = orderItems.reduce(
       (sum, item) => sum + item.priceAtOrder * item.quantity,
       0,
     );
 
-    // 🔑 Pincode / delivery validation
-    const cleanPincode = String(pincode || "").trim();
+    const cleanPincode = typeof pincode === "string" || typeof pincode === "number"
+      ? String(pincode).trim()
+      : "";
 
     if (!cleanPincode) {
       return res.status(400).json({ message: "Pincode is required" });
@@ -64,7 +151,6 @@ export const createRazorpayOrderFromCart = async (req, res) => {
     const distanceKm = getDistanceForPincode(cleanPincode);
     const deliveryCharge = calculateDeliveryCharge(distanceKm, inclusiveTotal);
 
-    // GST breakdown (same logic as order.controller.js)
     const taxableAmount = (inclusiveTotal * 100) / (100 + GST_RATE);
     const totalTax = inclusiveTotal - taxableAmount;
 
@@ -80,7 +166,6 @@ export const createRazorpayOrderFromCart = async (req, res) => {
 
     const orderAmount = Math.round((inclusiveTotal + (deliveryCharge || 0)) * 100);
 
-    // 🔑 Create Razorpay order
     const razorpayOrder = await instance.orders.create({
       amount: orderAmount,
       currency: "INR",
@@ -88,7 +173,6 @@ export const createRazorpayOrderFromCart = async (req, res) => {
       payment_capture: 1,
     });
 
-    // 🧾 Create DB order (PENDING payment)
     const order = await Order.create({
       user: req.user._id,
       items: orderItems,
@@ -117,97 +201,49 @@ export const createRazorpayOrderFromCart = async (req, res) => {
     return res.status(500).json({ message: "Could not create payment order" });
   }
 };
-export const verifyRazorpayPayment = async (req, res) => {
-  const session = await mongoose.startSession();
-  session.startTransaction();
 
+export const verifyRazorpayPayment = async (req, res) => {
   try {
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature, shippingAddress } =
       req.body;
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      throw { status: 400, message: "Invalid payment payload" };
+    if (
+      typeof razorpay_order_id !== "string" ||
+      typeof razorpay_payment_id !== "string" ||
+      typeof razorpay_signature !== "string" ||
+      !razorpay_order_id ||
+      !razorpay_payment_id ||
+      !razorpay_signature
+    ) {
+      return res.status(400).json({ message: "Invalid payment payload" });
     }
 
     if (!verifyPaymentSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
-      throw { status: 400, message: "Payment verification failed" };
+      return res.status(400).json({ message: "Payment verification failed" });
     }
 
-    // 🔍 Fetch existing PENDING order
-    const order = await Order.findOne({
+    const result = await finalizePaidOrder({
       razorpayOrderId: razorpay_order_id,
-    }).session(session);
-
-    if (!order) {
-      throw { status: 404, message: "Order not found" };
-    }
-
-    if (order.paymentStatus === "PAID") {
-      // Idempotency guard
-      await session.abortTransaction();
-      session.endSession();
-      return res.json({ success: true, orderId: order._id });
-    }
-
-    // ✅ Mark payment successful
-    order.paymentStatus = "PAID";
-    order.status = "PROCESSING";
-    order.razorpayPaymentId = razorpay_payment_id;
-    if (shippingAddress) {
-      order.shippingAddress = shippingAddress;
-    }
-    await order.save({ session });
-
-    // 🔻 Reduce stock atomically so concurrent paid orders cannot oversell
-    for (const item of order.items) {
-      const updatedProduct = await Product.findOneAndUpdate(
-        { _id: item.product, stock: { $gte: item.quantity } },
-        { $inc: { stock: -item.quantity } },
-        { session, new: true },
-      );
-
-      if (!updatedProduct) {
-        throw {
-          status: 409,
-          message: "Stock changed before payment could be finalized. Please contact support.",
-        };
-      }
-    }
-
-    // 🧹 Clear cart
-    await Cart.findOneAndUpdate(
-      { user: order.user },
-      { items: [] },
-      { session },
-    );
-
-    await session.commitTransaction();
-    session.endSession();
-
-    const emailOrder = await Order.findById(order._id)
-      .populate("user", "name email")
-      .populate("items.product", "name price sku");
-
-    try {
-      await sendOrderConfirmationEmail({ order: emailOrder, user: emailOrder?.user });
-    } catch (mailErr) {
-      console.error("Order confirmation email failed:", mailErr.message);
-    }
+      razorpayPaymentId: razorpay_payment_id,
+      shippingAddress,
+      expectedUserId: req.user._id,
+    });
 
     return res.json({
       success: true,
-      message: "Payment verified and order finalized",
-      orderId: order._id,
+      message: result.alreadyPaid
+        ? "Order already paid"
+        : "Payment verified and order finalized",
+      orderId: result.orderId,
     });
   } catch (err) {
-    await session.abortTransaction();
-    session.endSession();
     console.error("verifyRazorpayPayment error:", err);
     return res.status(err.status || 500).json({
       message: err.message || "Payment verification failed",
     });
   }
 };
+
 export const getKey = async (req, res) => {
   try {
     res.status(200).json({ key: getRazorpayKey() });
@@ -216,11 +252,114 @@ export const getKey = async (req, res) => {
   }
 };
 
+/**
+ * Payment reconciliation endpoint for mobile UPI/app-switch flows.
+ * Authenticated owner or admin can poll the authoritative payment state.
+ */
+export const getPaymentStatus = async (req, res) => {
+  try {
+    const { orderId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(orderId)) {
+      return res.status(400).json({ message: "Invalid order ID" });
+    }
+
+    const order = await Order.findById(orderId).select(
+      "user status paymentStatus razorpayOrderId razorpayPaymentId pricing totalAmount deliveryCharge updatedAt",
+    );
+
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    const isAdmin = req.user.roles?.includes("admin");
+    if (!isAdmin && order.user.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: "Not authorized to view this order" });
+    }
+
+    return res.json({
+      orderId: order._id,
+      status: order.status,
+      paymentStatus: order.paymentStatus,
+      razorpayOrderId: order.razorpayOrderId,
+      razorpayPaymentId: order.razorpayPaymentId,
+      grandTotal: order.pricing?.grandTotal ?? order.totalAmount,
+      updatedAt: order.updatedAt,
+    });
+  } catch (err) {
+    console.error("getPaymentStatus error:", err);
+    return res.status(500).json({ message: "Could not fetch payment status" });
+  }
+};
+
+/**
+ * Server-to-server Razorpay webhook handler.
+ * Verifies HMAC-SHA256 signature against req.rawBody using RAZORPAY_WEBHOOK_SECRET.
+ */
+export const handleRazorpayWebhook = async (req, res) => {
+  try {
+    if (!isWebhookConfigured()) {
+      return res.status(503).json({ message: "Razorpay webhook secret not configured" });
+    }
+
+    const signature = req.headers["x-razorpay-signature"];
+    if (!req.rawBody || !verifyWebhookSignature(req.rawBody, signature)) {
+      return res.status(400).json({ message: "Invalid webhook signature" });
+    }
+
+    const event = req.body?.event;
+    const paymentEntity = req.body?.payload?.payment?.entity;
+    const orderEntity = req.body?.payload?.order?.entity;
+    const razorpayOrderId = paymentEntity?.order_id || orderEntity?.id;
+    const razorpayPaymentId = paymentEntity?.id;
+
+    if (!razorpayOrderId) {
+      return res.status(200).json({ received: true, ignored: true });
+    }
+
+    if (event === "payment.captured" || event === "order.paid") {
+      await finalizePaidOrder({
+        razorpayOrderId,
+        razorpayPaymentId: razorpayPaymentId || "webhook_captured",
+      });
+    } else if (event === "payment.failed") {
+      const order = await Order.findOne({ razorpayOrderId }).populate("user", "name email");
+      if (order && order.paymentStatus !== "PAID") {
+        order.paymentStatus = "FAILED";
+        order.status = "CANCELLED";
+        if (razorpayPaymentId) {
+          order.razorpayPaymentId = razorpayPaymentId;
+        }
+        await order.save();
+
+        try {
+          await sendPaymentFailedEmail({
+            order,
+            user: order.user,
+            error:
+              paymentEntity?.error_description ||
+              paymentEntity?.error_reason ||
+              "Payment failed",
+          });
+        } catch (mailErr) {
+          console.error("Webhook payment failed email error:", mailErr.message);
+        }
+      }
+    }
+
+    return res.status(200).json({ received: true });
+  } catch (err) {
+    console.error("handleRazorpayWebhook error:", err);
+    return res.status(err.status === 404 ? 200 : 500).json({
+      message: err.message || "Webhook processing failed",
+    });
+  }
+};
+
 export const reportPaymentFailed = async (req, res) => {
   try {
     const { razorpay_order_id, razorpay_payment_id, error } = req.body;
 
-    if (!razorpay_order_id) {
+    if (typeof razorpay_order_id !== "string" || !razorpay_order_id) {
       return res.status(400).json({ message: "razorpay_order_id is required" });
     }
 
@@ -232,13 +371,17 @@ export const reportPaymentFailed = async (req, res) => {
       return res.status(404).json({ message: "Order not found" });
     }
 
+    if (order.user?._id?.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: "Not authorized to modify this order" });
+    }
+
     if (order.paymentStatus === "PAID") {
       return res.status(200).json({ message: "Order already paid", orderId: order._id });
     }
 
     order.paymentStatus = "FAILED";
     order.status = "CANCELLED";
-    if (razorpay_payment_id) {
+    if (typeof razorpay_payment_id === "string" && razorpay_payment_id) {
       order.razorpayPaymentId = razorpay_payment_id;
     }
     await order.save();
