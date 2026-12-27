@@ -6,7 +6,7 @@ import connectDB from "./config/db.js";
 import { startQuoteExpiryJob } from "./jobs/quoteExpiry.job.js";
 import { getEmailConfigStatus } from "./utils/email.js";
 
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 5000;
 
 connectDB();
 startQuoteExpiryJob();
