@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import { useAuthStore } from "../../store/authStore";
+import AndroidAppSection from "../../components/AndroidAppSection";
 import BrandTrustStrip from "../../components/BrandTrustStrip";
 import LayoutContainer from "../../components/LayoutContainer";
 import ProductRecommendations from "../../components/ProductRecommendations";
@@ -1049,6 +1050,9 @@ export default function Home() {
 
             {/* 6. Authorized OEM Brand Plinth Strip */}
             <BrandTrustStrip />
+
+            {/* 7. Android App Download & QR */}
+            <AndroidAppSection compact />
           </>
         )}
       </Motion.div>

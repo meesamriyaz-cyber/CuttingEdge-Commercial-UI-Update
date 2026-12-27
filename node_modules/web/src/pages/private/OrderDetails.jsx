@@ -164,7 +164,7 @@ export default function OrderDetails() {
       invoiceNo: `INV-${order._id.slice(-6).toUpperCase()}`,
       invoiceDate: new Date(order.createdAt).toLocaleDateString(),
       seller: {
-        name: "CuttingEdge Enterprises",
+        name: "Cutting Edge Enterprises",
         address: "Doulatabad, Srinagar, J&K, India - 190003",
         gstin: "01CYSPA5416L1ZF",
       },

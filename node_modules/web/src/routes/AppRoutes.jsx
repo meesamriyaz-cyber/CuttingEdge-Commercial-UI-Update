@@ -54,6 +54,7 @@ import ServiceDetail from "../pages/services/ServiceDetail";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
 import AdminUsers from "../pages/admin/AdminUsers";
+import AndroidDownload from "../pages/AndroidDownload";
 
 export default function AppRoutes() {
   const user = useAuthStore((state) => state.user);
@@ -69,6 +70,7 @@ export default function AppRoutes() {
       <Route path="/products-guest/:id" element={<ProductDetailsGuest />} />
       <Route path="/services" element={<ServiceList />} />
       <Route path="/services/:slug" element={<ServiceDetail />} />
+      <Route path="/android" element={<AndroidDownload />} />
 
       <Route
         path="/services/enquiry/:slug"
