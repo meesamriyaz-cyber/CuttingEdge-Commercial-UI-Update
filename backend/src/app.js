@@ -580,7 +580,7 @@ app.use("/admin/users", userRoutes);
 
 // Android APK download metadata & file delivery
 const DEFAULT_ANDROID_APP_URL =
-  "https://expo.dev/accounts/meesamriyaz/projects/cutting-edge-mobile/builds/3844a4ff-2a10-48cd-a9f5-979d96dfbe93";
+  "https://expo.dev/accounts/meesamriyaz/projects/cutting-edge-mobile/builds/3ddf480c-508d-420c-9082-8dbe6cab7b10";
 const apkFileCandidates = [
   path.resolve(__dirname, "../../frontend/web/public/downloads/cutting-edge-enterprises.apk"),
   path.resolve(__dirname, "../downloads/cutting-edge-enterprises.apk"),
