@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
@@ -9,6 +10,7 @@ import {
   View,
   useColorScheme,
 } from "react-native";
+import { useRouter } from "expo-router";
 import { Image } from "expo-image";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
@@ -42,6 +44,7 @@ function getThumbUrl(item: ProductItem): string | null {
 export default function ProductsScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
+  const router = useRouter();
 
   const [items, setItems] = useState<ProductItem[]>([]);
   const [search, setSearch] = useState("");
@@ -159,7 +162,8 @@ export default function ProductsScreen() {
           renderItem={({ item }) => {
             const thumb = getThumbUrl(item);
             return (
-              <View
+              <Pressable
+                onPress={() => router.push(`/product/${item._id}`)}
                 style={[
                   styles.card,
                   { backgroundColor: colors.surface, borderColor: colors.border },
@@ -183,7 +187,7 @@ export default function ProductsScreen() {
                     <Text style={[styles.sku, { color: colors.muted }]}>SKU: {item.sku}</Text>
                   ) : null}
                 </View>
-              </View>
+              </Pressable>
             );
           }}
         />

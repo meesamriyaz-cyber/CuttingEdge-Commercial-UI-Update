@@ -2,12 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
   View,
   useColorScheme,
 } from "react-native";
+import { useRouter } from "expo-router";
 import { apiRequest } from "@/lib/api";
 import { usePalette } from "@/theme/colors";
 
@@ -23,6 +25,7 @@ interface ServiceItem {
 export default function ServicesScreen() {
   const scheme = useColorScheme();
   const colors = usePalette(scheme);
+  const router = useRouter();
 
   const [services, setServices] = useState<ServiceItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -81,7 +84,8 @@ export default function ServicesScreen() {
             </View>
           }
           renderItem={({ item }) => (
-            <View
+            <Pressable
+              onPress={() => router.push(`/service/${item.slug}`)}
               style={[
                 styles.card,
                 { backgroundColor: colors.surface, borderColor: colors.border },
@@ -101,7 +105,7 @@ export default function ServicesScreen() {
               {item.rateLabel ? (
                 <Text style={[styles.rate, { color: colors.accent }]}>{item.rateLabel}</Text>
               ) : null}
-            </View>
+            </Pressable>
           )}
         />
       )}
