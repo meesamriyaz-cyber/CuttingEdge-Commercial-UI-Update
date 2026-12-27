@@ -2,21 +2,22 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   FlatList,
-  Pressable,
   RefreshControl,
   StyleSheet,
   Text,
   View,
-  useColorScheme,
 } from "react-native";
-import { Stack, useFocusEffect, useRouter } from "expo-router";
+import { useFocusEffect, useRouter } from "expo-router";
+import { ChevronRight, Package } from "lucide-react-native";
 import { formatINR } from "@shared/pricing";
+import { AppHeader } from "@/components/AppHeader";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 export default function OrdersScreen() {
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
   const router = useRouter();
 
   const [orders, setOrders] = useState([]);
@@ -43,7 +44,7 @@ export default function OrdersScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
-      <Stack.Screen options={{ title: "My Orders" }} />
+      <AppHeader title="My Orders" showBack />
       {loading ? (
         <View style={styles.center}>
           <ActivityIndicator color={colors.accent} />
@@ -53,6 +54,7 @@ export default function OrdersScreen() {
           data={orders}
           keyExtractor={(item) => item._id}
           contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -64,51 +66,58 @@ export default function OrdersScreen() {
             />
           }
           ListEmptyComponent={
-            <View style={styles.center}>
-              <Text style={{ color: colors.muted }}>No orders placed yet.</Text>
-            </View>
+            <EmptyState
+              icon={Package}
+              title="No orders yet"
+              description="Orders you place will appear here with live payment and GST details."
+              actionLabel="Browse Products"
+              onAction={() => router.push("/(tabs)/products")}
+              colors={colors}
+            />
           }
-          renderItem={({ item }) => (
-            <Pressable
-              onPress={() => router.push(`/orders/${item._id}`)}
-              style={[
-                styles.card,
-                { backgroundColor: colors.surface, borderColor: colors.border },
-              ]}
-            >
-              <View style={styles.row}>
-                <Text style={[styles.id, { color: colors.text }]}>
-                  #{item._id.slice(-8).toUpperCase()}
-                </Text>
-                <Text
+          renderItem={({ item, index }) => {
+            const statusColor =
+              item.paymentStatus === "PAID"
+                ? colors.success
+                : item.paymentStatus === "FAILED"
+                  ? colors.danger
+                  : colors.amber;
+
+            return (
+              <FadeSlideIn delay={Math.min(index * 40, 200)} offsetY={12}>
+                <ScalePressable
+                  onPress={() => router.push(`/orders/${item._id}`)}
                   style={[
-                    styles.status,
-                    {
-                      color:
-                        item.paymentStatus === "PAID"
-                          ? colors.success
-                          : item.paymentStatus === "FAILED"
-                            ? colors.danger
-                            : colors.amber,
-                    },
+                    styles.card,
+                    { backgroundColor: colors.surface, borderColor: colors.border },
                   ]}
                 >
-                  {item.paymentStatus}
-                </Text>
-              </View>
-              <Text style={{ color: colors.muted, fontSize: 12 }}>
-                {new Date(item.createdAt).toLocaleDateString("en-IN")} · {item.status}
-              </Text>
-              <View style={styles.row}>
-                <Text style={{ color: colors.muted, fontSize: 13 }}>
-                  {item.items?.length || 0} item(s)
-                </Text>
-                <Text style={[styles.total, { color: colors.text }]}>
-                  {formatINR(item.pricing?.grandTotal ?? item.totalAmount ?? 0)}
-                </Text>
-              </View>
-            </Pressable>
-          )}
+                  <View style={styles.row}>
+                    <Text style={[styles.id, { color: colors.text }]}>
+                      #{item._id.slice(-8).toUpperCase()}
+                    </Text>
+                    <Text style={[styles.status, { color: statusColor }]}>
+                      {item.paymentStatus}
+                    </Text>
+                  </View>
+                  <Text style={{ color: colors.muted, fontSize: 12.5 }}>
+                    {new Date(item.createdAt).toLocaleDateString("en-IN")} · {item.status}
+                  </Text>
+                  <View style={styles.row}>
+                    <Text style={{ color: colors.textSecondary, fontSize: 13 }}>
+                      {item.items?.length || 0} item(s)
+                    </Text>
+                    <View style={styles.totalRow}>
+                      <Text style={[styles.total, { color: colors.text }]}>
+                        {formatINR(item.pricing?.grandTotal ?? item.totalAmount ?? 0)}
+                      </Text>
+                      <ChevronRight size={16} color={colors.muted} />
+                    </View>
+                  </View>
+                </ScalePressable>
+              </FadeSlideIn>
+            );
+          }}
         />
       )}
     </View>
@@ -118,10 +127,16 @@ export default function OrdersScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   list: { padding: 16, gap: 12 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
-  card: { padding: 14, borderRadius: 12, borderWidth: 1, gap: 6 },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  card: {
+    padding: 16,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: 8,
+  },
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  id: { fontSize: 15, fontWeight: "700" },
+  totalRow: { flexDirection: "row", alignItems: "center", gap: 4 },
+  id: { fontSize: 15, fontWeight: "700", fontVariant: ["tabular-nums"] },
   status: { fontSize: 12, fontWeight: "700" },
-  total: { fontSize: 15, fontWeight: "700" },
+  total: { fontSize: 16, fontWeight: "800", fontVariant: ["tabular-nums"] },
 });

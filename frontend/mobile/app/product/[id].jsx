@@ -8,16 +8,20 @@ import {
   Text,
   TextInput,
   View,
-  useColorScheme,
 } from "react-native";
 import { Image } from "expo-image";
-import { Stack, useLocalSearchParams, useRouter } from "expo-router";
-import { Heart, ShoppingCart } from "lucide-react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { FileText, Heart, Package, ShoppingCart } from "lucide-react-native";
 import { formatINR } from "@shared/pricing";
+import { AppHeader } from "@/components/AppHeader";
+import { BottomSheet } from "@/components/BottomSheet";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable, ShimmerBlock } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import { useCartStore } from "@/store/cartStore";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 function getImageUrl(img) {
   if (!img) return null;
@@ -27,8 +31,8 @@ function getImageUrl(img) {
 
 export default function ProductDetailScreen() {
   const { id } = useLocalSearchParams();
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
+  const insets = useSafeAreaInsets();
   const router = useRouter();
   const user = useAuthStore((s) => s.user);
   const addToCart = useCartStore((s) => s.addToCart);
@@ -39,8 +43,7 @@ export default function ProductDetailScreen() {
   const [busy, setBusy] = useState(false);
   const [inWishlist, setInWishlist] = useState(false);
 
-  // Govt enquiry quick form
-  const [showEnquiry, setShowEnquiry] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
   const [quantity, setQuantity] = useState("1");
   const [requirements, setRequirements] = useState("");
 
@@ -66,7 +69,6 @@ export default function ProductDetailScreen() {
         }
       }
     } catch (err) {
-      // Fallback to public endpoint if segment restriction hides product from authenticated route
       try {
         const pub = await apiRequest(`/public/products/${id}`, { skipAuth: true });
         setProduct(pub);
@@ -137,7 +139,7 @@ export default function ProductDetailScreen() {
           requirements: requirements.trim(),
         },
       });
-      setShowEnquiry(false);
+      setEnquiryOpen(false);
       setRequirements("");
       Alert.alert("Enquiry submitted", "Our team will issue a formal quotation shortly.");
     } catch (err) {
@@ -149,282 +151,341 @@ export default function ProductDetailScreen() {
 
   if (loading) {
     return (
-      <View style={[styles.center, { backgroundColor: colors.bg }]}>
-        <Stack.Screen options={{ title: "Product" }} />
-        <ActivityIndicator color={colors.accent} />
+      <View style={[styles.root, { backgroundColor: colors.bg }]}>
+        <AppHeader title="Product" showBack />
+        <View style={{ padding: 16, gap: 14 }}>
+          <ShimmerBlock width="100%" height={280} borderRadius={22} colors={colors} />
+          <ShimmerBlock width="35%" height={12} colors={colors} />
+          <ShimmerBlock width="85%" height={24} colors={colors} />
+          <ShimmerBlock width="50%" height={18} colors={colors} />
+        </View>
       </View>
     );
   }
 
   if (error || !product) {
     return (
-      <View style={[styles.center, { backgroundColor: colors.bg }]}>
-        <Stack.Screen options={{ title: "Product" }} />
-        <Text style={{ color: colors.danger, textAlign: "center" }}>
-          {error || "Product not found"}
-        </Text>
+      <View style={[styles.root, { backgroundColor: colors.bg }]}>
+        <AppHeader title="Product" showBack />
+        <EmptyState
+          icon={Package}
+          title="Product unavailable"
+          description={error || "Product not found"}
+          actionLabel="Go back"
+          onAction={() => router.back()}
+          colors={colors}
+        />
       </View>
     );
   }
 
   const imageUrl = getImageUrl(product.images?.[0]);
   const outOfStock = typeof product.stock === "number" && product.stock <= 0;
+  const metaLine = [
+    product.category,
+    product.sku ? `SKU ${product.sku}` : null,
+    product.hsn ? `HSN ${product.hsn}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <ScrollView
-      style={{ flex: 1, backgroundColor: colors.bg }}
-      contentContainerStyle={styles.container}
-    >
-      <Stack.Screen options={{ title: product.category || "Product" }} />
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <AppHeader
+        title={product.category || "Product"}
+        showBack
+        rightAction={
+          user && isPrivate ? (
+            <Pressable
+              onPress={() => void handleToggleWishlist()}
+              style={[styles.iconBtn, { backgroundColor: colors.surfaceElevated }]}
+              hitSlop={8}
+            >
+              <Heart
+                size={19}
+                color={inWishlist ? colors.danger : colors.text}
+                fill={inWishlist ? colors.danger : "transparent"}
+              />
+            </Pressable>
+          ) : null
+        }
+      />
 
-      {imageUrl ? (
-        <Image source={{ uri: imageUrl }} style={styles.heroImage} contentFit="cover" />
-      ) : (
-        <View style={[styles.heroImage, { backgroundColor: colors.surfaceElevated }]} />
-      )}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 110 }}
+      >
+        <FadeSlideIn delay={0} offsetY={12} style={styles.mediaWrap}>
+          {imageUrl ? (
+            <Image source={{ uri: imageUrl }} style={styles.heroImage} contentFit="cover" />
+          ) : (
+            <View
+              style={[
+                styles.heroImage,
+                styles.heroPlaceholder,
+                { backgroundColor: colors.surfaceElevated },
+              ]}
+            >
+              <Package size={44} color={colors.muted} />
+            </View>
+          )}
+        </FadeSlideIn>
 
-      <View style={styles.section}>
-        {product.category ? (
-          <Text style={[styles.category, { color: colors.amber }]}>{product.category}</Text>
-        ) : null}
-        <Text style={[styles.title, { color: colors.text }]}>{product.name}</Text>
-
-        <View style={styles.metaRow}>
-          {product.sku ? (
-            <Text style={[styles.meta, { color: colors.muted }]}>SKU: {product.sku}</Text>
+        <FadeSlideIn delay={70} offsetY={12} style={styles.section}>
+          {metaLine ? (
+            <Text style={[styles.metaLine, { color: colors.muted }]}>{metaLine}</Text>
           ) : null}
-          {product.hsn ? (
-            <Text style={[styles.meta, { color: colors.muted }]}>HSN: {product.hsn}</Text>
-          ) : null}
-        </View>
+          <Text style={[styles.title, { color: colors.text }]}>{product.name}</Text>
 
-        {typeof product.price === "number" ? (
-          <View style={styles.priceRow}>
-            <Text style={[styles.price, { color: colors.text }]}>
-              {formatINR(product.price)}
+          {typeof product.price === "number" ? (
+            <View style={styles.priceRow}>
+              <Text style={[styles.price, { color: colors.text }]}>
+                {formatINR(product.price)}
+              </Text>
+              <Text style={[styles.gstNote, { color: colors.muted }]}>incl. 18% GST</Text>
+            </View>
+          ) : (
+            <Text style={[styles.guestNote, { color: colors.muted }]}>
+              Sign in to view pricing, stock availability, or request an official quote.
             </Text>
-            <Text style={[styles.gstNote, { color: colors.muted }]}>incl. 18% GST</Text>
-          </View>
-        ) : (
-          <Text style={[styles.guestNote, { color: colors.muted }]}>
-            Sign in to view pricing, availability, or request an official quote.
-          </Text>
-        )}
+          )}
 
-        {typeof product.stock === "number" ? (
-          <Text
-            style={[
-              styles.stock,
-              { color: outOfStock ? colors.danger : colors.success },
-            ]}
-          >
-            {outOfStock ? "Out of stock" : `${product.stock} in stock`}
-          </Text>
+          {typeof product.stock === "number" ? (
+            <Text
+              style={[
+                styles.stockText,
+                { color: outOfStock ? colors.danger : colors.success },
+              ]}
+            >
+              {outOfStock ? "Out of stock" : `${product.stock} available in stock`}
+            </Text>
+          ) : null}
+        </FadeSlideIn>
+
+        {product.description ? (
+          <FadeSlideIn delay={130} offsetY={12} style={styles.padded}>
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <Text style={[styles.cardHeading, { color: colors.text }]}>Overview</Text>
+              <Text style={[styles.description, { color: colors.textSecondary }]}>
+                {product.description}
+              </Text>
+            </View>
+          </FadeSlideIn>
         ) : null}
-      </View>
 
-      {product.description ? (
-        <View
-          style={[
-            styles.card,
-            { backgroundColor: colors.surface, borderColor: colors.border },
-          ]}
-        >
-          <Text style={[styles.cardHeading, { color: colors.text }]}>Overview</Text>
-          <Text style={[styles.description, { color: colors.muted }]}>
-            {product.description}
-          </Text>
-        </View>
-      ) : null}
+        {user && !(isPrivate && product.segment === "CONSUMER") && !isGovtVerified ? (
+          <FadeSlideIn delay={170} offsetY={12} style={styles.padded}>
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
+              <Text style={{ color: colors.muted, fontSize: 13.5, lineHeight: 20 }}>
+                {user.clientType === "PUBLIC"
+                  ? "Verify your official government email to submit procurement enquiries."
+                  : "This product is reserved for institutional procurement enquiries."}
+              </Text>
+            </View>
+          </FadeSlideIn>
+        ) : null}
+      </ScrollView>
 
-      <View style={styles.actions}>
+      <View
+        style={[
+          styles.stickyBar,
+          {
+            backgroundColor: colors.surfaceGlass,
+            borderTopColor: colors.border,
+            paddingBottom: Math.max(insets.bottom, 14),
+          },
+        ]}
+      >
         {!user ? (
-          <Pressable
+          <ScalePressable
             onPress={() => router.push("/login")}
             style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
           >
             <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
               Sign in to order or enquire
             </Text>
-          </Pressable>
+          </ScalePressable>
         ) : isPrivate && product.segment === "CONSUMER" ? (
-          <View style={styles.actionRow}>
-            <Pressable
-              disabled={busy || outOfStock}
-              onPress={() => void handleAddToCart()}
-              style={[
-                styles.primaryBtn,
-                {
-                  flex: 1,
-                  backgroundColor: outOfStock ? colors.surfaceElevated : colors.accent,
-                },
-              ]}
-            >
-              {busy ? (
-                <ActivityIndicator color={colors.accentText} />
-              ) : (
-                <>
-                  <ShoppingCart color={outOfStock ? colors.muted : colors.accentText} size={18} />
-                  <Text
-                    style={[
-                      styles.primaryBtnText,
-                      { color: outOfStock ? colors.muted : colors.accentText },
-                    ]}
-                  >
-                    {outOfStock ? "Out of stock" : "Add to Cart"}
-                  </Text>
-                </>
-              )}
-            </Pressable>
-            <Pressable
-              onPress={() => void handleToggleWishlist()}
-              style={[
-                styles.iconBtn,
-                { backgroundColor: colors.surface, borderColor: colors.border },
-              ]}
-            >
-              <Heart
-                size={20}
-                color={inWishlist ? colors.danger : colors.text}
-                fill={inWishlist ? colors.danger : "transparent"}
-              />
-            </Pressable>
-          </View>
-        ) : isGovtVerified ? (
-          <View style={{ gap: 12 }}>
-            {!showEnquiry ? (
-              <Pressable
-                onPress={() => setShowEnquiry(true)}
-                style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
-              >
-                <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
-                  Request Official Quote
-                </Text>
-              </Pressable>
-            ) : (
-              <View
-                style={[
-                  styles.card,
-                  { backgroundColor: colors.surface, borderColor: colors.border },
-                ]}
-              >
-                <Text style={[styles.cardHeading, { color: colors.text }]}>
-                  Government Enquiry
-                </Text>
-                <TextInput
-                  value={quantity}
-                  onChangeText={setQuantity}
-                  keyboardType="number-pad"
-                  placeholder="Quantity"
-                  placeholderTextColor={colors.muted}
-                  style={[
-                    styles.input,
-                    {
-                      backgroundColor: colors.surfaceElevated,
-                      borderColor: colors.border,
-                      color: colors.text,
-                    },
-                  ]}
-                />
-                <TextInput
-                  value={requirements}
-                  onChangeText={setRequirements}
-                  multiline
-                  numberOfLines={4}
-                  placeholder="Specifications, delivery timeline, or tender notes..."
-                  placeholderTextColor={colors.muted}
-                  style={[
-                    styles.input,
-                    styles.textarea,
-                    {
-                      backgroundColor: colors.surfaceElevated,
-                      borderColor: colors.border,
-                      color: colors.text,
-                    },
-                  ]}
-                />
-                <Pressable
-                  disabled={busy}
-                  onPress={() => void handleGovtEnquiry()}
-                  style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
-                >
-                  {busy ? (
-                    <ActivityIndicator color={colors.accentText} />
-                  ) : (
-                    <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
-                      Submit Enquiry
-                    </Text>
-                  )}
-                </Pressable>
-              </View>
-            )}
-          </View>
-        ) : (
-          <View
+          <ScalePressable
+            disabled={busy || outOfStock}
+            onPress={() => void handleAddToCart()}
             style={[
-              styles.card,
-              { backgroundColor: colors.surface, borderColor: colors.border },
+              styles.primaryBtn,
+              {
+                backgroundColor: outOfStock ? colors.surfaceElevated : colors.accent,
+              },
             ]}
           >
-            <Text style={{ color: colors.muted, fontSize: 13 }}>
-              {user.clientType === "PUBLIC"
-                ? "Verify your official government email to submit procurement enquiries."
-                : "This product is available for institutional procurement enquiries."}
+            {busy ? (
+              <ActivityIndicator color={colors.accentText} />
+            ) : (
+              <>
+                <ShoppingCart
+                  color={outOfStock ? colors.muted : colors.accentText}
+                  size={18}
+                />
+                <Text
+                  style={[
+                    styles.primaryBtnText,
+                    { color: outOfStock ? colors.muted : colors.accentText },
+                  ]}
+                >
+                  {outOfStock ? "Out of stock" : "Add to Cart"}
+                </Text>
+              </>
+            )}
+          </ScalePressable>
+        ) : isGovtVerified ? (
+          <ScalePressable
+            onPress={() => setEnquiryOpen(true)}
+            style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
+          >
+            <FileText color={colors.accentText} size={18} />
+            <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
+              Request Official Quote
             </Text>
-          </View>
+          </ScalePressable>
+        ) : (
+          <ScalePressable
+            onPress={() => router.push("/quotes")}
+            style={[styles.primaryBtn, { backgroundColor: colors.surfaceElevated }]}
+          >
+            <Text style={[styles.primaryBtnText, { color: colors.text }]}>
+              Open Quotes & Enquiries
+            </Text>
+          </ScalePressable>
         )}
       </View>
-    </ScrollView>
+
+      <BottomSheet
+        visible={enquiryOpen}
+        onClose={() => setEnquiryOpen(false)}
+        title="Government Enquiry"
+        subtitle={product.name}
+        footer={
+          <ScalePressable
+            disabled={busy}
+            onPress={() => void handleGovtEnquiry()}
+            style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
+          >
+            {busy ? (
+              <ActivityIndicator color={colors.accentText} />
+            ) : (
+              <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
+                Submit Enquiry
+              </Text>
+            )}
+          </ScalePressable>
+        }
+      >
+        <View style={{ gap: 6 }}>
+          <Text style={[styles.sheetLabel, { color: colors.textSecondary }]}>Quantity</Text>
+          <TextInput
+            value={quantity}
+            onChangeText={setQuantity}
+            keyboardType="number-pad"
+            placeholder="1"
+            placeholderTextColor={colors.muted}
+            style={[
+              styles.input,
+              {
+                backgroundColor: colors.surfaceElevated,
+                borderColor: colors.border,
+                color: colors.text,
+              },
+            ]}
+          />
+        </View>
+        <View style={{ gap: 6 }}>
+          <Text style={[styles.sheetLabel, { color: colors.textSecondary }]}>Requirements</Text>
+          <TextInput
+            value={requirements}
+            onChangeText={setRequirements}
+            multiline
+            numberOfLines={4}
+            placeholder="Specifications, delivery timeline, or tender notes..."
+            placeholderTextColor={colors.muted}
+            style={[
+              styles.input,
+              styles.textarea,
+              {
+                backgroundColor: colors.surfaceElevated,
+                borderColor: colors.border,
+                color: colors.text,
+              },
+            ]}
+          />
+        </View>
+      </BottomSheet>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
-  container: { paddingBottom: 32 },
-  heroImage: { width: "100%", height: 280 },
+  root: { flex: 1 },
+  iconBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  mediaWrap: { padding: 16, paddingBottom: 4 },
+  heroImage: { width: "100%", height: 280, borderRadius: 22 },
+  heroPlaceholder: { alignItems: "center", justifyContent: "center" },
   section: { padding: 16, gap: 8 },
-  category: { fontSize: 11, fontWeight: "700", textTransform: "uppercase", letterSpacing: 0.8 },
-  title: { fontSize: 22, fontWeight: "700", lineHeight: 28 },
-  metaRow: { flexDirection: "row", gap: 14, flexWrap: "wrap" },
-  meta: { fontSize: 12 },
+  padded: { paddingHorizontal: 16, paddingTop: 12 },
+  metaLine: { fontSize: 12, fontWeight: "500" },
+  title: { fontSize: 24, fontWeight: "800", lineHeight: 30, letterSpacing: -0.4 },
   priceRow: { flexDirection: "row", alignItems: "baseline", gap: 8, marginTop: 4 },
-  price: { fontSize: 24, fontWeight: "700" },
+  price: { fontSize: 26, fontWeight: "800", fontVariant: ["tabular-nums"] },
   gstNote: { fontSize: 12 },
-  guestNote: { fontSize: 13, marginTop: 4, lineHeight: 19 },
-  stock: { fontSize: 13, fontWeight: "600" },
+  guestNote: { fontSize: 13.5, lineHeight: 20, marginTop: 4 },
+  stockText: { fontSize: 13, fontWeight: "700" },
   card: {
-    marginHorizontal: 16,
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1,
+    padding: 18,
+    borderRadius: 18,
+    borderWidth: StyleSheet.hairlineWidth,
     gap: 8,
   },
   cardHeading: { fontSize: 15, fontWeight: "700" },
   description: { fontSize: 14, lineHeight: 21 },
-  actions: { padding: 16 },
-  actionRow: { flexDirection: "row", gap: 10 },
+  stickyBar: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    paddingHorizontal: 16,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+  },
   primaryBtn: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
     gap: 8,
-    paddingVertical: 14,
-    borderRadius: 10,
+    paddingVertical: 15,
+    borderRadius: 14,
+    minHeight: 50,
   },
   primaryBtnText: { fontSize: 15, fontWeight: "700" },
-  iconBtn: {
-    width: 50,
-    borderWidth: 1,
-    borderRadius: 10,
-    alignItems: "center",
-    justifyContent: "center",
-  },
+  sheetLabel: { fontSize: 13, fontWeight: "600" },
   input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    fontSize: 14,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 15,
   },
-  textarea: { minHeight: 88, textAlignVertical: "top" },
+  textarea: { minHeight: 100, textAlignVertical: "top" },
 });

@@ -4,25 +4,26 @@ import {
   Alert,
   FlatList,
   Pressable,
-  ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
-  useColorScheme,
 } from "react-native";
-import { Stack, useFocusEffect } from "expo-router";
-import { Check, Trash2 } from "lucide-react-native";
+import { useFocusEffect } from "expo-router";
+import { Check, MapPin, Plus, Trash2 } from "lucide-react-native";
+import { AppHeader } from "@/components/AppHeader";
+import { BottomSheet } from "@/components/BottomSheet";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 export default function AddressesScreen() {
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
 
   const [addresses, setAddresses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [showForm, setShowForm] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const [label, setLabel] = useState("Office");
@@ -72,7 +73,7 @@ export default function AddressesScreen() {
       setStreet("");
       setPincode("");
       setPhone("");
-      setShowForm(false);
+      setSheetOpen(false);
       await loadAddresses();
     } catch (err) {
       Alert.alert("Address", err?.message || "Could not save address.");
@@ -101,33 +102,99 @@ export default function AddressesScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
-      <Stack.Screen options={{ title: "Saved Addresses" }} />
-
-      {showForm ? (
-        <ScrollView contentContainerStyle={styles.form}>
-          <Text style={[styles.heading, { color: colors.text }]}>Add delivery address</Text>
-          {[
-            { placeholder: "Label (Home / Office)", value: label, set: setLabel },
-            { placeholder: "Street / Building", value: street, set: setStreet },
-            { placeholder: "City", value: city, set: setCity },
-            { placeholder: "State", value: stateName, set: setStateName },
-            { placeholder: "Pincode (e.g. 190001)", value: pincode, set: setPincode, keyboard: "number-pad" },
-            { placeholder: "Phone number", value: phone, set: setPhone, keyboard: "phone-pad" },
-          ].map((field) => (
-            <TextInput
-              key={field.placeholder}
-              value={field.value}
-              onChangeText={field.set}
-              keyboardType={field.keyboard}
-              placeholder={field.placeholder}
-              placeholderTextColor={colors.muted}
-              style={[
-                styles.input,
-                { backgroundColor: colors.surface, borderColor: colors.border, color: colors.text },
-              ]}
-            />
-          ))}
+      <AppHeader
+        title="Saved Addresses"
+        showBack
+        rightAction={
           <Pressable
+            onPress={() => setSheetOpen(true)}
+            style={[styles.iconBtn, { backgroundColor: colors.accentSoft }]}
+            hitSlop={8}
+          >
+            <Plus size={19} color={colors.accent} />
+          </Pressable>
+        }
+      />
+
+      {loading ? (
+        <View style={styles.center}>
+          <ActivityIndicator color={colors.accent} />
+        </View>
+      ) : (
+        <FlatList
+          data={addresses}
+          keyExtractor={(item) => item._id}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
+          ListEmptyComponent={
+            <EmptyState
+              icon={MapPin}
+              title="No saved addresses"
+              description="Add a delivery address for faster checkout."
+              actionLabel="Add address"
+              onAction={() => setSheetOpen(true)}
+              colors={colors}
+            />
+          }
+          renderItem={({ item, index }) => (
+            <FadeSlideIn delay={Math.min(index * 45, 200)} offsetY={12}>
+              <View
+                style={[
+                  styles.card,
+                  {
+                    backgroundColor: colors.surface,
+                    borderColor: item.isDefault ? colors.accent : colors.border,
+                    borderWidth: item.isDefault ? 1.5 : StyleSheet.hairlineWidth,
+                  },
+                ]}
+              >
+                <View style={styles.cardHeader}>
+                  <Text style={[styles.label, { color: colors.text }]}>{item.label}</Text>
+                  {item.isDefault ? (
+                    <Text style={[styles.defaultTag, { color: colors.accent }]}>Default</Text>
+                  ) : null}
+                </View>
+                <Text style={{ color: colors.textSecondary, fontSize: 13.5, lineHeight: 19 }}>
+                  {item.street}, {item.city}, {item.state} — {item.pincode}
+                </Text>
+                <Text style={{ color: colors.muted, fontSize: 13, fontVariant: ["tabular-nums"] }}>
+                  Phone: {item.phone}
+                </Text>
+                <View style={styles.cardActions}>
+                  {!item.isDefault ? (
+                    <Pressable
+                      onPress={() => void handleSetDefault(item._id)}
+                      style={styles.inlineBtn}
+                      hitSlop={6}
+                    >
+                      <Check size={15} color={colors.accent} />
+                      <Text style={{ color: colors.accent, fontSize: 13, fontWeight: "700" }}>
+                        Set default
+                      </Text>
+                    </Pressable>
+                  ) : (
+                    <View />
+                  )}
+                  <Pressable
+                    onPress={() => void handleDelete(item._id)}
+                    style={[styles.trashBtn, { backgroundColor: colors.dangerSoft }]}
+                    hitSlop={6}
+                  >
+                    <Trash2 size={16} color={colors.danger} />
+                  </Pressable>
+                </View>
+              </View>
+            </FadeSlideIn>
+          )}
+        />
+      )}
+
+      <BottomSheet
+        visible={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="Add Delivery Address"
+        footer={
+          <ScalePressable
             disabled={busy}
             onPress={() => void handleAdd()}
             style={[styles.primaryBtn, { backgroundColor: colors.accent }]}
@@ -139,104 +206,76 @@ export default function AddressesScreen() {
                 Save Address
               </Text>
             )}
-          </Pressable>
-          <Pressable
-            onPress={() => setShowForm(false)}
-            style={[styles.secondaryBtn, { borderColor: colors.border }]}
-          >
-            <Text style={{ color: colors.text, fontWeight: "600" }}>Cancel</Text>
-          </Pressable>
-        </ScrollView>
-      ) : loading ? (
-        <View style={styles.center}>
-          <ActivityIndicator color={colors.accent} />
-        </View>
-      ) : (
-        <FlatList
-          data={addresses}
-          keyExtractor={(item) => item._id}
-          contentContainerStyle={styles.list}
-          ListFooterComponent={
-            <Pressable
-              onPress={() => setShowForm(true)}
-              style={[styles.primaryBtn, { backgroundColor: colors.accent, marginTop: 8 }]}
-            >
-              <Text style={[styles.primaryBtnText, { color: colors.accentText }]}>
-                Add New Address
-              </Text>
-            </Pressable>
-          }
-          ListEmptyComponent={
-            <View style={{ paddingVertical: 40, alignItems: "center" }}>
-              <Text style={{ color: colors.muted }}>No saved addresses yet.</Text>
-            </View>
-          }
-          renderItem={({ item }) => (
-            <View
-              style={[
-                styles.card,
-                {
-                  backgroundColor: colors.surface,
-                  borderColor: item.isDefault ? colors.accent : colors.border,
-                },
-              ]}
-            >
-              <View style={styles.cardHeader}>
-                <Text style={[styles.label, { color: colors.text }]}>{item.label}</Text>
-                {item.isDefault ? (
-                  <Text style={[styles.defaultTag, { color: colors.accent }]}>DEFAULT</Text>
-                ) : null}
-              </View>
-              <Text style={{ color: colors.muted, fontSize: 13 }}>
-                {item.street}, {item.city}, {item.state} — {item.pincode}
-              </Text>
-              <Text style={{ color: colors.muted, fontSize: 13 }}>Phone: {item.phone}</Text>
-              <View style={styles.cardActions}>
-                {!item.isDefault ? (
-                  <Pressable
-                    onPress={() => void handleSetDefault(item._id)}
-                    style={styles.inlineBtn}
-                  >
-                    <Check size={15} color={colors.accent} />
-                    <Text style={{ color: colors.accent, fontSize: 13, fontWeight: "600" }}>
-                      Set default
-                    </Text>
-                  </Pressable>
-                ) : (
-                  <View />
-                )}
-                <Pressable onPress={() => void handleDelete(item._id)}>
-                  <Trash2 size={17} color={colors.danger} />
-                </Pressable>
-              </View>
-            </View>
-          )}
-        />
-      )}
+          </ScalePressable>
+        }
+      >
+        {[
+          { placeholder: "Label (Home / Office)", value: label, set: setLabel },
+          { placeholder: "Street / Building", value: street, set: setStreet },
+          { placeholder: "City", value: city, set: setCity },
+          { placeholder: "State", value: stateName, set: setStateName },
+          { placeholder: "Pincode (e.g. 190001)", value: pincode, set: setPincode, keyboard: "number-pad" },
+          { placeholder: "Phone number", value: phone, set: setPhone, keyboard: "phone-pad" },
+        ].map((field) => (
+          <TextInput
+            key={field.placeholder}
+            value={field.value}
+            onChangeText={field.set}
+            keyboardType={field.keyboard}
+            placeholder={field.placeholder}
+            placeholderTextColor={colors.muted}
+            style={[
+              styles.input,
+              { backgroundColor: colors.surfaceElevated, borderColor: colors.border, color: colors.text },
+            ]}
+          />
+        ))}
+      </BottomSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center" },
-  list: { padding: 16, gap: 12 },
-  form: { padding: 16, gap: 12 },
-  heading: { fontSize: 18, fontWeight: "700", marginBottom: 4 },
-  input: {
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 11,
-    fontSize: 14,
+  iconBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
   },
-  card: { padding: 14, borderRadius: 12, borderWidth: 1, gap: 6 },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
+  list: { padding: 16, gap: 12, paddingBottom: 28 },
+  input: {
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 14,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 15,
+  },
+  card: {
+    padding: 16,
+    borderRadius: 18,
+    gap: 6,
+  },
   cardHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
-  label: { fontSize: 15, fontWeight: "700" },
-  defaultTag: { fontSize: 11, fontWeight: "700", letterSpacing: 0.6 },
-  cardActions: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 6 },
+  label: { fontSize: 16, fontWeight: "700" },
+  defaultTag: { fontSize: 12, fontWeight: "700" },
+  cardActions: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 8 },
   inlineBtn: { flexDirection: "row", alignItems: "center", gap: 6 },
-  primaryBtn: { paddingVertical: 14, borderRadius: 10, alignItems: "center" },
+  trashBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  primaryBtn: {
+    paddingVertical: 15,
+    borderRadius: 14,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 50,
+  },
   primaryBtnText: { fontSize: 15, fontWeight: "700" },
-  secondaryBtn: { paddingVertical: 13, borderRadius: 10, borderWidth: 1, alignItems: "center" },
 });

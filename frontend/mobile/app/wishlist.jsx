@@ -8,14 +8,16 @@ import {
   StyleSheet,
   Text,
   View,
-  useColorScheme,
 } from "react-native";
 import { Image } from "expo-image";
-import { Stack, useFocusEffect, useRouter } from "expo-router";
-import { Trash2 } from "lucide-react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { Heart, Trash2 } from "lucide-react-native";
 import { formatINR } from "@shared/pricing";
+import { AppHeader } from "@/components/AppHeader";
+import { EmptyState } from "@/components/EmptyState";
+import { FadeSlideIn, ScalePressable } from "@/components/Motion";
 import { apiRequest } from "@/lib/api";
-import { usePalette } from "@/theme/colors";
+import { useAppTheme } from "@/theme/colors";
 
 function getThumb(images) {
   const first = images?.[0];
@@ -25,8 +27,7 @@ function getThumb(images) {
 }
 
 export default function WishlistScreen() {
-  const scheme = useColorScheme();
-  const colors = usePalette(scheme);
+  const { colors } = useAppTheme();
   const router = useRouter();
 
   const [entries, setEntries] = useState([]);
@@ -65,7 +66,7 @@ export default function WishlistScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.bg }]}>
-      <Stack.Screen options={{ title: "Wishlist" }} />
+      <AppHeader title="Wishlist" showBack />
       {loading ? (
         <View style={styles.center}>
           <ActivityIndicator color={colors.accent} />
@@ -75,6 +76,7 @@ export default function WishlistScreen() {
           data={entries}
           keyExtractor={(item) => item.product._id}
           contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -86,39 +88,52 @@ export default function WishlistScreen() {
             />
           }
           ListEmptyComponent={
-            <View style={styles.center}>
-              <Text style={{ color: colors.muted }}>No saved products yet.</Text>
-            </View>
+            <EmptyState
+              icon={Heart}
+              title="No saved products"
+              description="Tap the heart icon on any product to save it here."
+              actionLabel="Browse Products"
+              onAction={() => router.push("/(tabs)/products")}
+              colors={colors}
+            />
           }
-          renderItem={({ item }) => {
+          renderItem={({ item, index }) => {
             const thumb = getThumb(item.product.images);
             return (
-              <Pressable
-                onPress={() => router.push(`/product/${item.product._id}`)}
-                style={[
-                  styles.card,
-                  { backgroundColor: colors.surface, borderColor: colors.border },
-                ]}
-              >
-                {thumb ? (
-                  <Image source={{ uri: thumb }} style={styles.thumb} contentFit="cover" />
-                ) : (
-                  <View style={[styles.thumb, { backgroundColor: colors.surfaceElevated }]} />
-                )}
-                <View style={styles.meta}>
-                  <Text style={[styles.name, { color: colors.text }]} numberOfLines={2}>
-                    {item.product.name}
-                  </Text>
-                  {typeof item.product.price === "number" ? (
-                    <Text style={[styles.price, { color: colors.accent }]}>
-                      {formatINR(item.product.price)}
+              <FadeSlideIn delay={Math.min(index * 40, 200)} offsetY={12}>
+                <ScalePressable
+                  onPress={() => router.push(`/product/${item.product._id}`)}
+                  style={[
+                    styles.card,
+                    { backgroundColor: colors.surface, borderColor: colors.border },
+                  ]}
+                >
+                  {thumb ? (
+                    <Image source={{ uri: thumb }} style={styles.thumb} contentFit="cover" />
+                  ) : (
+                    <View
+                      style={[styles.thumb, { backgroundColor: colors.surfaceElevated }]}
+                    />
+                  )}
+                  <View style={styles.meta}>
+                    <Text style={[styles.name, { color: colors.text }]} numberOfLines={2}>
+                      {item.product.name}
                     </Text>
-                  ) : null}
-                </View>
-                <Pressable onPress={() => void handleRemove(item.product._id)}>
-                  <Trash2 size={18} color={colors.danger} />
-                </Pressable>
-              </Pressable>
+                    {typeof item.product.price === "number" ? (
+                      <Text style={[styles.price, { color: colors.accent }]}>
+                        {formatINR(item.product.price)}
+                      </Text>
+                    ) : null}
+                  </View>
+                  <Pressable
+                    onPress={() => void handleRemove(item.product._id)}
+                    style={[styles.trashBtn, { backgroundColor: colors.dangerSoft }]}
+                    hitSlop={6}
+                  >
+                    <Trash2 size={16} color={colors.danger} />
+                  </Pressable>
+                </ScalePressable>
+              </FadeSlideIn>
             );
           }}
         />
@@ -130,17 +145,24 @@ export default function WishlistScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   list: { padding: 16, gap: 12 },
-  center: { flex: 1, alignItems: "center", justifyContent: "center", padding: 24 },
+  center: { flex: 1, alignItems: "center", justifyContent: "center" },
   card: {
     flexDirection: "row",
-    borderWidth: 1,
-    borderRadius: 12,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: 18,
     padding: 12,
     gap: 12,
     alignItems: "center",
   },
-  thumb: { width: 64, height: 64, borderRadius: 8 },
+  thumb: { width: 68, height: 68, borderRadius: 14 },
   meta: { flex: 1, gap: 4 },
-  name: { fontSize: 14, fontWeight: "600" },
-  price: { fontSize: 14, fontWeight: "700" },
+  name: { fontSize: 14, fontWeight: "700" },
+  price: { fontSize: 14.5, fontWeight: "800", fontVariant: ["tabular-nums"] },
+  trashBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 11,
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
