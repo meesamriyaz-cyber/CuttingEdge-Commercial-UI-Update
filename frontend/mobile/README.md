@@ -19,7 +19,7 @@ Expo only reads `.env` from `frontend/mobile/` (not the repo root) and caches `E
 - **Physical Device (current `.env`):** `EXPO_PUBLIC_API_URL=http://192.168.29.162:5000`
 - **Android Emulator:** `EXPO_PUBLIC_API_URL=http://10.0.2.2:5000`
 - **iOS Simulator:** `EXPO_PUBLIC_API_URL=http://localhost:5000`
-- **Production:** `EXPO_PUBLIC_API_URL=https://commerce.cuttingedge-enterprises.in`
+- **Production:** `EXPO_PUBLIC_API_URL=https://cuttingedge-commercial-backend-1.onrender.com`
 
 If `EXPO_PUBLIC_API_URL` is unset, `src/config/env.js` automatically tries to infer your machine's LAN IP from Expo's `hostUri` on port `5000` before falling back to the emulator/simulator localhost address.
 

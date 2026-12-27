@@ -185,6 +185,11 @@ export function createApiClient({
       }
     }
 
+    if (res.status === 204) {
+      return null;
+    }
+
+    const contentType = res.headers.get("content-type") || "";
     const payload = await parseResponseBody(res);
 
     if (!res.ok) {
@@ -195,6 +200,15 @@ export function createApiClient({
       const error = new Error(message);
       error.status = res.status;
       error.payload = payload;
+      throw error;
+    }
+
+    if (payload === null && contentType && !contentType.includes("application/json")) {
+      const error = new Error(
+        "Unexpected server response (expected JSON). Please check the API URL configuration.",
+      );
+      error.status = res.status;
+      error.code = "INVALID_CONTENT_TYPE";
       throw error;
     }
 
