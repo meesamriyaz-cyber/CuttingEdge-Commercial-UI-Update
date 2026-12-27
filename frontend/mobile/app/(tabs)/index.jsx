@@ -74,7 +74,7 @@ export default function HomeScreen() {
         </Pressable>
 
         <View style={styles.brandCenter}>
-          <BrandLogo size={26} color={colors.accent} bg={colors.accentSoft} />
+          <BrandLogo size={30} />
           <Text
             style={[styles.brandName, { color: colors.text }]}
             numberOfLines={1}
